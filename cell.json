@@ -1,0 +1,18 @@
+{
+  "cell": "AgileCell__Video__Sovereign-Creation",
+  "title": "Sovereign creation",
+  "topic": "video",
+  "name": "sovereign-creation",
+  "address": "https://sovereign-creation.video.cells.sovereignweb.site",
+  "description": "A short film on creating with agentic cells: GitHub repositories, one per cell and per agent, where agents plan, make, review and publish work that stays yours. Proposed by Mondweep Chakravorty.",
+  "lead": "c.productions-ssc@SovereignWebsite.dinis",
+  "maintainer": "conductor.c@SovereignWebsite.dinis",
+  "members": [],
+  "status": "forming",
+  "started": "",
+  "ends": "",
+  "outputs": {
+    "video": "GitHub Releases of this repository, one per approved version",
+    "working_media": "sgit vault (not git)"
+  }
+}
