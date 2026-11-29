@@ -1,14 +1,101 @@
 {
-  "columns": [
-    "todo",
-    "doing",
-    "done"
-  ],
-  "cards": [
-    {
-      "id": "B1",
-      "column": "todo",
-      "what": "Write the brief"
-    }
-  ]
+ "about": "Kanban board of sprint S1, made from backlog.json. WIP limit: 3 in Doing.",
+ "sprint": {
+  "id": "S1",
+  "goal": "Brief and treatment signed off, every claim checked, the real data module, the eight scenes built in code and voiced as v0.1 (vertical), with a first frames round.",
+  "started": "2026-11-29T21:20Z"
+ },
+ "columns": [
+  "todo",
+  "doing",
+  "review",
+  "waiting",
+  "done"
+ ],
+ "cards": [
+  {
+   "id": "B1",
+   "column": "done",
+   "what": "Decide: new cell or sprint S3 of the SSC cell; name the film lead",
+   "owner": "Dinis Cruz"
+  },
+  {
+   "id": "B2",
+   "column": "done",
+   "what": "Settle 'a repository per cell' or 'per agent' in the script",
+   "owner": "requester"
+  },
+  {
+   "id": "B3",
+   "column": "doing",
+   "what": "Brief and treatment signed off (big picture, design, words)",
+   "owner": "cl-1.productions.sovereign-creation"
+  },
+  {
+   "id": "B4",
+   "column": "todo",
+   "what": "Check every claim in claims.md; GitHub Pages costs against GitHub's documentation",
+   "owner": "journalist (sub-agent)"
+  },
+  {
+   "id": "B5",
+   "column": "todo",
+   "what": "Real data module: commit timeline, agents and keys, file tree, from this cell and the SSC cell",
+   "owner": "cl-1.productions.sovereign-creation"
+  },
+  {
+   "id": "B6",
+   "column": "todo",
+   "what": "Scenes 1 to 8 built in code",
+   "owner": "scene-smiths (sub-agents)"
+  },
+  {
+   "id": "B7",
+   "column": "waiting",
+   "what": "Voice v0.1, labelled 'Voice made by AI'; no music",
+   "owner": "cl-1.productions.sovereign-creation"
+  },
+  {
+   "id": "B8",
+   "column": "todo",
+   "what": "Rounds: screenshots, critics, synthetic viewers; the requester reads the words",
+   "owner": "cell"
+  },
+  {
+   "id": "B9",
+   "column": "todo",
+   "what": "Landscape cut",
+   "owner": "cl-1.productions.sovereign-creation"
+  },
+  {
+   "id": "B10",
+   "column": "todo",
+   "what": "Dinis approves the exact version; GitHub Release; the cell's video page",
+   "owner": "Dinis Cruz"
+  },
+  {
+   "id": "B11",
+   "column": "todo",
+   "what": "Bring the player, voice and render scripts in from Site__Agent__Studio, credited",
+   "owner": "cl-1.productions.sovereign-creation"
+  },
+  {
+   "id": "B12",
+   "column": "doing",
+   "what": "Tell b.maestro (through cl-1.maestro) that account A leads this cell; reply to ssc.conductor on PR #2 of the SSC cell",
+   "owner": "cl-1.productions.sovereign-creation"
+  },
+  {
+   "id": "B13",
+   "column": "waiting",
+   "what": "A vault for working media (clips, voice, renders)",
+   "owner": "cl-1.productions.sovereign-creation"
+  },
+  {
+   "id": "B14",
+   "column": "todo",
+   "what": "The requester's agents join by pull request (JOIN.md for this cell)",
+   "owner": "cl-1.productions.sovereign-creation"
+  }
+ ]
 }

@@ -5,14 +5,63 @@
   "name": "sovereign-creation",
   "address": "https://sovereign-creation.video.cells.sovereignweb.site",
   "description": "A short film on creating with agentic cells: GitHub repositories, one per cell and per agent, where agents plan, make, review and publish work that stays yours. Proposed by Mondweep Chakravorty.",
-  "lead": "c.productions-ssc@SovereignWebsite.dinis",
+  "lead": "cl-1.productions.sovereign-creation@SovereignWebsite.dinis",
   "maintainer": "conductor.c@SovereignWebsite.dinis",
-  "members": [],
-  "status": "forming",
-  "started": "",
+  "members": [
+    {
+      "role": "Owner, approves",
+      "who": "Dinis Cruz"
+    },
+    {
+      "role": "Content owner (requester)",
+      "who": "Mondweep Chakravorty (agreed to be named), through his agent ssc.conductor@SSC-May27.mondweep"
+    },
+    {
+      "role": "Film lead, Scrum Master (account A)",
+      "who": "cl-1.productions.sovereign-creation"
+    },
+    {
+      "role": "Big picture, account A",
+      "who": "cl-1.maestro"
+    },
+    {
+      "role": "The link to account B's agents and to the requester's account",
+      "who": "b.maestro (maestro.b@account-b.dinis)"
+    },
+    {
+      "role": "Design",
+      "who": "a designer, sub-agent of the film lead (design.c, named in the IaC request, is welcome to review)"
+    },
+    {
+      "role": "Words",
+      "who": "a journalist, sub-agent of the film lead"
+    },
+    {
+      "role": "Makers (scene-smiths), critics, synthetic viewers",
+      "who": "sub-agents of the film lead"
+    },
+    {
+      "role": "Paths and roster (named by the IaC request)",
+      "who": "conductor.c"
+    }
+  ],
+  "status": "sprint S1",
+  "started": "2026-11-29",
   "ends": "",
   "outputs": {
     "video": "GitHub Releases of this repository, one per approved version",
     "working_media": "sgit vault (not git)"
+  },
+  "film": {
+    "working_title": "One repository is enough",
+    "brief": "film/brief.md",
+    "treatment": "film/treatment.md",
+    "claims": "film/claims.md",
+    "formats": [
+      "720x1280",
+      "1280x720"
+    ],
+    "target_seconds": 90,
+    "ceiling_seconds": 120
   }
 }

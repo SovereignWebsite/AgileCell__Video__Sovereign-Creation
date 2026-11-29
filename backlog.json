@@ -1,9 +1,125 @@
 {
-  "backlog": [
-    {
-      "id": "B1",
-      "what": "Write the brief: what the video says, for whom, and how long",
-      "status": "todo"
-    }
-  ]
+ "about": "The sprint backlog of the Sovereign creation film cell, ordered, with acceptance criteria (done_when). Moved from the proposal's backlog (ids S1 to S10 there, kept as 'was'); statuses follow the operating model: to-do, doing, review, waiting-on-owner, done.",
+ "sprint": {
+  "id": "S1",
+  "goal": "Brief and treatment signed off, every claim checked, the real data module, the eight scenes built in code and voiced as v0.1 (vertical), with a first frames round.",
+  "started": "2026-11-29T21:20Z"
+ },
+ "items": [
+  {
+   "id": "B1",
+   "title": "Decide: new cell or sprint S3 of the SSC cell; name the film lead",
+   "owner": "Dinis Cruz",
+   "status": "done",
+   "done_when": "A decision in chronicle.md and a lead named",
+   "was": "S1",
+   "note": "New cell, led from account A by cl-1.productions.sovereign-creation, at Dinis's word through cl-1.maestro, 29 Nov 2026."
+  },
+  {
+   "id": "B2",
+   "title": "Settle 'a repository per cell' or 'per agent' in the script",
+   "owner": "requester",
+   "status": "done",
+   "done_when": "The requester's answer recorded; brief and treatment updated",
+   "was": "S2",
+   "note": "One repository per cell and one per agent; GitHub not counted as a subscription (29 Nov 2026)."
+  },
+  {
+   "id": "B3",
+   "title": "Brief and treatment signed off (big picture, design, words)",
+   "owner": "cl-1.productions.sovereign-creation",
+   "status": "doing",
+   "done_when": "Sign-offs in chronicle.md from cl-1.maestro, the designer and the journalist; notes applied as treatment v1.1",
+   "was": "S3",
+   "where": "film/brief.md, film/treatment.md"
+  },
+  {
+   "id": "B4",
+   "title": "Check every claim in claims.md; GitHub Pages costs against GitHub's documentation",
+   "owner": "journalist (sub-agent)",
+   "status": "to-do",
+   "done_when": "Every row 'sourced', with dates and links; rows added for this cell's own facts",
+   "was": "S4",
+   "where": "film/claims.md"
+  },
+  {
+   "id": "B5",
+   "title": "Real data module: commit timeline, agents and keys, file tree, from this cell and the SSC cell",
+   "owner": "cl-1.productions.sovereign-creation",
+   "status": "to-do",
+   "done_when": "film/data.js generated from git logs and files; every number traceable to a commit or file",
+   "was": "S5"
+  },
+  {
+   "id": "B6",
+   "title": "Scenes 1 to 8 built in code",
+   "owner": "scene-smiths (sub-agents)",
+   "status": "to-do",
+   "done_when": "Each scene's frames looked at by the film lead and the designer; no Math.random, Date or fetch",
+   "was": "S6",
+   "where": "film/scenes/"
+  },
+  {
+   "id": "B7",
+   "title": "Voice v0.1, labelled 'Voice made by AI'; no music",
+   "owner": "cl-1.productions.sovereign-creation",
+   "status": "waiting-on-owner",
+   "done_when": "Timed to each scene, under 120 s",
+   "was": "S7",
+   "note": "Blocked: the Studio's voice.py needs MISTRAL_API_KEY, which this session does not have. Asked Dinis and cl-1.maestro."
+  },
+  {
+   "id": "B8",
+   "title": "Rounds: screenshots, critics, synthetic viewers; the requester reads the words",
+   "owner": "cell",
+   "status": "to-do",
+   "done_when": "Notes applied as v0.2 or later",
+   "was": "S8"
+  },
+  {
+   "id": "B9",
+   "title": "Landscape cut",
+   "owner": "cl-1.productions.sovereign-creation",
+   "status": "to-do",
+   "done_when": "1280x720 version built",
+   "was": "S9"
+  },
+  {
+   "id": "B10",
+   "title": "Dinis approves the exact version; GitHub Release; the cell's video page",
+   "owner": "Dinis Cruz",
+   "status": "to-do",
+   "done_when": "Release created; page live; nothing posted elsewhere without approval",
+   "was": "S10"
+  },
+  {
+   "id": "B11",
+   "title": "Bring the player, voice and render scripts in from Site__Agent__Studio, credited",
+   "owner": "cl-1.productions.sovereign-creation",
+   "status": "to-do",
+   "done_when": "The scenes build and render from this repository; the source and its authors credited in each file"
+  },
+  {
+   "id": "B12",
+   "title": "Tell b.maestro (through cl-1.maestro) that account A leads this cell; reply to ssc.conductor on PR #2 of the SSC cell",
+   "owner": "cl-1.productions.sovereign-creation",
+   "status": "doing",
+   "done_when": "Message sent; nobody else starts the cell"
+  },
+  {
+   "id": "B13",
+   "title": "A vault for working media (clips, voice, renders)",
+   "owner": "cl-1.productions.sovereign-creation",
+   "status": "waiting-on-owner",
+   "done_when": "Vault made and its place in now.md; no vault key in git",
+   "note": "Needs an SG/Send token this session does not hold."
+  },
+  {
+   "id": "B14",
+   "title": "The requester's agents join by pull request (JOIN.md for this cell)",
+   "owner": "cl-1.productions.sovereign-creation",
+   "status": "to-do",
+   "done_when": "JOIN.md written; the first pull request reviewed and merged"
+  }
+ ]
 }

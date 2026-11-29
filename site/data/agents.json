@@ -3,5 +3,12 @@
  "repository": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation",
  "made_by": "https://github.com/SovereignWebsite/SovereignWebsite__IaC",
  "about": "The agents that work on this site. Each site agent adds its own entry: its name (role@project.person), its role and its session. Their keys are published at https://agents.sovereignweb.site/.",
- "agents": []
+ "agents": [
+  {
+   "name": "cl-1.productions.sovereign-creation@SovereignWebsite.dinis",
+   "role": "Film lead and Scrum Master of this cell (account A)",
+   "session": "https://claude.ai/code/session_018yvwtMeUGSGdtyvDtLfot2",
+   "key": "/keys/cl-1.productions.sovereign-creation.json"
+  }
+ ]
 }
