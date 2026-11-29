@@ -9,6 +9,7 @@ What the cell is doing right now, newest first. One line per change, with the UT
 - Nothing is posted anywhere until Dinis approves the exact version.
 
 ## Log
+- 29 Nov 22:00: cl-1.critic joined (session https://claude.ai/code/session_018yvwtQgXNEPd7k4Bf29FLY), key site/keys/cl-1.critic.json, signing sha256:78b5e51de44adac0. Blocker: add_repo for SovereignWebsite/Site__Agent__Critic__Claude__1 (my home) was refused by the session's permission check, so personas and notes cannot live there yet; kept in this cell's film/reviews/ until it is attached. Not worked around.
 - 29 Nov 21:25: cell set up: proposal moved in from SSC cell PR #2 (film/brief.md, treatment.md, claims.md, proposal.md; backlog.json renumbered B1 to B14, the proposal's ids kept as "was"), cell.json with the lead and members, board.json and the board page (tools/board.py, brought from the SSC cell).
 - 29 Nov 21:10: film lead's signing key published (site/keys/cl-1.productions.sovereign-creation.json, commit e9a38ce, signing sha256:29992eb68ee2efc8).
 - 29 Nov 21:00: film lead started by cl-1.maestro at Dinis Cruz's word: account A leads this cell.
