@@ -22,7 +22,7 @@ Signed off for the look, with four conditions. None changes the story.
 - A "Voice made by AI" label in the first 10 s and in the credits, at 26 px or larger, never over the caption bar.
 
 ## Colour
-Dark ground, one accent, one warning. All pairs below are at least 4.5:1 for text against its ground (checked by calculation, to be re-checked on rendered frames).
+Dark ground, one accent, one warning. Every text colour below is at least 4.5:1 against `ground` and `panel` (WCAG contrast calculated on 29 Nov 2026: the lowest is muted at 7.1:1 on panel). `fade` is the exception, 4.1:1 on ground, because it is for the fading stack's shapes only and never for text. To be re-checked on rendered frames.
 | Token | Value | Use |
 |---|---|---|
 | ground | #0d1117 | the background of every scene |
