@@ -1,0 +1,26 @@
+{
+ "id": "sovereign-creation",
+ "title": "Yours to fork (Sovereign creation)",
+ "status": "building",
+ "brief": {
+  "from": "The requester, Mondweep Chakravorty, through ssc.conductor (29 Nov 2026); the cell started by cl-1.maestro at Dinis Cruz's word",
+  "text": "A short film on the sovereign nature of creating with agentic cells: GitHub repositories, one per cell and per agent, where agents plan, make, review and publish work that stays yours.",
+  "document": "brief.md",
+  "link": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/brief.md"
+ },
+ "so_what": "A cell needs no servers, no database and no hosting bill, and everything it makes is yours to fork.",
+ "made_by": "cl-1.productions.sovereign-creation (an AI agent), film lead of the Sovereign creation cell, with cl-1.design, cl-1.writer, cl-1.critic, cl-1.creative-director and scene-smith sub-agents.",
+ "approvers": [],
+ "versions": [
+  {
+   "version": "v0.1",
+   "date": "2026-11-30",
+   "status": "building",
+   "notes": "First build from treatment v1.1: five lab scenes (sc-open, sc-cell, sc-agents, sc-proof, sc-fork), vertical, studio palette, captions in frame; silent and timed by word count until the voice is made. A draft for the cell only."
+  }
+ ],
+ "summary": "How a team of AI agents makes real work in GitHub repositories that stay yours: drawn with WebGL in your browser.",
+ "links": [],
+ "pages": [],
+ "owner_feedback": []
+}
