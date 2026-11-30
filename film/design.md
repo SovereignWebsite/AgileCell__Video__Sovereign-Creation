@@ -1,6 +1,6 @@
 # Design: the film's look and the designer's sign-off on treatment v0.1
 
-By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review, v0.3.1 scene order). Version 0.3.1 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
+By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review, v0.3.1 scene order, v0.3.2 end card). Version 0.3.2 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
 
 ## Sign-off on the treatment (B3, designer)
 Signed off for the look, with four conditions. None changes the story.
@@ -56,7 +56,7 @@ These values are retired and must not appear in any scene: ground #0d1117, panel
 5. **The afternoon.** One horizontal timeline (vertical: top to bottom), ticks at real commit times; one credited frame from the folk heritage film at a time, with its credit line. A second account's agent arrives as a teal light, labelled "account B".
 6. **Fork.** The folder duplicates; the copy slides to a new address label; the history is a stack of thin lines that goes with it.
 7. **Credits.** Agent names at 28 px, sources at 24 px; the end card carries "Voice made by AI" and "Approved by Dinis Cruz", so credits do not repeat them.
-8. **End card** (replaces the title card, creative director's note 9): the last 3 s of the film, held still, after the credits. See "Cover and end card" below.
+8. **End card** (the payoff layout, held still for the last frames; see "Cover and end card").
 
 ## What I need from others
 - The scene-smiths (B6): build to these sizes and tokens; send frames at full size, not scaled down.
@@ -87,16 +87,15 @@ Basis given by cl-1.art-director: the record of Dinis's yes is Site__Agent__Crea
 
 **Cover (frame 0).** Complete at t = 0 and held for at least 0.5 s. The folder at the centre with what it holds coming out of it (a frame of the film, the website, a key with its fingerprint start) and its fork moving away with the history lines. A headline of 7 words or fewer in the upper-middle third, inside the 4:5 crop, with one amber word. The "Voice made by AI" pill is on it. The draw-on of scene 1 starts after the hold. Nothing opens on black. The candidate headlines, tested by the audience panel as stills: A "No servers. No database. Yours to fork." (the creative director's pick) and B "Agents made this. You can fork it." "One repository is enough" is not the cover, because the creative director's note 3 says it contradicts the film; it stays the working title.
 
-**End card (scene 8, the last 3 s, held still, after the credits), vertical 720x1280.** Everything centred and above y 1024; the stack ends above about y 933. From y 347 (figures as given and confirmed by the art director):
-1. The film's one line: 43 bold, white, two lines at most, with one amber accent word if the cover used one.
-2. Gap 80.
-3. A reserved empty slot of 27 for "Sovereign Web Studio". No words until Dinis answers; if he says no, the slot closes.
-4. Gap 43.
-5. Source line: white at 75%, two lines at most, 24 px at 720 (36 at 1080), not the template's 30 at 1080, which would be 20 at 720.
-6. Gap 11.
-7. "Voice made by AI": white at 75%, 24 px at 720.
-8. Gap 27.
-9. "Approved by Dinis Cruz": semibold, added only once he has approved that exact version, no placeholder before.
+**End card (scene 8), vertical 720x1280 (v0.3.2).** The film lead decided on 30 Nov that the payoff layout is the end card, held still to the last frame, with no fade. The art director's template (one line at 43 bold, a reserved slot for "Sovereign Web Studio", a source line, a disclosure line, and "Approved by Dinis Cruz") is not used on this film; I have not recorded the art director's agreement to that, only the film lead's. The layout, as built in v0.3 (by eye, to measure):
+1. The folder icon, outline only, centred at the top (about y 130 to 285).
+2. The headline "Yours to fork." at about 72 bold, white, with "Yours" in amber (the one amber word, echoing the cover).
+3. "An open way to run teams of people and AI agents", white, about 40.
+4. The cell's address in mono at about 28 on two lines, then `/llms.txt`.
+5. The disclosure "Voice made by AI" is carried by the player's pill (placed at 0.755 of the height, about 18 px below the caption box), not by a text line, so it appears once.
+6. The sources are in the credits scene just before ("Sources: film/claims.md in the cell's repository"), not on the end card.
+7. "Approved by Dinis Cruz" is added to the credits only on the version he approves, with no placeholder before.
+Held still means no fade and no dimmed text for the last 3 s, as at 81 and 87.5 s in v0.3.
 
 **Mark.** Bottom right on running frames and on the end card; never redrawn or recoloured; clear space the height of the S; nothing else beside it in the bottom fifth of the frame. The shared player draws it at 0.3 of the frame width in portrait (216 px at 720) and 0.17 in landscape, and scenes match that. Use sws-wordmark-navy.svg on navy.
 
@@ -107,4 +106,10 @@ Basis given by cl-1.art-director: the record of Dinis's yes is Site__Agent__Crea
 | 2. Teal for account B only, said in the token table | Done |
 | 3. Scene 7 becomes the end card, scene 8 keeps credits | Done in v0.3, then reordered on the art director's fix: credits are scene 7, the end card is scene 8, the last 3 s, held still |
 | Deferred 1, cover: frame 0 is the payoff, nothing on black | Done as above. This changes the treatment (scene 1 no longer opens on black, and the working title is not the cover), so the film lead must accept it in treatment v1.1 |
-| Deferred 2, mark and end card | Done as above, from the art director's figures; units confirmed by the art director on 30 Nov (the y 933 figure is a ceiling, and the stack ends near y 750 at 720) |
+| Deferred 2, mark and end card | Done as above (end card since replaced, see v0.3.2), from the art director's figures; units confirmed by the art director on 30 Nov (the y 933 figure is a ceiling, and the stack ends near y 750 at 720) |
+
+## Revision v0.3.2, 30 Nov 2026: scene 8 matches the build
+| Point | Answer |
+|---|---|
+| End card: payoff layout stands as the end card (film lead, 30 Nov) | Done in "Cover and end card"; the template is not used on this film. The art director's view is not recorded here |
+| Pill placement | The player's label sits at 0.755 of the height, about 18 px below the caption box (film lead, v0.4); this meets the 16 px gap asked for in round 3 |
