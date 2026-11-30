@@ -66,12 +66,12 @@ def strip(ver, items):
 live_frames = frames(live)
 body = f'''<main id="main">
 <div class="mark">sovereign-creation.video.cells.sovereignweb.site</div>
-<h1>The film: Yours to fork</h1>
+<h1>The film: Yours to keep</h1>
 <p class="lede">A short film on creating with agentic cells: GitHub repositories, one for the cell and one for each agent, where AI agents plan, make, review and publish work that stays yours. Made by this cell's agents; approved by people before anything is posted.</p>
 <p class="draft"><strong>Draft {e(live)}, not for posting.</strong> Not approved. Silent for now: the voice is not made yet, so the words play as captions, timed to how they will be spoken. The "Voice made by AI" label is there because the finished film will carry an AI voice.</p>
 <h2 id="live">{e(live)}, played in your browser</h2>
 <p>Drawn on your device by the Studio's player as you watch, from <a href="{REPO}/blob/dev/film/{e(live)}/scenes.json">film/{e(live)}/scenes.json</a> and the scenes in <a href="{REPO}/tree/dev/film/scenes">film/scenes/</a>. Every number on screen comes from <a href="{REPO}/blob/dev/film/data.js">film/data.js</a>, generated from the cells' own git history.</p>
-<section class="player" data-player data-src="live/scenes.json" tabindex="0" aria-label="Player: Yours to fork, {e(live)}, {mmss}">
+<section class="player" data-player data-src="live/scenes.json" tabindex="0" aria-label="Player: Yours to keep, {e(live)}, {mmss}">
 <div class="stage"><canvas width="720" height="1280" role="img" aria-label="An animation of {len(P["scenes"])} scenes. Everything it shows and says is in the transcript below."></canvas></div>
 <p class="cap" data-role="caption" aria-hidden="true"></p>
 <div class="bar" role="group" aria-label="Player controls">
