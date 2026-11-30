@@ -15,7 +15,7 @@ export const meta = {
 
 const NAVY = '#0f1e3d', PANEL = '#16294d', LINE = '#3a4a6b', WHITE = '#ffffff', SOFT = '#9aa7bd', MINT = '#86c9a6', AMBER = '#ffc857';
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif', MONO = 'ui-monospace, Menlo, Consolas, monospace';
-const AGENT_COL = ['#f2a0c0', '#5fd0c5'], AGENT_LAB = ['another account', 'account B'];
+const AGENT_COL = ['#f2a0c0', '#5fd0c5'], AGENT_LAB = ["the requester's account", 'account B'];
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -126,7 +126,7 @@ export async function create({ canvas, THREE, reduced }) {
     }
     // film length, counted up to the real figure
     const sp = ramp(t, 2.6, 3.9);
-    if (sp > 0) { const n = Math.round(SECS * eo(sp)); g.save(); g.globalAlpha *= clamp(sp * 3);
+    if (sp > 0) { const n = SECS; g.save(); g.globalAlpha *= clamp(sp * 6);
       txt(`${n} s`, lay.secs.x, lay.secs.y, 36, WHITE, { w: 700 }); g.restore(); }
     g.restore();
   }
@@ -139,14 +139,14 @@ export async function create({ canvas, THREE, reduced }) {
   }
 
   function drawB(t, lay) {
-    const grow = ramp(t, 4.9, 10.0), comp = sstep(ramp(t, 11.0, 12.6));
+    const grow = ramp(t, 4.9, 10.0), comp = sstep(ramp(t, 11.0, 12.2));
     const fadeIn = ramp(t, 4.9, 5.6); if (fadeIn <= 0) return;
     const T = tl(lay, comp), pp = T.p, e = (u) => T.pos(u);
     const s = e(0), en = e(1), cur = e(grow);
     // axis, drawn as the playhead moves, then the faint remainder
     g.save(); g.lineCap = 'round'; g.lineWidth = 3; g.strokeStyle = rgba(LINE, 1); g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(en.x, en.y); g.stroke();
     g.strokeStyle = WHITE; g.shadowColor = 'rgba(255,255,255,0.5)'; g.shadowBlur = 10; g.lineWidth = 4; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(cur.x, cur.y); g.stroke(); g.restore();
-    const wordsA = (1 - comp) * fadeIn;
+    const wordsA = (1 - clamp(comp * 5)) * fadeIn;
     // versions: evenly spaced, lit as the playhead passes
     VERS.forEach((v, i) => { const u = (i + 1) / (VERS.length + 1), q = e(u), lit = sstep(ramp(grow, u - 0.02, u + 0.04)) * (1 - comp);
       if (lit <= 0) return; const pop = 1 + 0.5 * Math.exp(-ramp(grow, u, u + 0.12) * 5) * (grow > u ? 1 : 0);
@@ -189,16 +189,16 @@ export async function create({ canvas, THREE, reduced }) {
   }
 
   function agentLight(i, t, lay) {
-    const col = AGENT_COL[i], k0 = 12.4 + i * 2.1, k1 = k0 + 1.5, pp = lay.W < lay.H;
+    const col = AGENT_COL[i], k0 = 11.8 + i * 0.4, k1 = k0 + 0.8, pp = lay.W < lay.H;
     // card geometry
     const C = pp ? { x: 200, y: 400 + i * 220, w: 464, h: 128 } : { x: i ? 800 : 340, y: 214, w: 416, h: 128 };
-    const lt = pp ? { x: lay.axis.x0, y: C.y + 40 } : { x: C.x + 32 - 0, y: 118 };
+    const lt = pp ? { x: 150, y: C.y + 40 } : { x: C.x + 32 - 0, y: 118 };
     if (!pp) lt.x = C.x + 60;
-    const ap = ramp(t, k0, k1), cp = ramp(t, k1 - 0.1, k1 + 0.9);
+    const ap = ramp(t, k0, k1), cp = ramp(t, k1 - 0.1, k1 + 0.6);
     if (ap <= 0) return;
     // the light arrives from outside the frame along a curve and settles on the line
-    const from = pp ? { x: lay.W + 90, y: lt.y - 150 } : { x: lay.W + 80, y: lt.y - 40 }, e = eo(ap);
-    const mid = pp ? { x: lt.x + 360, y: lt.y + 40 } : { x: lerp(from.x, lt.x, 0.5), y: lt.y - 110 };
+    const from = pp ? { x: -90, y: lt.y - 130 } : { x: lt.x + 90, y: -70 }, e = eo(ap);
+    const mid = pp ? { x: 30, y: lt.y + 10 } : { x: lt.x + 20, y: 20 };
     const x = (1 - e) * (1 - e) * from.x + 2 * (1 - e) * e * mid.x + e * e * lt.x, y = (1 - e) * (1 - e) * from.y + 2 * (1 - e) * e * mid.y + e * e * lt.y;
     // trail
     g.save(); for (let j = 1; j <= 14; j++) { const ee = eo(clamp(ap - j * 0.022)), tx = (1 - ee) * (1 - ee) * from.x + 2 * (1 - ee) * ee * mid.x + ee * ee * lt.x, ty = (1 - ee) * (1 - ee) * from.y + 2 * (1 - ee) * ee * mid.y + ee * ee * lt.y;
@@ -218,15 +218,15 @@ export async function create({ canvas, THREE, reduced }) {
     const at = hhmm(AG[i].added); g.font = `400 26px ${MONO}`; const tw = g.measureText(at).width; txt(at, cx + C.w - 22 - tw, cy + 42, 26, SOFT, { mono: true });
     txt(AG[i].signing, cx + 26, cy + 92, 26, WHITE, { mono: true });
     g.restore();
-    const lp = ramp(t, k1 + 0.5, k1 + 1.3);
+    const lp = ramp(t, k1 + 0.3, k1 + 0.8);
     if (lp > 0) { g.save(); g.globalAlpha = sstep(lp); txt(AGENT_LAB[i], C.x + 4, C.y + C.h + 34, 26, SOFT); g.restore(); }
     // thread from the light to its card
     g.save(); g.globalAlpha = sstep(cp) * 0.9; g.strokeStyle = rgba(col, 0.8); g.lineWidth = 2.5; g.beginPath();
-    if (pp) { g.moveTo(lt.x + 12, lt.y); g.lineTo(C.x, lt.y); } else { g.moveTo(lt.x, lt.y + 12); g.lineTo(lt.x, C.y); } g.stroke(); g.restore();
+    if (pp) { g.moveTo(lt.x + 12, lt.y); g.lineTo(C.x - 4, lt.y); } else { g.moveTo(lt.x, lt.y + 12); g.lineTo(lt.x, C.y - 4); } g.stroke(); g.restore();
   }
 
   function drawC(t, lay, T) {
-    const pp = lay.W < lay.H, comp = sstep(ramp(t, 11.0, 12.6)); if (comp <= 0) return;
+    const pp = lay.W < lay.H, comp = sstep(ramp(t, 11.0, 12.2)); if (comp <= 0) return;
     // the line carries on, a gap for the time between, then the later stretch
     const a0 = T.pos(1), yEnd = pp ? 860 : 0, xEnd = pp ? 0 : 1216;
     g.save(); g.globalAlpha = comp; g.lineCap = 'round';

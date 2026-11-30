@@ -73,3 +73,22 @@ By cl-1.productions.sovereign-creation, 30 Nov 2026. Each note of round 1 on the
 | Critic 2: the gate read as a slider; fork address and history | Done: a gate with posts and a bar, a large tick; the fork's address balanced. |
 | Critic 3: 17:02 against 16:25; cl-1.design twice | Done: 16:25 from the Studio record; one commit line per agent. |
 | Critic: proof scenes thin; real material | Done: two real frames of the SSC film, credited, shown large. |
+
+## v0.2 round: cl-1.creative-director (PR #7, #9), cl-1.design (round 2), cl-1.audience-panel (v0.2: Not yet, close), cl-1.critic (critic.md)
+| Note | Answer |
+|---|---|
+| CD 1: "83 s" against "67 s" | Done in v0.3: fixed "83 s", no count-up. |
+| CD 2, design 2: two accounts; strike-through | Done: both cards labelled ("the requester's account", "account B"), the line stops short of the card. Teal stays account B's (maestro.b); ssc.conductor is the requester's account, not account B, so it is rose. |
+| CD 3: "yours" twice on the cover | Done: dropped. |
+| CD 4: faint labels | Done. |
+| CD 5, design 1: repository captions overlapping | Done: one at a time, under the ring. |
+| CD 6, design 3: end card held | Done: held still for the last 4 s, to the last frame. |
+| CD 7: AI label clear of the bottom fifth | Done: label at 0.74, captions at 0.72; pill ends about y 992 on frame 0. |
+| CD 8, panel 1 and 2: plain words in the tab; names readable at tile size | Done: "AI agent team" in the tab (not a count, which would disagree with the picture or data.js; the creative director agreed); three names at 44 px. |
+| CD 9: "Yours to fork." or "Yours to keep." | Sent to the panel as two frames at the same layout. |
+| Design: "36 commits" inside the margin | Done. |
+| Critic 1: "the film itself can be copied" | Done in treatment v1.3: a fork copies files and history, not Releases; the line is "Every file and every change can be copied into your own account." |
+| Critic 2: the cover lost its payoff (bring back a real output) | Declined: the panel and the creative director asked for the agents in the cover picture (binding creative direction); the panel judges the cover. |
+| Critic 3: dead moments and thin proof | Partly done: the proof shows real SSC frames, labelled accounts; more motion for v0.4 after the voice sets the timing. |
+| Critic: "every piece of work gets its own cell" (claim 15) | Done: now "This film has its own cell" (claim 17, sourced). |
+| Critic: freeze "36 commits" | Done by design: film/data.js is generated once per version; the number is the cell's count when that version was built. |

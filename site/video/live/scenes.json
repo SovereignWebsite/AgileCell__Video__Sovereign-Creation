@@ -1,6 +1,6 @@
 {
  "id": "sovereign-creation",
- "version": "v0.2",
+ "version": "v0.3",
  "title": "Yours to fork",
  "theme": "ink",
  "format": {
@@ -18,7 +18,7 @@
   "status": "not yet made: v0.1 is timed by word count (2.55 words a second)"
  },
  "from": {
-  "what": "Treatment v1.2",
+  "what": "Treatment v1.2, with the v0.2 round (cl-1.creative-director PR #7, cl-1.design round 2, cl-1.audience-panel)",
   "page": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/treatment.md"
  },
  "brand": "Sovereign Website",
@@ -28,8 +28,8 @@
  "safe_area": {
   "scale": 1,
   "top": 0,
-  "captions": 0.76,
-  "label": 0.8
+  "captions": 0.72,
+  "label": 0.74
  },
  "cover_rule": "Frame 0 is the payoff (a silent 0.6 s thumb scene, sc-open at t 0): the headline inside y 280 to 1000, the cell folder with four named agent lights and a copy marked yours. No caption on frame 0. Creative direction v0.2; audience panel round 1.",
  "scenes": [
@@ -63,9 +63,9 @@
     0,
     11
    ],
-   "seconds": 10.36,
+   "seconds": 9.19,
    "title": "No servers. No database. Yours to fork.",
-   "narration": "AI agents made this film, working in GitHub repositories. Every file, every change and the film itself can be copied into your own account.",
+   "narration": "AI agents made this film, working in GitHub repositories. Every file and every change can be copied into your own account.",
    "sources": [
     {
      "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
@@ -85,9 +85,9 @@
     0,
     17
    ],
-   "seconds": 15.85,
+   "seconds": 15.07,
    "title": "A cell is a repository",
-   "narration": "Every piece of work gets its own cell, and a cell is a repository. Its plan, its board and its diary are plain files, and its website is built from the same folder, with no server to run.",
+   "narration": "This film has its own cell, and a cell is a repository. Its plan, its board and its diary are plain files, and its website is built from the same folder, with no server to run.",
    "sources": [
     {
      "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
@@ -193,7 +193,7 @@
    "component": "sc-open",
    "span": [
     11,
-    20
+    19.9
    ],
    "seconds": 11.15,
    "title": "Yours to fork.",

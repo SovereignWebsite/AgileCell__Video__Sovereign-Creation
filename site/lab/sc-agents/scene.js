@@ -32,7 +32,7 @@ const ORDER = [0, 1, 2, 4, 5, 3]; // hexagon slots; the bottom one is left free 
 
 const PORT = {
   DW: 720, DH: 1280, C: [360, 380], fold: [66, 50], hero: [124, 94], R: 210, lr: 18, cap: [360, 624],
-  feed: { cards: { x: 56, w: 608, bottom: 852, K: 2, pad: 16 }, rows: { x: 56, w: 608, bottom: 852, K: 3, tick: 82, sha: 114, id: 254 } },
+  feed: { cards: { x: 56, w: 608, top: 610, pad: 14 }, rows: { x: 56, w: 608, bottom: 852, K: 3, tick: 82, sha: 114, id: 254 } },
   gate: { c: [360, 735], vert: false, half: 250, gap: 105, v0: -215, v1: -85, v2: 70, hold: 96 },
   slots: [
     { light: [360, 170], folder: [462, 172], name: { x: 360, y: 138, a: 'center', v: 'bottom', w: 310 } },
@@ -45,7 +45,7 @@ const PORT = {
 };
 const LAND = {
   DW: 1280, DH: 720, C: [380, 290], fold: [60, 46], hero: [116, 88], R: 125, lr: 18, cap: [380, 480],
-  feed: { cards: { x: 700, w: 516, bottom: 496, K: 4, pad: 14 }, rows: { x: 700, w: 516, bottom: 496, K: 5, tick: 724, sha: 754, id: 886 } },
+  feed: { cards: { x: 700, w: 516, top: 130, pad: 14 }, rows: { x: 700, w: 516, bottom: 496, K: 5, tick: 724, sha: 754, id: 886 } },
   gate: { c: [1000, 290], vert: true, half: 105, gap: 70, v0: -480, v1: -100, v2: 150, hold: 120 },
   slots: [
     { light: [380, 165], folder: [462, 165], name: { x: 380, y: 133, a: 'center', v: 'bottom', w: 310 } },
@@ -56,8 +56,8 @@ const LAND = {
     { light: [285, 215], folder: [180, 100], name: { x: 259, y: 215, a: 'right', v: 'mid', w: 190 } },
   ],
 };
-const AT = (i) => 0.3 + 0.75 * i; // arrival of agent i
-const LIT = (i) => 4.3 + 0.7 * i; // its key card
+const AT = (i) => 0.3 + 0.95 * i; // arrival of agent i
+const LIT = (i) => 5.1 + 0.55 * i; // its key card
 
 function wrap(ctx, text, maxW) {
   const toks = text.match(/[^./-]*[./-]|[^./-]+/g) || [text], lines = []; let cur = '';
@@ -134,9 +134,9 @@ export async function create({ canvas, THREE, reduced }) {
 
     agents.forEach((a, i) => {
       const sl = slot(i), p = clamp((t - AT(i)) / 0.8), e = eOut(p), L = sl.light; if (p <= 0) return;
-      const dir = [L[0] - C[0], L[1] - C[1]], dl = Math.hypot(dir[0], dir[1]), off = (1 - e) * 260;
-      const pos = [L[0] + dir[0] / dl * off, L[1] + dir[1] / dl * off];
-      if (p < 1) for (let q = 1; q < 6; q++) { const ee = eOut(clamp(p - q * 0.04)), o2 = (1 - ee) * 260; S.globalAlpha = (1 - q / 6) * 0.5; S.fillStyle = a.col; S.beginPath(); S.arc(L[0] + dir[0] / dl * o2, L[1] + dir[1] / dl * o2, O.lr * 0.8, 0, 7); S.fill(); } S.globalAlpha = 1;
+      const dir = [L[0] - C[0], L[1] - C[1]], dl = Math.hypot(dir[0], dir[1]), off = (1 - e);
+      const pos = [L[0] - dir[0] * off, L[1] - dir[1] * off];
+      if (p < 1) for (let q = 1; q < 6; q++) { const ee = eOut(clamp(p - q * 0.04)), o2 = (1 - ee); S.globalAlpha = (1 - q / 6) * 0.5; S.fillStyle = a.col; S.beginPath(); S.arc(L[0] - dir[0] * o2, L[1] - dir[1] * o2, O.lr * 0.8, 0, 7); S.fill(); } S.globalAlpha = 1;
       const kp = (t - LIT(i) - 0.35) / 0.7; if (kp > 0 && kp < 1) { S.save(); S.strokeStyle = WHITE; S.globalAlpha = 1 - kp; S.lineWidth = 3; S.beginPath(); S.arc(L[0], L[1], O.lr * (1.4 + kp * 2.6), 0, 7); S.stroke(); S.restore(); }
       light(S, pos[0], pos[1], O.lr, a.col, sstep(p * 2.5));
       // its own small folder
@@ -145,22 +145,29 @@ export async function create({ canvas, THREE, reduced }) {
         const fw = O.fold[0], fh = O.fold[1], dx = F[0] - L[0], dy = F[1] - L[1], dd = Math.hypot(dx, dy), ux = dx / dd, uy = dy / dd;
         const edge = Math.abs(ux * fh) > Math.abs(uy * fw) ? fw / 2 / Math.abs(ux) : fh / 2 / Math.abs(uy), a0 = O.lr + 6, a1 = dd - Math.min(edge, dd * 0.6) - 4, e2 = eOut(Math.min(1, fp * 1.6));
         S.save(); S.strokeStyle = SEC; S.globalAlpha = 0.8; S.lineWidth = 2.5; S.beginPath(); S.moveTo(L[0] + ux * a0, L[1] + uy * a0); S.lineTo(L[0] + ux * lerp(a0, a1, e2), L[1] + uy * lerp(a0, a1, e2)); S.stroke(); S.restore();
-        const hl = a.repo ? sstep((t - AT(i) - 0.65) / 0.2) * (1 - sstep((t - AT(i) - 1.9) / 0.3)) : 0;
+        const hl = a.repo ? sstep((t - AT(i) - 0.5) / 0.12) * (1 - sstep((t - AT(i) - 1.25) / 0.12)) : 0;
         S.save(); S.globalAlpha = sstep((fp - 0.35) / 0.65); folder(S, F[0], F[1], fw * (1 + hl * 0.2), fh * (1 + hl * 0.2), a.repo ? WHITE : SEC, 3, a.repo ? 8 + hl * 14 : 0, a.repo ? 0.2 + hl * 0.2 : 0.06, !a.repo); S.restore();
         if (hl > 0.01) { S.save(); S.globalAlpha = hl; S.font = `26px ${MONO}`; S.fillStyle = WHITE; S.textAlign = 'center'; S.textBaseline = 'middle'; S.fillText(a.repo, O.cap[0], O.cap[1]); S.restore(); }
       }
       // the name beside the light: white, always there once it has arrived
-      S.save(); S.globalAlpha = sstep((p - 0.3) / 0.4); S.font = `28px ${MONO}`; S.fillStyle = WHITE; const n = sl.name; textBlock(S, wrap(S, a.id, n.w), n.x, n.y, n.a, n.v, 33); S.restore();
+      S.save(); S.globalAlpha = sstep((p - 0.7) / 0.3); S.font = `28px ${MONO}`; S.fillStyle = WHITE; const n = sl.name; textBlock(S, wrap(S, a.id, n.w), n.x, n.y, n.a, n.v, 33); S.restore();
     });
 
-    // 4 to 8 s: key cards, one per light, the newest at the bottom
-    const cards = agents.map((a, i) => { S.font = `30px ${MONO}`; const Z = O.feed.cards, lines = wrap(S, `site/keys/${a.id}.json`, Z.w - Z.pad * 2 - 14), h = lines.length * 36 + 40 + Z.pad; return { t0: LIT(i) + 0.35, h, draw(x, y, al, p) {
-      S.save(); S.globalAlpha = al; S.shadowColor = MINT; S.shadowBlur = 12 + 18 * (1 - p); rr(S, x, y, Z.w, h, 12); S.fillStyle = PANEL; S.fill(); S.shadowBlur = 0; S.strokeStyle = MINT; S.lineWidth = 2.5; S.stroke();
-      S.fillStyle = a.col; rr(S, x + 1, y + 12, 6, h - 24, 3); S.fill();
-      S.font = `30px ${MONO}`; S.fillStyle = WHITE; textBlock(S, lines, x + Z.pad + 14, y + Z.pad / 2 + 4, 'left', 'top', 36);
-      S.font = `26px ${MONO}`; S.fillStyle = MINT; S.textAlign = 'left'; S.textBaseline = 'middle'; S.fillText(a.fp, x + Z.pad + 14, y + h - Z.pad / 2 - 20); S.restore(); } }; });
-    feed(S, cards, O.feed.cards, t, 7.9);
-    agents.forEach((a, i) => { const tp = clamp((t - LIT(i)) / 0.4), Z = O.feed.cards; if (tp > 0 && tp < 1) dotTrail(S, slot(i).light, [Z.x + Z.w / 2, Z.bottom - 40], tp, a.col, 7); });
+    // 4 to 8 s: key cards in two fixed slots; a slot's old card has gone before the next one arrives
+    const Zc = O.feed.cards;
+    const cards = agents.map((a, i) => { S.font = `30px ${MONO}`; const lines = wrap(S, `site/keys/${a.id}.json`, Zc.w - Zc.pad * 2 - 14); return { a, i, lines, h: lines.length * 34 + 30 + Zc.pad }; });
+    const hA = Math.max(...cards.filter((c) => c.i % 2 === 0).map((c) => c.h), 0);
+    cards.forEach((c) => {
+      const tIn = LIT(c.i) + 0.35, nxt = cards[c.i + 2], tOut = nxt ? LIT(c.i + 2) + 0.35 - 0.05 : 8.1, p = clamp((t - tIn) / 0.3), al = eOut(p) * (1 - sstep((t - (tOut - 0.2)) / (nxt ? 0.2 : 0.4)));
+      const tp = clamp((t - LIT(c.i)) / 0.4), y = Zc.top + (c.i % 2 ? hA + 12 : 0);
+      if (tp > 0 && tp < 1) dotTrail(S, slot(c.i).light, [Zc.x + Zc.w / 2, y + c.h / 2], tp, c.a.col, 7);
+      if (al <= 0.01) return;
+      const x = Zc.x + 30 * (1 - eOut(p)), h = c.h;
+      S.save(); S.globalAlpha = al; S.shadowColor = MINT; S.shadowBlur = 12 + 14 * (1 - p); rr(S, x, y, Zc.w, h, 12); S.fillStyle = PANEL; S.fill(); S.shadowBlur = 0; S.strokeStyle = MINT; S.lineWidth = 2.5; S.stroke();
+      S.fillStyle = c.a.col; rr(S, x + 1, y + 12, 6, h - 24, 3); S.fill();
+      S.font = `30px ${MONO}`; S.fillStyle = WHITE; textBlock(S, c.lines, x + Zc.pad + 14, y + Zc.pad / 2 + 2, 'left', 'top', 34);
+      S.font = `26px ${MONO}`; S.fillStyle = MINT; S.textAlign = 'left'; S.textBaseline = 'middle'; S.fillText(c.a.fp, x + Zc.pad + 14, y + h - Zc.pad / 2 - 17); S.restore();
+    });
 
     // 8 to 12 s: one line per agent, its newest real commit, a mint tick for signed
     const rows = commits.map((c, j) => { const Z = O.feed.rows; S.font = `28px ${MONO}`; const lines = wrap(S, c.agent.id, Z.x + 608 - Z.id - 12 + (Z.w - 608)), h = lines.length * 34 + 18, r0 = 8.2 + 0.7 * j; return { t0: r0, h, draw(x, y, al) {

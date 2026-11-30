@@ -289,6 +289,24 @@ export const DATA = {
     "utc": "2026-11-30T00:50:32Z",
     "who": "cl-1.productions.sovereign-creation",
     "what": "v0.3: the AI label at 0.74 and captions at 0.72, so the whole pill clears the bottom fifth (creative director, note 7)"
+   },
+   {
+    "sha": "42efc0e",
+    "utc": "2026-11-30T00:51:00Z",
+    "who": "cl-1.critic",
+    "what": "Critic round on v0.2: stills and motion, with the synthetic panel"
+   },
+   {
+    "sha": "07e1743",
+    "utc": "2026-11-30T00:52:18Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.3 in build: scene list (end card held to the last frame), production record, data"
+   },
+   {
+    "sha": "251c95b",
+    "utc": "2026-11-30T00:53:00Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge PR #10"
    }
   ],
   "keys": [

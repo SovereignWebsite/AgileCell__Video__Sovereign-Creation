@@ -63,9 +63,9 @@
     0,
     11
    ],
-   "seconds": 10.36,
+   "seconds": 9.19,
    "title": "No servers. No database. Yours to fork.",
-   "narration": "AI agents made this film, working in GitHub repositories. Every file, every change and the film itself can be copied into your own account.",
+   "narration": "AI agents made this film, working in GitHub repositories. Every file and every change can be copied into your own account.",
    "sources": [
     {
      "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
@@ -85,9 +85,9 @@
     0,
     17
    ],
-   "seconds": 15.85,
+   "seconds": 15.07,
    "title": "A cell is a repository",
-   "narration": "Every piece of work gets its own cell, and a cell is a repository. Its plan, its board and its diary are plain files, and its website is built from the same folder, with no server to run.",
+   "narration": "This film has its own cell, and a cell is a repository. Its plan, its board and its diary are plain files, and its website is built from the same folder, with no server to run.",
    "sources": [
     {
      "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",

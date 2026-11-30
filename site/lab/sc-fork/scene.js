@@ -34,7 +34,7 @@ const lerp = (a, b, k) => a + (b - a) * k;
 
 // Layouts at design size. fw: folder width; o/c: unit centre x and top y for the original (start, end) and the copy.
 const LAY = {
-  port: { W: 720, H: 1280, fw: 300, fh: 150, sh: 140, o0: [360, 250], o1: [330, 60], c1: [500, 452], tag: 'left', below: false },
+  port: { W: 720, H: 1280, fw: 300, fh: 140, sh: 125, o0: [360, 250], o1: [330, 60], c1: [500, 458], tag: 'left', below: true },
   land: { W: 1280, H: 720, fw: 320, fh: 170, sh: 150, o0: [640, 52], o1: [320, 52], c1: [760, 52], tag: 'right', below: true },
 };
 

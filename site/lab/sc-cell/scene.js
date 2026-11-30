@@ -28,7 +28,7 @@ const LAY = {
     label: [360, 78, 28], bigC: [360, 450], bigW: 440,
     smallC: [360, 112], smallW: 150,
     panel: [56, 196, 608, 324], rowX: 96, rowY0: 236, rowDY: 44,
-    page: [56, 548, 608, 298], pageStack: true,
+    page: [56, 540, 608, 270], pageStack: true,
     cell: [360, 450], s: 0.56 },
   land: { W: 1280, H: 720,
     label: [640, 62, 28], bigC: [640, 300], bigW: 440,
@@ -88,18 +88,18 @@ function page(c, L, k, content) {
   // browser bar
   c.font = `26px ${MONO}`; const lines = wrapAddr(c, pw - 56), barH = 24 + lines.length * 32;
   c.fillStyle = '#0f1e3d'; c.fillRect(px, py, pw, barH); c.fillStyle = LINE; c.fillRect(px, py + barH, pw, 3);
-  c.globalAlpha = clamp(k * 3) * clamp((content - 0.0) * 2); c.fillStyle = WHITE; c.textBaseline = 'middle'; c.textAlign = 'left';
+  c.globalAlpha = clamp(k * 3); c.fillStyle = WHITE; c.textBaseline = 'middle'; c.textAlign = 'left';
   lines.forEach((l, i) => c.fillText(l, px + 24, py + 12 + 16 + i * 32));
   const by = py + barH + 3;
   // title bar
-  const t1 = clamp((content - 0.15) * 3);
+  const t1 = 1;
   c.globalAlpha = clamp(k * 3) * t1; c.fillStyle = WHITE; c.font = `bold 30px ${SANS}`; c.textBaseline = 'middle'; c.fillText('Sovereign creation', px + 24, by + 38);
   // lines
-  const lw = L.pageStack ? [0.5, 0.42, 0.5, 0.34] : [0.62, 0.55, 0.62, 0.4], vw = L.pageStack ? 0.38 : 0.45;
-  lw.forEach((f, i) => { const ti = clamp((content - 0.35 - i * 0.08) * 3); c.globalAlpha = clamp(k * 3) * ti; rr(c, px + 24, by + 74 + i * 26, (pw - 48) * f * ti, 12, 6); c.fillStyle = '#4f6a9c'; c.fill(); });
+  const lw = L.pageStack ? [0.5, 0.42, 0.5, 0.34] : [0.62, 0.55, 0.62, 0.4], vw = L.pageStack ? 0.32 : 0.45;
+  lw.forEach((f, i) => { const ti = clamp((content - 0.35 - i * 0.08) * 3); c.globalAlpha = clamp(k * 3) * ti; rr(c, px + 24, by + 66 + i * 26, (pw - 48) * f * ti, 12, 6); c.fillStyle = '#4f6a9c'; c.fill(); });
   // video frame
   const fv = clamp((content - 0.65) * 3), vwid = (pw - 48) * vw, vh = vwid * 0.56;
-  const vx = L.pageStack ? px + pw - 24 - vwid : px + 24, vy = L.pageStack ? by + 74 : by + 200;
+  const vx = L.pageStack ? px + pw - 24 - vwid : px + 24, vy = L.pageStack ? by + 66 : by + 200;
   c.globalAlpha = clamp(k * 3) * fv; rr(c, vx, vy, vwid, vh, 10); c.fillStyle = '#0f1e3d'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = MINT; c.stroke();
   c.beginPath(); c.moveTo(vx + vwid / 2 - 9, vy + vh / 2 - 13); c.lineTo(vx + vwid / 2 + 14, vy + vh / 2); c.lineTo(vx + vwid / 2 - 9, vy + vh / 2 + 13); c.closePath(); c.fillStyle = MINT; c.fill();
   if (!L.pageStack) { // landscape: a few more lines under the video, to fill the page
@@ -118,7 +118,7 @@ function draw(c, t, L) {
   const rowPos = (i) => [L.rowX + 20, L.rowY0 + i * L.rowDY];
   const tText = (i) => 4.15 + i * 0.6;                    // file i starts rising
   const sIdx = FILES.indexOf('site/');
-  const pageK = seg(t, 9, 10.4), content = seg(t, 10.0, 12.9);
+  const pageK = seg(t, 8.8, 9.3), content = seg(t, 9.5, 12.9);
   const draw13 = seg(t, 13, 14.4), pull = seg(t, 14.0, 16.0);
 
   // folder position and size
@@ -168,10 +168,10 @@ function draw(c, t, L) {
     if (pageK > 0) {
       const [rx, ry] = rowPos(sIdx), [px, py, pw, ph] = L.page; c.save(); c.globalAlpha = 1 - draw13; c.strokeStyle = MINT; c.lineWidth = 3; c.shadowColor = MINT; c.shadowBlur = 10;
       c.beginPath();
-      if (L.pageStack) { c.moveTo(P[0] + P[2] / 2, P[1] + P[3]); c.lineTo(P[0] + P[2] / 2, lerp(P[1] + P[3], py, seg(t, 9, 9.7))); }
-      else { c.moveTo(P[0] + P[2] - 14, ry); c.lineTo(lerp(P[0] + P[2] - 14, px, seg(t, 9, 9.7)), ry); }
+      if (L.pageStack) { c.moveTo(P[0] + P[2] / 2, P[1] + P[3]); c.lineTo(P[0] + P[2] / 2, lerp(P[1] + P[3], py, seg(t, 8.8, 9.3))); }
+      else { c.moveTo(P[0] + P[2] - 14, ry); c.lineTo(lerp(P[0] + P[2] - 14, px, seg(t, 8.8, 9.3)), ry); }
       c.stroke(); c.restore();
-      const g = seg(t, 9.5, 10.6), rx0 = rowPos(sIdx), L2 = Object.assign({}, L);
+      const g = seg(t, 9.0, 9.5), rx0 = rowPos(sIdx), L2 = Object.assign({}, L);
       const ax = L.pageStack ? P[0] + P[2] / 2 - 10 : px, ay = L.pageStack ? py : ry - 4, aw = L.pageStack ? 20 : 20, ah = L.pageStack ? 6 : 8;
       const nx = lerp(ax, px, g), ny = lerp(ay, py, g), nw = lerp(aw, pw, g), nh = lerp(ah, ph, g);
       c.save(); c.globalAlpha = (1 - draw13); c.translate(0, 0);

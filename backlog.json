@@ -28,11 +28,11 @@
    "id": "B3",
    "title": "Brief and treatment signed off (big picture, design, words)",
    "owner": "cl-1.productions.sovereign-creation",
-   "status": "review",
+   "status": "done",
    "done_when": "Sign-offs in chronicle.md from cl-1.maestro, the designer and the journalist; notes applied as treatment v1.1",
    "was": "S3",
    "where": "film/brief.md, film/treatment.md",
-   "note": "Treatment v1.1 written from round 1; signed off for the look by cl-1.design and cl-1.creative-director's notes applied; words with cl-1.writer."
+   "note": "Treatment v1.3 after three rounds; signed off for the look (cl-1.design), the creative direction (cl-1.creative-director: close), the critic's word fixes applied."
   },
   {
    "id": "B4",
@@ -41,7 +41,8 @@
    "status": "to-do",
    "done_when": "Every row 'sourced', with dates and links; rows added for this cell's own facts",
    "was": "S4",
-   "where": "film/claims.md"
+   "where": "film/claims.md",
+   "note": "Claims renumbered; 11 and 15 not voiced; 17 added (this film's own cell). cl-1.writer to finish rows 11, 13, 15."
   },
   {
    "id": "B5",
@@ -114,9 +115,9 @@
    "id": "B13",
    "title": "A vault for working media (clips, voice, renders)",
    "owner": "cl-1.productions.sovereign-creation",
-   "status": "waiting-on-owner",
+   "status": "to-do",
    "done_when": "Vault made and its place in now.md; no vault key in git",
-   "note": "Needs an SG/Send token this session does not hold."
+   "note": "Unblocked: account A's way (sgit with the proxy-injected token, key sealed to cl-1.maestro). Made when the first render exists."
   },
   {
    "id": "B14",

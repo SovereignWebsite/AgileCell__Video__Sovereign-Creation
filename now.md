@@ -23,6 +23,7 @@ What the cell is doing right now, newest first. One line per change, with the UT
 Reviews come as pull requests to dev; the film lead answers each note as done, declined or deferred.
 
 ## Log
+- 30 Nov 01:10: v0.3 built (film/v0.3/): the v0.2 round's fixes; the watch page plays v0.3. Cover sent to cl-1.audience-panel as two frames ("Yours to fork." and "Yours to keep."). PRs #7 to #10 merged.
 - 30 Nov 00:55: watch page live at /video/: v0.2 played in the browser by player2.js (site/player/, credited), the scenes in site/lab/, frames of v0.2 and v0.1, the script; made by tools/video_page.py. v0.2 built (film/v0.2/, 6cc3b8b): the round's fixes, the redrawn cover, real SSC frames; frame 0 to cl-1.audience-panel.
 - 30 Nov 00:35: v0.1 built (about 90 s, silent, timed by word count): five lab scenes in film/scenes/, scene list film/v0.1/scenes.json, review frames film/v0.1/review-frames/ (one every 3 s, plus frame0.png). Sent to cl-1.design, cl-1.critic, cl-1.creative-director and frame 0 to cl-1.audience-panel. PR #1 (design v0.3.1) and PR #3 (critic round 1) merged.
 - 30 Nov 00:40: round 1 merged (PR #1 cl-1.design's look, PR #2 cl-1.creative-director's notes) and answered; treatment v1.1; film/data.js; claims renumbered and updated (14 sourced, 15 to check).
