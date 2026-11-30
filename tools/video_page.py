@@ -154,5 +154,15 @@ if '/player/record-send.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/record-send.js"></script>\n</head>', 1)
 if '/player/touch.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/touch.js"></script>\n</head>', 1)
+# Every version at its own address (/v/<version>/): browsers keep a file for a while (GitHub Pages lets them cache
+# for 10 minutes), so a new version under the same URL could play with the old scenes, audio or code. The player,
+# the scene code and the live film move under /v/<live>/; the player's relative imports (../lab/<id>/scene.js) follow.
+V = f"v/{live}"
+shutil.rmtree(J("site/v"), ignore_errors=True); os.makedirs(J("site", V))
+for src, dst in (("site/player", "player"), ("site/lab", "lab"), ("site/video/live", "live")):
+    shutil.move(J(src), J("site", V, dst))
+sj = J("site", V, "live/scenes.json"); P2 = json.load(open(sj)); P2["brand_logo"] = f"/{V}/player/sws-wordmark-navy.svg"
+json.dump(P2, open(sj, "w"), indent=1, ensure_ascii=False)
+t = t.replace('src="/player/', f'src="/{V}/player/').replace('data-src="live/scenes.json"', f'data-src="/{V}/live/scenes.json"')
 open(p, "w").write(t)
 print(f"site/video/index.html: {live} live ({mmss}), {len(live_frames)} frames; earlier: {', '.join(earlier) or 'none'}")
