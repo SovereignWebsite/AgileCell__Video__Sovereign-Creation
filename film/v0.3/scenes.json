@@ -28,8 +28,8 @@
  "safe_area": {
   "scale": 1,
   "top": 0,
-  "captions": 0.76,
-  "label": 0.78
+  "captions": 0.72,
+  "label": 0.74
  },
  "cover_rule": "Frame 0 is the payoff (a silent 0.6 s thumb scene, sc-open at t 0): the headline inside y 280 to 1000, the cell folder with four named agent lights and a copy marked yours. No caption on frame 0. Creative direction v0.2; audience panel round 1.",
  "scenes": [
