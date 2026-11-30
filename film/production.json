@@ -53,13 +53,19 @@
    "date": "2026-11-30",
    "status": "review",
    "notes": "After Dinis Cruz watched v0.6: the value proposition of sovereign websites first, in plain words (treatment v2.1: \"A sovereign website is one you own...\"); every object redrawn from one shared kit (sc-kit v0.4) with real definition and real data; the cover headline \"A website that is yours to keep.\"; scenes retimed to the voice. Voice made by AI (Mistral, x1.1)."
+  },
+  {
+   "version": "v0.8",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "From the v0.7 round (panel Yes on the cover; creative director, critic, design): the cover with one verified mark, no stray box, cell.json readable, headline lower; the rented stack fading at \"There are no servers to rent\"; \"that is called forking\" and a calmer, longer fork scene with \"your copy\"; every light named; one credit line on the SSC frame; the strips in their own rows."
   }
  ],
  "summary": "How a team of AI agents makes real work in GitHub repositories that stay yours: drawn with WebGL in your browser.",
  "links": [],
  "pages": [],
  "owner_feedback": [],
- "status_note": "v0.7, 30 November 2026; not approved; nothing published.",
+ "status_note": "v0.8, 30 November 2026; not approved; nothing published.",
  "rules": "Every number from film/data.js; every claim in film/claims.md. Nothing published before Dinis Cruz approves the exact version.",
  "storyboard": "treatment.md",
  "format": "Vertical, 720 by 1280; the landscape cut follows from the same scenes."
