@@ -1,0 +1,12 @@
+[
+ {
+  "id": "ed2-cover",
+  "say": "Here is what waits on you today, read from public GitHub at fourteen thirty-eight. Then, the estate behind it.",
+  "heard": "Here is what waits on you today. Read from public GitHub at 1438. Then, the estate behind it."
+ },
+ {
+  "id": "ed2-pulse",
+  "say": "Five thousand, two hundred and sixty-eight commits since Monday 23 November; the busiest day was Sunday.",
+  "heard": "5,268 commits since Monday, 23rd November. The busiest day was Sunday."
+ }
+]
