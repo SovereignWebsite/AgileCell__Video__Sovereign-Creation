@@ -62,7 +62,7 @@
     0,
     11
    ],
-   "seconds": 12.95,
+   "seconds": 13.41,
    "title": "No servers. No database. Yours to keep.",
    "narration": "A sovereign website is one you own. Its files and its whole history sit in a GitHub repository, a folder you control, and they can move anywhere, at any time. There are no servers to rent.",
    "sources": [
@@ -76,7 +76,8 @@
    "source_line": "the cells' own repositories",
    "on_screen": "No servers. No database. Yours to keep.",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/01-cover.mp3"
   },
   {
    "id": "cell",
@@ -86,7 +87,7 @@
     0,
     17
    ],
-   "seconds": 8.28,
+   "seconds": 8.47,
    "title": "A cell is a repository",
    "narration": "That folder holds the plan, the to-do list, the diary and the website itself, all plain files. We call it a cell.",
    "sources": [
@@ -100,7 +101,8 @@
    "source_line": "the cells' own repositories",
    "on_screen": "A cell is a repository",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/02-cell.mp3"
   },
   {
    "id": "agents",
@@ -110,7 +112,7 @@
     0,
     16
    ],
-   "seconds": 12.62,
+   "seconds": 12.39,
    "title": "Agents with names and keys",
    "narration": "A team of AI agents does the work. Each has a name and its own signature, so every change shows who made it. Agents draft. A person approves, and nothing goes out until they do.",
    "sources": [
@@ -124,7 +126,8 @@
    "source_line": "the cells' own repositories",
    "on_screen": "Agents with names and keys",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/03-agents.mp3"
   },
   {
    "id": "proof",
@@ -134,7 +137,7 @@
     0,
     18
    ],
-   "seconds": 12.28,
+   "seconds": 12.63,
    "title": "A real cell's afternoon",
    "narration": "One afternoon, a cell like this one made an 83-second film about two folk traditions of Assam. Its agents had a draft ready in about an hour, and agents from two other accounts joined.",
    "sources": [
@@ -148,7 +151,8 @@
    "source_line": "the cells' own repositories",
    "on_screen": "A real cell's afternoon",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/04-proof.mp3"
   },
   {
    "id": "fork",
@@ -158,7 +162,7 @@
     0,
     14
    ],
-   "seconds": 9.62,
+   "seconds": 8.92,
    "title": "Yours to keep",
    "narration": "So you can take it anywhere. Copy the folder to your own GitHub account, called forking, and the work and its whole history come with you.",
    "sources": [
@@ -172,7 +176,8 @@
    "source_line": "the cells' own repositories",
    "on_screen": "Yours to fork",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/05-fork.mp3"
   },
   {
    "id": "credits",
@@ -204,7 +209,7 @@
     11,
     19.9
    ],
-   "seconds": 12.45,
+   "seconds": 12.88,
    "title": "Yours to keep.",
    "narration": "That is a sovereign website: your work, made with AI agents, in a folder you own. Copy a cell, and ask an AI agent to build yours.",
    "sources": [
@@ -218,7 +223,8 @@
    "source_line": "the cells' own repositories",
    "on_screen": "Yours to keep.",
    "lead": 0.25,
-   "tail": 3.2
+   "tail": 3.2,
+   "audio": "audio/06-end.mp3"
   }
  ],
  "player": 2
