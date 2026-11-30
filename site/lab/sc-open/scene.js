@@ -29,7 +29,7 @@ const seg = (t, a, b) => sstep((t - a) / (b - a));
 // design pixels. cov: folder centre, scale, fork centre; head: headline; end/cred: poses and text positions.
 const LAY = {
   port: { DW: 720, DH: 1280, line: 896,
-    cov: { f: [260, 765], s: 1.357, asp: 1.158, fs: 0.643, off: [301, 53], off2: [210, 200], mid: [360, 525], head: { x: 360, y: [335, 425, 515], size: 80, al: 'c' } },
+    cov: { f: [260, 765], s: 1.357, asp: 1.158, fs: 0.643, off: [301, 53], off2: [210, 235], mid: [360, 525], head: { x: 360, y: [335, 425, 515], size: 80, al: 'c' } },
     end: { f: [360, 205], s: 0.72, head: [360, 347], sub: [360, 430, 36, 620], addr: [[360, 535], [360, 577]], llms: [360, 645], src: [360, 705], split: true },
     cred: { f: [360, 245], s: 0.62, title: [[360, 380], [360, 426]], ids: [360, 500, 44], voice: [360, 745], src: [[360, 800], [360, 838]], al: 'c', srcSplit: true } },
   land: { DW: 1280, DH: 720, line: 504,
@@ -174,11 +174,11 @@ export async function create({ canvas, THREE, reduced }) {
     ctx.restore();
 
     // ---- the fork: a smaller, cooler copy of the whole folder, in front, lower right; dashed history lines and commits run to it
-    const q = t < 6.5 ? 1 - seg(t, 3.2, 4.0) : seg(t, 9, 10.6), forkIn = (t < 6.5 ? sstep((q - 0.6) / 0.4) : Math.min(1, q * 3)) * (1 - seg(t, 10.6, 11.3));
+    const q = t < 6.5 ? 1 : seg(t, 9, 10.6), forkIn = (t < 6.5 ? 1 - seg(t, 2.3, 2.8) : Math.min(1, q * 3)) * (1 - seg(t, 10.6, 11.3)); // the copy fades out by 2.8 s, clear of the names, and returns at the 9 s separation
     if (forkIn > 0.001) {
       const gF = geom(F), off = t < 6.5 ? [cov.off[0] * cs, cov.off[1] * lerp(1, 0.72, uh) * (port ? 1 : 1)] : cov.off2, drift = (t < 6.5 ? Math.min(Math.max(t - 0.6, 0), 2.4) : Math.max(t - 9, 0)) * 3;
       const fsc = lerp(cov.fs * 0.6, cov.fs * (t < 6.5 ? cs : 1), q);
-      const fx = lerp(F.x, F.x + off[0] + Math.sin(t * 0.8) * 3 * gm + drift, q), fy = lerp(F.y, F.y + off[1] + Math.sin(t * 0.6 + 1) * 3 * gm + drift * 0.4, q);
+      const b0 = t < 6.5 ? [F.x, F.y] : [F.x + 0.5 * off[0], F.y + 0.85 * off[1]], fx = lerp(b0[0], F.x + off[0] + Math.sin(t * 0.8) * 3 * gm + drift, q), fy = lerp(b0[1], F.y + off[1] + Math.sin(t * 0.6 + 1) * 3 * gm + drift * 0.4, q);
       const FF = { x: fx, y: fy, s: fsc, sy: fsc * 1.09, tabh: 37 * fsc, tabw: 126 * fsc, fill: 0.95, col: C.cool, open: 0, a: 0.95, glow: 0.4 + 0.3 * Math.sin(t * 1.4 + 2) * gm }, gC = geom(FF);
       ctx.save(); ctx.globalAlpha = forkIn;
       // history lines: from the main folder's right edge, over to the top of the copy

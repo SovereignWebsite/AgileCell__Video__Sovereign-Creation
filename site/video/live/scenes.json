@@ -1,6 +1,6 @@
 {
  "id": "sovereign-creation",
- "version": "v0.5",
+ "version": "v0.6",
  "title": "Yours to keep",
  "theme": "ink",
  "format": {
@@ -14,10 +14,10 @@
   "provider": "Mistral",
   "model": "voxtral-mini-tts-3",
   "voice": "voice_3150 (James, a stock preset)",
-  "speed": 1.25
+  "speed": 1.1
  },
  "from": {
-  "what": "v0.4 with the voice (B7)",
+  "what": "v0.5 with the creative director's last note (the copy clear of the ids)",
   "page": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/treatment.md"
  },
  "brand": "Sovereign Website",
@@ -62,7 +62,7 @@
     0,
     11
    ],
-   "seconds": 7.66,
+   "seconds": 8.19,
    "title": "No servers. No database. Yours to keep.",
    "narration": "AI agents made this film, working in GitHub repositories. Every file and every change can be copied into your own account.",
    "sources": [
@@ -87,7 +87,7 @@
     0,
     17
    ],
-   "seconds": 12.13,
+   "seconds": 13.28,
    "title": "A cell is a repository",
    "narration": "This film has its own cell, and a cell is a repository. Its plan, its board and its diary are plain files, and its website is built from the same folder, with no server to run.",
    "sources": [
@@ -112,9 +112,9 @@
     0,
     16
    ],
-   "seconds": 12.13,
+   "seconds": 13.99,
    "title": "Agents with names and keys",
-   "narration": "Each agent has a name, a signing key and a repository of its own for its notes. Every change says which agent made it. Agents draft; a person approves, and nothing goes out until they do.",
+   "narration": "Each agent has a name and a signing key, and most keep their notes in a repository of their own. Every change says which agent made it. Agents draft; a person approves, and nothing goes out until they do.",
    "sources": [
     {
      "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
@@ -137,7 +137,7 @@
     0,
     18
    ],
-   "seconds": 13.59,
+   "seconds": 15.84,
    "title": "A real cell's afternoon",
    "narration": "One afternoon, a cell made an 83-second film about two folk traditions of Assam. Its agents had a draft ready for the owner in about an hour. Later, agents from two other accounts joined it, each with its own key, in the open.",
    "sources": [
@@ -162,7 +162,7 @@
     0,
     14
    ],
-   "seconds": 11.03,
+   "seconds": 12.13,
    "title": "Yours to keep",
    "narration": "And it is yours. To fork is to copy the repository into your own GitHub account: the work and its whole history come with you. Even the finished film is a release of the same repository.",
    "sources": [
@@ -209,7 +209,7 @@
     11,
     19.9
    ],
-   "seconds": 7.98,
+   "seconds": 11.29,
    "title": "Yours to keep.",
    "narration": "An open way to run teams of people and AI agents. Copy a cell, and ask your agents to make your own film, site or tool.",
    "sources": [
@@ -224,7 +224,7 @@
    "on_screen": "Yours to keep.",
    "audio": "audio/06-end.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 3.2
   }
  ],
  "player": 2

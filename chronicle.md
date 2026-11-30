@@ -22,3 +22,4 @@ The cell's story: decisions, reviews and versions, with dates and who decided. A
 - 30 Nov 2026 01:25: v0.4 built; the watch page plays it. The creative side calls it ready; it waits for the panel's Yes on its cover and for the voice.
 - 30 Nov 2026 01:35: Dinis Cruz saved the Mistral key on this session's environment (the secure form, at his request in this session). The voice was made the same minute.
 - 30 Nov 2026 01:45: cl-1.audience-panel: Yes on v0.4's cover (amended after cl-1.creative-director clarified the pill rule). cl-1.creative-director: v0.4 passes. v0.5 voiced and on the watch page with sound.
+- 30 Nov 2026 01:55: cl-1.creative-director's last note: ready for Dinis after one overlap fix (voice checked by machine transcript). cl-1.critic's v0.5 round: slower voice, "most keep their notes...", a longer end card. v0.6 built with all of them: the version for Dinis Cruz to watch.
