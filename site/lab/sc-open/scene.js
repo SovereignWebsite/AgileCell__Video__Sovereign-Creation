@@ -5,6 +5,8 @@
 // trail (the fork). At "a folder you control" the folder opens on its real sheets; at "move anywhere" the copy leaves again.
 // The end card holds the folder small and signed; the credits follow. Everything is drawn on one 2D canvas in design pixels
 // (720x1280 or 1280x720, one layout each) and shown on a full-screen quad under an orthographic camera.
+// v0.10: beats retimed to the measured word times (ids on "own" 1.95, glide on "files" 3.15, open on "folder" 6.94, copy leaves
+// on "move" 8.84, rented things on "no servers" 11.54; end card: sub on "Your work" 15.65, address on "Copy" 19.86, /llms.txt on "ask" 21.16).
 // A lab scene component (see ../harness.js for the contract). render(t) is a pure function of t. Apache-2.0.
 import { DATA } from '../sc-data/data.js';
 import * as K from '../sc-kit/kit.js';
@@ -36,13 +38,13 @@ const LAY = {
   port: { DW: 720, DH: 1280, line: 896,
     head: { x: 360, y: [345, 427], size: 80, al: 'c', maxW: 608 },
     c0: [279, 734.5, 430, 295], c1: [279, 734.5, 430, 295], mid: [285, 545, 430, 295], cw: 140, ch: 96, off: [302, 72], rest2: [300, 115],
-    rent: [['dashboard', 230, 190, 200, 10.5], ['server', 230, 470, 246, 10.6], ['database', 130, 585, 652, 10.8]],
+    rent: [['dashboard', 230, 190, 200, 11.3], ['server', 230, 470, 246, 11.6], ['database', 130, 585, 652, 11.8]],
     end: { f: [360, 233, 240, 110], head: [360, 347], sub: [360, 430, 36], addr: [[360, 535], [360, 577]], llms: [360, 645], src: [360, 705], split: true },
     cred: { f: [360, 225, 180, 100], title: [[360, 330], [360, 374]], ids: [90, 440, 54], voice: [360, 720], src: [[360, 770], [360, 806]], al: 'c', srcSplit: true } },
   land: { DW: 1280, DH: 720, line: 504,
     head: { x: 64, y: [185, 280], size: 76, al: 'l', maxW: 600 },
     c0: [880, 325, 410, 310], c1: [880, 325, 410, 310], mid: [640, 255, 410, 310], cw: 128, ch: 90, off: [270, 120], rest2: [290, 120],
-    rent: [['dashboard', 230, 245, 185, 10.5], ['server', 230, 1035, 430, 10.6], ['database', 130, 245, 430, 10.8]],
+    rent: [['dashboard', 230, 245, 185, 11.3], ['server', 230, 1035, 430, 11.6], ['database', 130, 245, 430, 11.8]],
     end: { f: [640, 130, 200, 100], head: [640, 300], sub: [640, 362, 36], addr: [[640, 414]], llms: [640, 452], src: [640, 488], split: false },
     cred: { f: [220, 290, 300, 170], title: [[440, 150]], ids: [470, 215, 50], voice: [440, 440], src: [[440, 485]], al: 'l', srcSplit: false } },
 };
@@ -77,11 +79,11 @@ export async function create({ canvas, THREE, reduced }) {
     ctx.fillStyle = C.ground; ctx.fillRect(0, 0, DW, DH);
 
     // ---- poses
-    const tE = seg(t, 13.0, 13.4), tM = seg(t, 3.3, 4.4), uP = port ? seg(t, 0, 0.5) : 0, isC = t >= 26.3;
+    const tE = seg(t, 13.0, 13.4), tM = seg(t, 3.0, 4.1), uP = port ? seg(t, 0, 0.5) : 0, isC = t >= 26.3;
     const lm = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
     let P = lm(L.c0, L.c1, uP); P = lm(P, L.mid, tM); P = lm(P, L.end.f, tE); if (isC) P = L.cred.f.slice();
     const bob = Math.sin(t * 0.9) * 4 * gm * (1 - tE);
-    const opCover = lerp(0.25, 0.6, seg(t, 4.5, 6.0)), op = isC ? 0 : opCover * (1 - tE);
+    const opCover = lerp(0.25, 0.6, seg(t, 6.75, 8.25)), op = isC ? 0 : opCover * (1 - tE);
     const coverA = 1 - tE;
     const [cx, cy0, fw, fh] = P, cy = cy0 + bob;
     const light = ctx.createRadialGradient(cx, cy, 20, cx, cy, DH * 0.42);
@@ -93,13 +95,13 @@ export async function create({ canvas, THREE, reduced }) {
     // ---- the hero folder (the cell's own, signed). On the cover it has the tab "Sovereign-Creation"; later it is small and plain.
     const coverish = !isC && t < 13.0, small = fw < 330;
     const bounds = K.drawFolder(ctx, { x: cx, y: cy, w: fw, h: fh, label: coverish && !small ? TAB : '', sheets: small ? [] : FILES, lines: small ? [] : ['{', '  "cell": "' + cell.repo.split('/')[1] + '",', '  "title": "Sovereign creation",'], open: op, signed: true, tone: 'main', seal: 'front', plate: false, detail: fw < 160 ? 'low' : 'full', alpha: 1 });
-    const frontTop = Math.round(cy - fh / 2 + fh * (0.36 + 0.27 * op)), nA0 = (1 - seg(t, 3.9, 4.4)) * coverA * (isC ? 0 : 1);
+    const frontTop = Math.round(cy - fh / 2 + fh * (0.36 + 0.27 * op)), nA0 = (1 - seg(t, 3.6, 4.1)) * coverA * (isC ? 0 : 1);
 
     // ---- inside the folder: "AI agent team" and the three lights, first as roles, then as the real ids
     if (nA0 > 0.001 && fw > 330) {
       ctx.save(); ctx.globalAlpha = nA0;
       const rows = [['designer', 'cl-1.design', 1], ['critic', 'cl-1.critic', 2], ['writer', 'cl-1.writer', 3]], R = 6, pr = Math.max(46, K.lightPitch(R)), y0 = frontTop + 36;
-      const roleA = 1 - seg(t, 2.4, 2.8), idA = seg(t, 2.8, 3.2), ro = R * 3.3, lx = cx - fw / 2 + 8 + 20 + ro;
+      const roleA = 1 - seg(t, 1.75, 2.15), idA = seg(t, 2.15, 2.55), ro = R * 3.3, lx = cx - fw / 2 + 8 + 20 + ro;
       txt(ctx, 'AI agent', cx + fw / 2 - 8 - 20 - 62, frontTop + 52, 28, C.text, { w: 700 }); txt(ctx, 'team', cx + fw / 2 - 8 - 20 - 62, frontTop + 86, 28, C.text, { w: 700 });
       rows.forEach(([role, id, ci], i) => {
         const col = AGENT_COLS[IDS.indexOf(id)] ?? AGENT_COLS[ci], y = y0 + i * pr, pulse = 0.45 + 0.4 * Math.sin(t * 2.2 + i * 1.3) * gm, ph = t * 0.5 * gm + i;
@@ -112,20 +114,20 @@ export async function create({ canvas, THREE, reduced }) {
     // ---- the copy: smaller, cooler, with its own tab; a dotted trail runs to it from the folder
     let cA = 0, ccx = 0, ccy = 0;
     const rest1 = [cx + L.off[0], cy + L.off[1]];
-    if (t < 7.0) { cA = 1 - seg(t, 2.3, 2.8); ccx = rest1[0] + Math.sin(t * 0.8) * 3 * gm + gm * 3; ccy = rest1[1] + Math.sin(t * 0.6 + 1) * 3 * gm; }
-    else { const q = seg(t, 7.0, 9.5); cA = sstep((t - 7.0) / 0.5); const r2 = [cx + L.rest2[0], cy + L.rest2[1]], b0 = [cx + fw / 2 + 70, cy + 95];
+    if (t < 8.6) { cA = 1 - seg(t, 2.3, 2.8); ccx = rest1[0] + Math.sin(t * 0.8) * 3 * gm + gm * 3; ccy = rest1[1] + Math.sin(t * 0.6 + 1) * 3 * gm; }
+    else { const q = seg(t, 8.6, 11.1); cA = sstep((t - 8.6) / 0.5); const r2 = [cx + L.rest2[0], cy + L.rest2[1]], b0 = [cx + fw / 2 + 70, cy + 95];
       ccx = lerp(b0[0], r2[0], q) + gm * 2; ccy = lerp(b0[1], r2[1], q) + Math.sin(t * 0.8) * 3; }
-    cA *= (1 - seg(t, 10.2, 10.8)); if (isC) cA = 0;
+    cA *= (1 - seg(t, 10.6, 11.2)); if (isC) cA = 0;
     if (cA > 0.001) {
-      const trailA = cA * (t < 7.0 ? 1 : seg(t, 7.4, 8.6));
+      const trailA = cA * (t < 8.6 ? 1 : seg(t, 9.0, 10.2));
       if (trailA > 0.01) K.drawTrail(ctx, { x1: bounds.right - 8, y1: cy - fh * 0.22, x2: ccx, y2: ccy - L.ch / 2 - 18, color: C.cool, alpha: trailA * 0.95, phase: t * 0.8 * gm });
       K.drawFolder(ctx, { x: ccx, y: ccy, w: L.cw, h: L.ch, sheets: FILES, tone: 'copy', detail: 'low', alpha: cA });
     }
 
-    // ---- "no servers to rent" (line about 11.0 to 12.4 s): the four rented things stand round the folder, each fully in view and
-    // named in secondary text; they come in one by one (10.5 to 11.0 s), hold solid to 13.1 s, then dissolve by the cut at 13.4 s. Faded grey, shapes only.
+    // ---- "no servers to rent" (no@11.54, servers@11.84, rent@12.34, measured): the rented things stand round the folder, each fully in view and
+    // named in secondary text; they come in one by one (11.3 to 12.0 s), hold solid to 13.1 s, then dissolve by the cut at 13.4 s. Faded grey, shapes only.
     const rF = seg(t, 13.1, 13.4); // held to the cut (cl-1.design, v0.9 round)
-    if (!isC && t > 10.5 && t < 13.4) {
+    if (!isC && t > 11.2 && t < 13.4) {
       L.rent.forEach(([kind, rw, rx, ry, t0]) => {
         const rA = seg(t, t0, t0 + 0.2); if (rA < 0.001) return;
         const b = K.drawRented(ctx, { x: rx, y: ry, w: rw, kind, fade: rF, alpha: rA });
@@ -133,8 +135,8 @@ export async function create({ canvas, THREE, reduced }) {
       });
     }
 
-    // ---- cover headline: complete at 0, holds to about 2.8 s, gone by 3.3 s (before the folder glides up)
-    const hA = 1 - seg(t, 2.8, 3.3), hy = -seg(t, 2.8, 3.3) * 16;
+    // ---- cover headline: complete at 0, holds to 2.5 s, gone by 3.0 s (the folder glides up on "Its files", 3.15 s)
+    const hA = 1 - seg(t, 2.5, 3.0), hy = -seg(t, 2.5, 3.0) * 16;
     if (hA > 0.001) {
       const H = L.head; ctx.save(); ctx.globalAlpha = hA; ctx.translate(0, hy);
       ctx.font = `700 ${H.size}px ${FONT}`; const fit = Math.min(1, H.maxW / Math.max(...HEADLINE.map((s) => ctx.measureText(s).width))), size = Math.round(H.size * fit);
@@ -151,16 +153,16 @@ export async function create({ canvas, THREE, reduced }) {
         ctx.save(); ctx.globalAlpha = 0.25 * (1 - u) * amp; ctx.strokeStyle = C.white; ctx.lineWidth = 2; K.roundRect(ctx, e.f[0] - rw / 2, e.f[1] - rh / 2, rw, rh, 20); ctx.stroke(); ctx.restore();
       }
       const a1 = eIn(13.5, 14.0); ctx.save(); ctx.translate(0, (1 - a1) * 14); headLine(ctx, 'Yours to keep.', ctr, e.head[1], 80, 'c', a1); ctx.restore();
-      const a2 = eIn(14.0, 14.4); ctx.save(); ctx.globalAlpha *= a2; ctx.translate(0, (1 - a2) * 12);
+      const a2 = eIn(15.45, 15.85); ctx.save(); ctx.globalAlpha *= a2; ctx.translate(0, (1 - a2) * 12);
       if (port) { txt(ctx, 'An open way to run teams', e.sub[0], e.sub[1], 36, C.text); txt(ctx, 'of people and AI agents', e.sub[0], e.sub[1] + 46, 36, C.text); }
       else txt(ctx, 'An open way to run teams of people and AI agents', e.sub[0], e.sub[1], 36, C.text);
       ctx.restore();
-      const a3 = eIn(14.3, 14.7); ctx.save(); ctx.globalAlpha *= a3; ctx.translate(0, (1 - a3) * 10);
+      const a3 = eIn(19.65, 20.05); ctx.save(); ctx.globalAlpha *= a3; ctx.translate(0, (1 - a3) * 10);
       if (e.split) { const i = ADDR.indexOf('.video') + 6; txt(ctx, ADDR.slice(0, i), e.addr[0][0], e.addr[0][1], 30, C.text, { mono: 1 }); txt(ctx, ADDR.slice(i), e.addr[1][0], e.addr[1][1], 30, C.text, { mono: 1 }); }
       else txt(ctx, ADDR, e.addr[0][0], e.addr[0][1], 30, C.text, { mono: 1 });
       ctx.restore();
-      const a4 = eIn(14.6, 14.9); ctx.save(); ctx.globalAlpha *= a4; ctx.translate(0, (1 - a4) * 10); txt(ctx, '/llms.txt', e.llms[0], e.llms[1], 30, C.text, { mono: 1 }); ctx.restore();
-      const a5 = eIn(14.7, 15.0); ctx.save(); ctx.globalAlpha *= a5 * 0.75; txt(ctx, 'Sources: film/claims.md', e.src[0], e.src[1], 26, C.text); ctx.restore();
+      const a4 = eIn(20.95, 21.25); ctx.save(); ctx.globalAlpha *= a4; ctx.translate(0, (1 - a4) * 10); txt(ctx, '/llms.txt', e.llms[0], e.llms[1], 30, C.text, { mono: 1 }); ctx.restore();
+      const a5 = eIn(21.05, 21.35); ctx.save(); ctx.globalAlpha *= a5 * 0.75; txt(ctx, 'Sources: film/claims.md', e.src[0], e.src[1], 26, C.text); ctx.restore();
     }
 
     // ---- credits (20 to 25): the ids as lights, a clean left-aligned block

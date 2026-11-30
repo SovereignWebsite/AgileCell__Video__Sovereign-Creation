@@ -64,11 +64,11 @@ export async function create({ canvas, THREE, reduced }) {
     const bodyBottom = (cy) => cy + L.bh / 2;
     const mv = ease((t - 2.1) / 1.3);
     const oC = [lerp(L.o0[0], L.o1[0], mv), lerp(L.o0[1], L.o1[1], mv)];
-    const dim = sstep((t - 6.2) / 1.2), oA = lerp(1, 0.62, dim), oIn = sstep(t / 0.5);
+    const dim = sstep((t - 6.6) / 1.2), oA = lerp(1, 0.62, dim), oIn = sstep(t / 0.5);
     const pk = ease((t - 1.8) / 2.6), pkH = ease((t - 2.0) / 2.6);
     const cStart = [L.o1[0], L.o1[1]];
     // the copy flashes in place, then moves sideways first (clear of the original) and then down to its address
-    const sepX = port ? 520 : 620, k1 = ease((t - 2.2) / 1.6), k2 = ease((t - 3.8) / 2.2);
+    const sepX = port ? 520 : 620, k1 = ease((t - 2.35) / 1.6), k2 = ease((t - 3.0) / 2.2); // v0.10: born on 'Copy' 2.43; down early enough that its address clears the original's by 4.0 s
     const bob = t > 8.8 ? Math.sin((t - 8.8) * 1.7) * 3 * sstep((t - 8.8) / 1.0) : 0;
     const cPos = () => [lerp(lerp(cStart[0], sepX, k1), L.c1[0], k2), lerp(cStart[1], L.c1[1], k2)];
     const px = k1;
@@ -81,7 +81,7 @@ export async function create({ canvas, THREE, reduced }) {
     ADDR_LINES.forEach((s, i) => text(g, s, oLeft, labelY + 17 + i * 34, 28, '#ffffff', 'left', true, oIn * oA));
 
     // trail from original to copy
-    const lin = sstep((t - 3.4) / 0.8) * (1 - 0.4 * dim);
+    const lin = sstep((t - 5.55) / 0.8) * (1 - 0.4 * dim); // v0.10: the fork's line on 'forking' 5.79
     if (lin > 0) {
       // portrait: from beside the original's history down to just above the copy's address, never through its words
       const x1 = port ? oLeft + L.fw + 8 : oLeft + L.fw, y1 = port ? oC[1] + L.bh / 2 + 36 : oC[1] - L.bh / 2 - 20;
@@ -90,15 +90,15 @@ export async function create({ canvas, THREE, reduced }) {
     }
 
     // the film tag belongs to the original (a fork copies the files and history, not Releases)
-    const tk = ease((t - 7.4) / 1.4);
+    const tk = ease((t - 9.0) / 1.4); // v0.10: after 'come with you', in the closing hold
     if (tk > 0) {
-      const sway = t > 8.8 ? Math.sin((t - 8.8) * 1.3) * 3 * sstep((t - 8.8) / 1.0) : 0;
+      const sway = t > 10.4 ? Math.sin((t - 10.4) * 1.3) * 3 * sstep((t - 10.4) / 1.0) : 0;
       const tx = lerp(oC[0], L.tag[0], tk), ty = lerp(oC[1], L.tag[1], tk) + sway;
       drawFilmFrame(g, { x: tx, y: ty, w: 200, h: 112, credit: 'Releases: the film', creditW: 290, alpha: sstep(tk * 3) });
     }
 
     // original folder + history
-    const open = Math.sin(Math.PI * sstep((t - 1.6) / 1.6)) * 0.5;
+    const open = Math.sin(Math.PI * sstep((t - 1.8) / 1.6)) * 0.5;
     drawFolder(g, { x: oC[0], y: oC[1], w: L.fw, h: L.bh, label: TAB, sheets: FILES, lines: CELL_LINES, open, signed: true, tone: 'main', alpha: oIn * oA });
     const grow = sstep((t - 0.3) / 1.2);
     if (grow > 0.001) { g.save(); g.beginPath(); g.rect(oLeft - 2, oHistY - 2, L.fw + 4, L.hh * grow + 2); g.clip();
@@ -106,19 +106,20 @@ export async function create({ canvas, THREE, reduced }) {
     const cnt = `${N} commits`;
 
     // copy
-    if (t >= 2.0) {
-      const born = t < 2.3 ? Math.sin(Math.PI * clamp((t - 2.0) / 0.3)) * 0.5 : sstep((t - 2.3) / 0.25) * 0.5 + 0.5;
+    if (t >= 2.2) {
+      const born = t < 2.5 ? Math.sin(Math.PI * clamp((t - 2.2) / 0.3)) * 0.5 : sstep((t - 2.5) / 0.25) * 0.5 + 0.5;
       const cLeft = cC[0] - L.fw / 2, cHy = bodyBottom(cH[1]) + HIST_GAP;
       drawFolder(g, { x: cC[0], y: cC[1], w: L.fw, h: L.bh, label: 'your copy', sheets: FILES, lines: CELL_LINES, open: 0, signed: false, tone: 'copy', alpha: born });
-      const cg = sstep((t - 5.2) / 2.3);
+      const cg = sstep((t - 7.65) / 2.3); // v0.10: the copy's history on 'whole history' 7.87
       if (cg > 0.001) { g.save(); g.beginPath(); g.rect(cH[0] - L.fw / 2 - 2, cHy - 2, L.fw + 4, L.hh * cg + 2); g.clip();
         drawHistory(g, { x: cH[0] - L.fw / 2, y: cHy, w: L.fw, h: L.hh, n: N, colors: COLORS, alpha: born }); g.restore(); }
-      const la = sstep((t - 4.6) / 0.5), ly = cC[1] - L.bh / 2 - 40 - 10 - 17;
+      const la = sstep((t - 4.1) / 0.5), // v0.10: on 'GitHub account' 3.91 to 4.21 (not earlier: in portrait the copy must first clear the original's address)
+        ly = cC[1] - L.bh / 2 - 40 - 10 - 17;
       const parts = [['github.com/', '#ffffff'], ['your-name', C.amber]], AS = port ? 26 : 28; // 26 px in portrait keeps it clear of the original's history
       g.save(); g.font = `400 ${AS}px ${MONO}`; const ws = parts.map((p) => g.measureText(p[0]).width), tot = ws[0] + ws[1]; g.restore();
       let x = L.copyLabel === 'right' ? 664 - tot : cLeft;
-      parts.forEach((p, i) => { text(g, p[0], x, ly, AS, p[1], 'left', true, la); x += ws[i]; }); // full opacity from 5.1 s and held: the address is the copy's own
-      const ca = sstep((t - 8.3) / 0.6);
+      parts.forEach((p, i) => { text(g, p[0], x, ly, AS, p[1], 'left', true, la); x += ws[i]; }); // full opacity from 4.6 s and held: the address is the copy's own
+      const ca = sstep((t - 8.65) / 0.6); // on 'come with you' 8.87
       if (L.cntLeft) text(g, cnt, cH[0] - L.fw / 2 - 16, cHy + L.hh / 2, 28, C.sec, 'right', false, ca);
       else text(g, cnt, cH[0] + L.fw / 2 + 16, cHy + L.hh / 2, 28, C.sec, 'left', false, ca);
     }
@@ -128,7 +129,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   return {
     render(t, w, h) {
-      if (reduced) t = 10;
+      if (reduced) t = 11;
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; renderer.setSize(w, h, false); }
       draw(t, w, h); tex.needsUpdate = true; renderer.render(scene, camera);
     },

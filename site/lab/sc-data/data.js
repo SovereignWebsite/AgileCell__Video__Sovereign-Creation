@@ -679,6 +679,174 @@ export const DATA = {
     "utc": "2026-11-30T02:01:03Z",
     "who": "cl-1.productions.sovereign-creation",
     "what": "v0.9 scenes (in progress): the fork take at x1.0 with a 1.9 s tail (the critic: slow the clip, not more air)"
+   },
+   {
+    "sha": "ef0967a",
+    "utc": "2026-11-30T02:03:02Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.9: the rented things in view and labelled, the cover balanced, roles on the lights, the fork lower with the address in full, the fork voice at x1.0, 111 commits"
+   },
+   {
+    "sha": "c4e89cb",
+    "utc": "2026-11-30T02:03:15Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Watch page: v0.9 frames, live scenes and lab scenes"
+   },
+   {
+    "sha": "79e247c",
+    "utc": "2026-11-30T02:03:15Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Watch page: v0.9 is live"
+   },
+   {
+    "sha": "0344896",
+    "utc": "2026-11-30T02:03:53Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Cell state: v0.9 live, v0.8 render vaulted"
+   },
+   {
+    "sha": "6f9b8b7",
+    "utc": "2026-11-30T02:04:41Z",
+    "who": "cl-1.critic",
+    "what": "Critic round on v0.9: short, the v0.8 points answered"
+   },
+   {
+    "sha": "4e9c3da",
+    "utc": "2026-11-30T02:04:47Z",
+    "who": "cl-1.design",
+    "what": "Design round 6 on the v0.9 frames"
+   },
+   {
+    "sha": "ee8e35d",
+    "utc": "2026-11-30T02:04:49Z",
+    "who": "cl-1.design",
+    "what": "Design round 6: fix a typo"
+   },
+   {
+    "sha": "81bca93",
+    "utc": "2026-11-30T02:05:58Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.9 amended: no invoice in \"no servers to rent\" (cl-1.critic: it says \"no bills\", claim 11, unsourced); frames at 11.2, 12.0, 12.8 s re-taken"
+   },
+   {
+    "sha": "1c6e1df",
+    "utc": "2026-11-30T02:05:58Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge critic/v0.9: cl-1.critic short round on v0.9 (ready for the owner's watch)"
+   },
+   {
+    "sha": "fde6d59",
+    "utc": "2026-11-30T02:06:08Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Watch page: v0.9 amended scene (no invoice)"
+   },
+   {
+    "sha": "d927971",
+    "utc": "2026-11-30T02:07:23Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge design/review-v0.9: cl-1.design round 5 on v0.9"
+   },
+   {
+    "sha": "f4669bd",
+    "utc": "2026-11-30T02:10:58Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.9 amended from cl-1.design round 5: stack to the cut, gate arm clear of labels, chips held at full, \"creative director\", fork address clear; frames re-taken"
+   },
+   {
+    "sha": "11ab5ca",
+    "utc": "2026-11-30T02:11:02Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Watch page: v0.9 amended frames and scenes"
+   },
+   {
+    "sha": "57cf10e",
+    "utc": "2026-11-30T02:11:02Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Watch page: v0.9 amended"
+   },
+   {
+    "sha": "0472dca",
+    "utc": "2026-11-30T02:19:08Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Cell state: v0.9 ready for Dinis to watch; render vaulted"
+   },
+   {
+    "sha": "49d1e07",
+    "utc": "2026-11-30T14:08:59Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Hand-over: 18 voice clips for the estate debrief film v0.10 (its words, our voice pipeline), with timings and a machine transcript"
+   },
+   {
+    "sha": "79c2da8",
+    "utc": "2026-11-30T14:09:28Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Cell state: voice clips handed to the estate debrief cell"
+   },
+   {
+    "sha": "b5df84a",
+    "utc": "2026-11-30T14:10:47Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Hand-over: nine estate debrief clips re-voiced from the respelt script; timings and transcript updated"
+   },
+   {
+    "sha": "ae3cdf7",
+    "utc": "2026-11-30T14:19:57Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Hand-over: estate debrief v0.11, one clip (ed2-estate with the schedules line)"
+   },
+   {
+    "sha": "354006d",
+    "utc": "2026-11-30T14:21:29Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Hand-over: estate debrief v0.11, four clips after its cut for length (replaces the single v0.11 clip)"
+   },
+   {
+    "sha": "d92ccc1",
+    "utc": "2026-11-30T14:23:28Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Hand-over: estate debrief v0.11, cover and ask 4 re-voiced (audience panel's read)"
+   },
+   {
+    "sha": "76e7a64",
+    "utc": "2026-11-30T14:28:29Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Hand-over: estate debrief v0.11, cover, films and pulse re-voiced to the analyst's 14:19 data"
+   },
+   {
+    "sha": "af94769",
+    "utc": "2026-11-30T14:39:41Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Hand-over: estate debrief v0.12, cover and pulse re-voiced to the analyst's corrected 14:38 data"
+   },
+   {
+    "sha": "9a5d91c",
+    "utc": "2026-11-30T15:36:19Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Hand-over: estate debrief v0.15, six clips (each full ask as two scenes)"
+   },
+   {
+    "sha": "b632a99",
+    "utc": "2026-11-30T15:46:54Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.10 scenes (in progress): credits voiced (\"Made by AI agents. Approved by people.\"), \"Voice made by AI\" on the credits only (Dinis Cruz, on v0.9)"
+   },
+   {
+    "sha": "bd7a0d9",
+    "utc": "2026-11-30T15:47:46Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Hand-over: estate debrief v0.16, ed2-asks-1b (\"is on\"), with a pause after \"Why you\""
+   },
+   {
+    "sha": "6e76bfb",
+    "utc": "2026-11-30T15:48:25Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Hand-over: estate debrief v0.16, ed2-asks-1b final text (\"log-only\")"
+   },
+   {
+    "sha": "83cc746",
+    "utc": "2026-11-30T15:48:55Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.10: measured word timings per scene, for the Studio's opt-in caption timing (test data)"
    }
   ],
   "keys": [

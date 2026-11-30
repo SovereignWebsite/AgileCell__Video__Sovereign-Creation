@@ -1,6 +1,6 @@
 {
  "id": "sovereign-creation",
- "version": "v0.9",
+ "version": "v0.10",
  "title": "Yours to keep",
  "theme": "ink",
  "format": {
@@ -18,7 +18,7 @@
   "note": "The fork take is played at x1.0 (the critic: the fastest clip); the others at x1.1."
  },
  "from": {
-  "what": "v0.8 and its round (cl-1.design round 4, cl-1.critic, cl-1.audience-panel, cl-1.creative-director)",
+  "what": "v0.9 and Dinis Cruz's watch: audio aligned to the pictures, the credits voiced, the AI label on the credits only",
   "page": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/treatment.md"
  },
  "brand": "Sovereign Website",
@@ -31,7 +31,7 @@
   "captions": 0.72,
   "label": 0.755
  },
- "cover_rule": "Frame 0 is the payoff (a silent 0.6 s thumb scene, sc-open at t 0): the headline inside y 280 to 1000, the cell folder with three role words (designer, critic, writer) and its copy. No caption on frame 0. Creative direction v0.2; audience panel round 1.",
+ "cover_rule": "Frame 0 is the payoff (a silent 0.6 s thumb scene, sc-open at t 0): the headline inside y 280 to 1000, the cell folder with three role words (designer, critic, writer) and its copy. No caption on frame 0. Creative direction v0.2; audience panel round 1. From v0.10 (Dinis Cruz, 30 Nov): \"Voice made by AI\" shows on the credits only.",
  "scenes": [
   {
    "id": "thumb",
@@ -53,7 +53,8 @@
     }
    ],
    "source_line": "the cells' own repositories",
-   "on_screen": "No servers. No database. Yours to keep."
+   "on_screen": "No servers. No database. Yours to keep.",
+   "no_label": true
   },
   {
    "id": "cover",
@@ -78,7 +79,8 @@
    "on_screen": "No servers. No database. Yours to keep.",
    "lead": 0.25,
    "tail": 0.7,
-   "audio": "audio/01-cover.mp3"
+   "audio": "audio/01-cover.mp3",
+   "no_label": true
   },
   {
    "id": "cell",
@@ -103,7 +105,8 @@
    "on_screen": "A cell is a repository",
    "lead": 0.25,
    "tail": 0.7,
-   "audio": "audio/02-cell.mp3"
+   "audio": "audio/02-cell.mp3",
+   "no_label": true
   },
   {
    "id": "agents",
@@ -128,7 +131,8 @@
    "on_screen": "Agents with names and keys",
    "lead": 0.25,
    "tail": 0.7,
-   "audio": "audio/03-agents.mp3"
+   "audio": "audio/03-agents.mp3",
+   "no_label": true
   },
   {
    "id": "proof",
@@ -153,7 +157,8 @@
    "on_screen": "A real cell's afternoon",
    "lead": 0.25,
    "tail": 0.7,
-   "audio": "audio/04-proof.mp3"
+   "audio": "audio/04-proof.mp3",
+   "no_label": true
   },
   {
    "id": "fork",
@@ -178,7 +183,8 @@
    "on_screen": "Yours to fork",
    "lead": 0.25,
    "tail": 1.9,
-   "audio": "audio/05-fork.mp3"
+   "audio": "audio/05-fork.mp3",
+   "no_label": true
   },
   {
    "id": "credits",
@@ -188,7 +194,7 @@
     26.3,
     30.3
    ],
-   "seconds": 4.0,
+   "seconds": 4.63,
    "title": "Made by AI agents, approved by people",
    "narration": "",
    "sources": [
@@ -200,7 +206,11 @@
     }
    ],
    "source_line": "the cells' own repositories",
-   "on_screen": "Made by AI agents, approved by people"
+   "on_screen": "Made by AI agents, approved by people",
+   "audio": "audio/07-credits.mp3",
+   "say": "Made by AI agents. Approved by people.",
+   "lead": 0.25,
+   "tail": 0.7
   },
   {
    "id": "end",
@@ -225,7 +235,8 @@
    "on_screen": "Yours to keep.",
    "lead": 0.25,
    "tail": 3.2,
-   "audio": "audio/06-end.mp3"
+   "audio": "audio/06-end.mp3",
+   "no_label": true
   }
  ],
  "player": 2
