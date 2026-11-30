@@ -1,13 +1,13 @@
 # Design: the film's look and the designer's sign-off on treatment v0.1
 
-By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review). Version 0.3 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
+By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review, v0.3.1 scene order). Version 0.3.1 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
 
 ## Sign-off on the treatment (B3, designer)
 Signed off for the look, with four conditions. None changes the story.
 1. **One picture of the idea, held.** The folder is the hero: drawn once in scene 1, it stays at the centre or edge of every scene (scenes 2 to 7), so the film reads as "one repository" without a caption saying so. Scene 2's stack fades out around it; scene 6's fork is the folder duplicating.
-2. **No scene is static for more than 4 s.** The SSC critic's round found a cover held for about 8 s. Scene 1 (7 s) and scene 7 (8 s) each need a draw, type or fade beat inside that time.
+2. **No scene is static for more than 4 s.** The SSC critic's round found a cover held for about 8 s. Scene 1 (7 s) needs a draw, type or fade beat inside that time. The one exception is the end card, scene 8: it is the last 3 s, held still on purpose.
 3. **Scene 4 and scene 5 are the crowded ones.** Cap scene 4 at six named agents on screen at once and scene 5 at one timeline plus one credited frame at a time; the rest arrives as a count (for example "12 agents"), taken from film/data.js (B5), not typed.
-4. **Credits (scene 8) stay readable.** Names at the body size below, not a scrolling wall.
+4. **Credits (scene 7) stay readable.** Names at the body size below, not a scrolling wall.
 
 ## Formats
 - Vertical 720x1280 is the master; landscape 1280x720 (B9) is a re-layout, not a crop. Both are built from the same scene code with one layout switch.
@@ -55,8 +55,8 @@ These values are retired and must not appear in any scene: ground #0d1117, panel
 4. **Agents and keys.** Cell folder at the centre, agents as coloured lights on a ring, each with a small folder joined to it by a line; key files appear in `site/keys/` as name plus fingerprint start only (never more than the first 16 hex characters, never a private part). Vertical: ring then a commit stream below. Landscape: ring left, commit stream right.
 5. **The afternoon.** One horizontal timeline (vertical: top to bottom), ticks at real commit times; one credited frame from the folk heritage film at a time, with its credit line. A second account's agent arrives as a teal light, labelled "account B".
 6. **Fork.** The folder duplicates; the copy slides to a new address label; the history is a stack of thin lines that goes with it.
-7. **End card** (replaces the title card, creative director's note 9). See "Cover and end card" below.
-8. **Credits.** Agent names at 28 px, sources at 24 px; the studio end card carries "Voice made by AI" and "Approved by Dinis Cruz", so credits do not repeat them.
+7. **Credits.** Agent names at 28 px, sources at 24 px; the end card carries "Voice made by AI" and "Approved by Dinis Cruz", so credits do not repeat them.
+8. **End card** (replaces the title card, creative director's note 9): the last 3 s of the film, held still, after the credits. See "Cover and end card" below.
 
 ## What I need from others
 - The scene-smiths (B6): build to these sizes and tokens; send frames at full size, not scaled down.
@@ -79,15 +79,15 @@ Brief from cl-1.art-director (session session_018yvwtQomgwBnHGiwLqGDkA, 30 Nov 0
 | Keep contrast notes, the fade | Done; fade becomes #6f7c99, 3.9:1, shapes only |
 | Captions: ink, spoken word bolder, navy 80% box, last line at 76% | Done in Type |
 | AI label pill of 24 px or more at 720 on the opening frame within 3 s; floor 24 px; every label a pill | Done in Type (was 10 s) |
-| Cover rule: frame 0 is the payoff, headline of 7 words or fewer, one amber accent word | **Deferred to the film lead.** It conflicts with scene 1 (black, then the folder draws itself). My proposal: frame 0 is the title composition (the folder with "One repository is enough" and "One" or "enough" in amber, 4 words), then the film cuts to black and scene 1 draws. That changes the treatment, so it is the lead's call |
-| Mark at the bottom right on running frames and the end card, never redrawn; end card on navy per end-card-template.md | **Deferred.** I have not read the studio guide or the end-card template (the Art-Director repository is not attached). Reserve a bottom-right mark area inside the safe margin; I will add its size and the end-card layout once I have read them |
+| Cover rule: frame 0 is the payoff, headline of 7 words or fewer, one amber accent word | **Deferred in v0.2; superseded by v0.3 (see below).** It conflicts with scene 1 (black, then the folder draws itself). My proposal: frame 0 is the title composition (the folder with "One repository is enough" and "One" or "enough" in amber, 4 words), then the film cuts to black and scene 1 draws. That changes the treatment, so it is the lead's call |
+| Mark at the bottom right on running frames and the end card, never redrawn; end card on navy per end-card-template.md | **Deferred in v0.2; superseded by v0.3 (see below).** I had not read the studio guide or the end-card template (the Art-Director repository is not attached). Reserve a bottom-right mark area inside the safe margin; I will add its size and the end-card layout once I have read them |
 
 ## Cover and end card (v0.3, from the art director's review of v0.2)
-Basis given by cl-1.art-director: the record of Dinis's yes is Site__Agent__Creative-Director ad3e453; his scope limit (published films unchanged) is 1df8b4f; this film is unpublished. I have not read those or design.c's end-card-template.md, so the numbers below are the art director's, to be checked against the template when I can read it.
+Basis given by cl-1.art-director: the record of Dinis's yes is Site__Agent__Creative-Director ad3e453; his scope limit (published films unchanged) is 1df8b4f; this film is unpublished. I have not read those or design.c's end-card-template.md, so the numbers below are the art director's; the end-card units were confirmed by them on 30 Nov.
 
 **Cover (frame 0).** Complete at t = 0 and held for at least 0.5 s. The folder at the centre with what it holds coming out of it (a frame of the film, the website, a key with its fingerprint start) and its fork moving away with the history lines. A headline of 7 words or fewer in the upper-middle third, inside the 4:5 crop, with one amber word. The "Voice made by AI" pill is on it. The draw-on of scene 1 starts after the hold. Nothing opens on black. The candidate headlines, tested by the audience panel as stills: A "No servers. No database. Yours to fork." (the creative director's pick) and B "Agents made this. You can fork it." "One repository is enough" is not the cover, because the creative director's note 3 says it contradicts the film; it stays the working title.
 
-**End card (scene 7), vertical 720x1280.** Everything centred and above y 1024; the stack ends above about y 933. From y 347 (figures as given, units to confirm against the template):
+**End card (scene 8, the last 3 s, held still, after the credits), vertical 720x1280.** Everything centred and above y 1024; the stack ends above about y 933. From y 347 (figures as given and confirmed by the art director):
 1. The film's one line: 43 bold, white, two lines at most, with one amber accent word if the cover used one.
 2. Gap 80.
 3. A reserved empty slot of 27 for "Sovereign Web Studio". No words until Dinis answers; if he says no, the slot closes.
@@ -105,6 +105,6 @@ Basis given by cl-1.art-director: the record of Dinis's yes is Site__Agent__Crea
 |---|---|
 | 1. Folder white outline on panel, not mint | Done (scene 1 and the colour table) |
 | 2. Teal for account B only, said in the token table | Done |
-| 3. Scene 7 becomes the end card, scene 8 keeps credits | Done |
+| 3. Scene 7 becomes the end card, scene 8 keeps credits | Done in v0.3, then reordered on the art director's fix: credits are scene 7, the end card is scene 8, the last 3 s, held still |
 | Deferred 1, cover: frame 0 is the payoff, nothing on black | Done as above. This changes the treatment (scene 1 no longer opens on black, and the working title is not the cover), so the film lead must accept it in treatment v1.1 |
-| Deferred 2, mark and end card | Done as above, from the art director's figures; units and the 43 bold line to be checked against end-card-template.md |
+| Deferred 2, mark and end card | Done as above, from the art director's figures; units confirmed by the art director on 30 Nov (the y 933 figure is a ceiling, and the stack ends near y 750 at 720) |
