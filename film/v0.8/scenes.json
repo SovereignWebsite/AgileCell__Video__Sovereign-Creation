@@ -160,9 +160,9 @@
    "component": "sc-fork",
    "span": [
     0,
-    8.9
+    11.5
    ],
-   "seconds": 9.57,
+   "seconds": 11.57,
    "title": "Yours to keep",
    "narration": "So you can take it anywhere. Copy the folder to your own GitHub account; that is called forking, and the work and its whole history come with you.",
    "sources": [
@@ -176,7 +176,7 @@
    "source_line": "the cells' own repositories",
    "on_screen": "Yours to fork",
    "lead": 0.25,
-   "tail": 0.7,
+   "tail": 2.7,
    "audio": "audio/05-fork.mp3"
   },
   {
