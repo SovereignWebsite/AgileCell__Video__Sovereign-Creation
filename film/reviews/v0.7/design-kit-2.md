@@ -22,7 +22,7 @@ The folder is a repository: tab, seal, sheets with real file text, a lit front w
 3. **The "70 commits" number must come from data.js, not be typed.** It is real today; it will be wrong tomorrow. The same goes for the commit chip shas and the key fingerprints: generate them from git, not from literals.
 4. **"Dinis approves" in the gate pill.** In a scene about the process it is a statement of how the cell works; on a frame that could be read as this version being approved it is a claim. Keep it where the script says "nothing goes out until a person approves", and word it "a person approves" or "approved by a person" if it appears elsewhere. The rule is that "Approved by Dinis Cruz" appears only on the version he approves.
 5. **Gate posts** are still navy on navy with thin outlines; lift the post outline to the full panel outline colour so the gate reads at tile size.
-6. **Lights.** The fifth light (creative-director) and the first (productions) are both sky; that is allowed (colours repeat, names carry identity), but at a glance they read as the same agent. Give the fifth the lilac and the second the rose... if the kit's colour order allows; otherwise accept.
+6. **Lights.** The first (productions) and fifth (creative-director) are both sky. That is by design (design.md repeats sky and lilac for lights 5 and 6, and names carry identity), so no change; I note it only because at a glance they read alike, so keep the names beside them.
 
 ## Not reviewed
 Landscape, history lines and the trail, motion and encoding on navy, the kit in the rebuilt scenes. I will review those when the frames exist.
