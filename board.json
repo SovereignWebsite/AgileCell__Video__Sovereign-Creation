@@ -51,7 +51,7 @@
   },
   {
    "id": "B7",
-   "column": "waiting",
+   "column": "review",
    "what": "Voice v0.1, labelled 'Voice made by AI'; no music",
    "owner": "cl-1.productions.sovereign-creation"
   },

@@ -40,6 +40,10 @@ P = json.load(open(J("film", live, "scenes.json")))
 P["brand_logo"] = "/player/sws-wordmark-navy.svg"
 os.makedirs(J("site/video/live"), exist_ok=True)
 json.dump(P, open(J("site/video/live/scenes.json"), "w"), indent=1, ensure_ascii=False)
+if os.path.isdir(J("film", live, "audio")):
+    shutil.rmtree(J("site/video/live/audio"), ignore_errors=True); shutil.copytree(J("film", live, "audio"), J("site/video/live/audio"))
+voiced = any(s.get("audio") for s in P["scenes"])
+VOICE_NOTE = ("The voice is made by AI (Mistral Voxtral, a stock voice); no music. Press Play with sound on." if voiced else "Silent for now: the voice is not made yet, so the words play as captions, timed to how they will be spoken. The \"Voice made by AI\" label is there because the finished film will carry an AI voice.")
 total = sum(s["seconds"] for s in P["scenes"]); mmss = f"{int(total // 60)}:{int(total % 60):02d}"
 
 # small frames: frame 0 and one every 9 s
@@ -68,7 +72,7 @@ body = f'''<main id="main">
 <div class="mark">sovereign-creation.video.cells.sovereignweb.site</div>
 <h1>The film: Yours to keep</h1>
 <p class="lede">A short film on creating with agentic cells: GitHub repositories, one for the cell and one for each agent, where AI agents plan, make, review and publish work that stays yours. Made by this cell's agents; approved by people before anything is posted.</p>
-<p class="draft"><strong>Draft {e(live)}, not for posting.</strong> Not approved. Silent for now: the voice is not made yet, so the words play as captions, timed to how they will be spoken. The "Voice made by AI" label is there because the finished film will carry an AI voice.</p>
+<p class="draft"><strong>Draft {e(live)}, not for posting.</strong> Not approved. {VOICE_NOTE}</p>
 <h2 id="live">{e(live)}, played in your browser</h2>
 <p>Drawn on your device by the Studio's player as you watch, from <a href="{REPO}/blob/dev/film/{e(live)}/scenes.json">film/{e(live)}/scenes.json</a> and the scenes in <a href="{REPO}/tree/dev/film/scenes">film/scenes/</a>. Every number on screen comes from <a href="{REPO}/blob/dev/film/data.js">film/data.js</a>, generated from the cells' own git history.</p>
 <section class="player" data-player data-src="live/scenes.json" tabindex="0" aria-label="Player: Yours to keep, {e(live)}, {mmss}">

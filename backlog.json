@@ -67,10 +67,10 @@
    "id": "B7",
    "title": "Voice v0.1, labelled 'Voice made by AI'; no music",
    "owner": "cl-1.productions.sovereign-creation",
-   "status": "waiting-on-owner",
+   "status": "review",
    "done_when": "Timed to each scene, under 120 s",
    "was": "S7",
-   "note": "Blocked: the Studio's voice.py needs MISTRAL_API_KEY, which this session does not have. Asked Dinis and cl-1.maestro."
+   "note": "Voiced as v0.5 (film/v0.5/audio/), 69 s; the key saved by Dinis on this environment, 30 Nov. To be checked by ear."
   },
   {
    "id": "B8",
