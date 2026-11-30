@@ -12,7 +12,7 @@ import { drawFolder, drawLight, lightPitch, drawKeyCard, drawPage, drawFilmFrame
 
 | Function | Params (defaults) |
 |---|---|
-| `drawFolder(ctx, o)` | `x, y, w, h` (body size; the 40 px tab sits above it; `w >= 320` when it is the subject), `label` (tab text, 24 px mono; the tab grows to fit, never ellipsised), `sheets` (file names; the first is written on the front sheet), `lines` (up to 3 strings, the first lines of that file, 20 px), `open` 0..1 (0), `signed` (false: mint seam, seal on the tab corner, small seal on the front), `tone` `'main'` / `'copy'` / `'nohome'` ('main'), `plate` (text on the front's plate, 24 px; e.g. `'70 commits'`), `note` (pill under a `nohome` folder), `detail` `'low'` for small sizes (about 120 px wide: two sheets, no grain, no text), `alpha` |
+| `drawFolder(ctx, o)` | `x, y, w, h` (body size; the 40 px tab sits above it; `w >= 320` when it is the subject), `label` (tab text, 24 px mono; the tab grows to fit, never ellipsised), `sheets` (file names; the first is written on the front sheet), `lines` (up to 3 strings, the first lines of that file, 20 px), `open` 0..1 (0), `signed` (false: mint seam, seal on the tab corner, small seal on the front), `tone` `'main'` / `'copy'` / `'nohome'` ('main'), `seal` `'front'` / `'tab'` / `'both'` ('front': the one circled mint tick on the front, no tab rosette; the thin tab seam stays), `plate` (text on the front's plate, drawn only when a string is given, 24 px; e.g. `'70 commits'`), `note` (pill under a `nohome` folder), `detail` `'low'` for small sizes (about 120 px wide: two sheets, no grain, no text), `alpha` |
 | `drawLight(ctx, o)` | `x, y, r` (core radius, 12), `color`, `name` (pill to the right, `nameSize` 27, minimum 24), `nameBelow` (name centred under the light, 24 px, no pill), `pulse` 0..1 (halo), `phase` (radians, turns the orbit ticks), `detail` `'low'` (core and one halo), `alpha`. Returns the right edge |
 | `lightPitch(r = 12)` | the least centre-to-centre distance between two lights (2.2 x the orbit radius). Lay lights out with it |
 | `drawKeyCard(ctx, o)` | `x, y, w` (use `w >= 460`), `file` (24 px; wraps at "cl-1." and before ".json" and the card grows, never ellipsised), `fingerprint` (the first 8 hex digits are shown at 24 px; the identicon uses all the hex given, never more than 16), `color` (mint) |
@@ -22,6 +22,7 @@ import { drawFolder, drawLight, lightPitch, drawKeyCard, drawPage, drawFilmFrame
 | `drawGate(ctx, o)` | `x, y, w` (across both posts, 110 to 240), `open` 0..1 (a barrier arm pivots up from the left post; a padlock on it while closed), `approved` (mint tick circle and the amber lamp to the right, about 130 px more room), `who` (24 px pill under the gate, closed or open, e.g. `'a person approves'`) |
 | `drawHistory(ctx, o)` | `x, y` (top left), `w, h, n, colors`: n commit lines, 3 px with 1 px gaps, grouped into bands if n does not fit |
 | `drawTrail(ctx, o)` | `x1, y1, x2, y2, color, phase`: the dotted trail from an original to its copy |
+| `drawRented(ctx, o)` | `x, y, w`, `kind` `'server'` / `'database'` / `'invoice'` / `'dashboard'`, `fade` 0..1 (dissolves: alpha down, drifts down and sinks). The old way in the 'fade' tone (#6f7c99, shapes only): no words, no logos |
 | `identicon(fp)` | 25 booleans, row-major 5x5, mirrored; 15 free cells from the fingerprint's hex |
 | `seed(str)`, `roundRect(ctx, x, y, w, h, r)` | seeded PRNG `() => [0,1)`; a rounded-rectangle path |
 
@@ -41,7 +42,7 @@ import { drawFolder, drawLight, lightPitch, drawKeyCard, drawPage, drawFilmFrame
 
 ## What is decorative
 
-Nothing may depend on these: the folder's rear sheets' placeholder bars and text lines, the front sheet's 20 px `lines` and the plate's texture when no `plate` is given, the grain, the page's body lines, the film frame's miniature picture. Real, readable things are the 24 px names, labels and fingerprints.
+Nothing may depend on these: the folder's rear sheets' placeholder bars and text lines, the front sheet's 20 px `lines` and the grain, the page's body lines, the film frame's miniature picture. Real, readable things are the 24 px names, labels and fingerprints.
 
 ## One object in two tones
 

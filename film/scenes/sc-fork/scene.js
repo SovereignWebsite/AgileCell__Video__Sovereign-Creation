@@ -8,7 +8,7 @@ export const meta = {
   id: 'sc-fork',
   title: 'Yours to fork',
   beat: 'The folder and its history are copied to an address of your own; the film is a release of the original repository only.',
-  seconds: 8.9,
+  seconds: 11.5,
   sources: [
     { title: 'FORKING.md', url: 'https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/FORKING.md' },
     { title: 'RELEASES.md', url: 'https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/RELEASES.md' },
@@ -34,9 +34,9 @@ const lerp = (a, b, k) => a + (b - a) * k;
 // Layouts (design pixels). fw/bh: folder body; cx/by: body centre of the original at rest and its start; c: the copy.
 const LAY = {
   port: { W: 720, H: 1280, fw: 320, bh: 130, hh: 110, lab: 56,
-    o0: [360, 300], o1: [216, 239], c1: [504, 585], tag: [525, 232], copyLabel: 'right', cntLeft: true },
+    o0: [216, 239], o1: [216, 239], c1: [504, 585], tag: [525, 232], copyLabel: 'right', cntLeft: true },
   land: { W: 1280, H: 720, fw: 340, bh: 180, hh: 130, lab: 40,
-    o0: [640, 248], o1: [250, 248], c1: [900, 248], tag: [575, 262], copyLabel: 'left', cntLeft: false },
+    o0: [250, 248], o1: [250, 248], c1: [900, 248], tag: [575, 262], copyLabel: 'left', cntLeft: false },
 };
 
 function text(g, s, x, y, size, col, al = 'left', mono = true, alpha = 1) {
@@ -64,14 +64,16 @@ export async function create({ canvas, THREE, reduced }) {
     const bodyBottom = (cy) => cy + L.bh / 2;
     const mv = ease((t - 2.1) / 1.3);
     const oC = [lerp(L.o0[0], L.o1[0], mv), lerp(L.o0[1], L.o1[1], mv)];
-    const dim = sstep((t - 5.4) / 1.2), oA = lerp(1, 0.62, dim), oIn = sstep(t / 0.5);
+    const dim = sstep((t - 6.2) / 1.2), oA = lerp(1, 0.62, dim), oIn = sstep(t / 0.5);
     const pk = ease((t - 1.8) / 2.6), pkH = ease((t - 2.0) / 2.6);
-    const cStart = [L.o0[0] + 12, L.o0[1] + 10], arcX = port ? 40 : 0, arcY = port ? -20 : -34;
-    const bump = (k) => Math.sin(k * Math.PI);
-    const cPos = (k) => [lerp(cStart[0], L.c1[0], k) + bump(k) * arcX, lerp(cStart[1], L.c1[1], k) + bump(k) * arcY];
-    const bob = t > 6.5 ? Math.sin((t - 6.5) * 1.7) * 3 * sstep((t - 6.5) / 1.0) : 0;
-    const cC = cPos(pk); cC[1] += bob;
-    const cH = cPos(pkH); cH[1] += bob;
+    const cStart = [L.o1[0], L.o1[1]];
+    // the copy flashes in place, then moves sideways first (clear of the original) and then down to its address
+    const sepX = port ? 520 : 620, k1 = ease((t - 2.2) / 1.6), k2 = ease((t - 3.8) / 2.2);
+    const bob = t > 8.8 ? Math.sin((t - 8.8) * 1.7) * 3 * sstep((t - 8.8) / 1.0) : 0;
+    const cPos = () => [lerp(lerp(cStart[0], sepX, k1), L.c1[0], k2), lerp(cStart[1], L.c1[1], k2)];
+    const px = k1;
+    const cC = cPos(); cC[1] += bob;
+    const cH = cC;
 
     // original: address above (left aligned with the folder), history under it
     const oLeft = oC[0] - L.fw / 2, oHistY = bodyBottom(oC[1]) + HIST_GAP;
@@ -79,52 +81,53 @@ export async function create({ canvas, THREE, reduced }) {
     ADDR_LINES.forEach((s, i) => text(g, s, oLeft, labelY + 17 + i * 34, 28, '#ffffff', 'left', true, oIn * oA));
 
     // trail from original to copy
-    const lin = sstep((t - 2.2) / 0.8) * (1 - 0.4 * dim);
-    if (lin > 0 && pk > 0.03) {
+    const lin = sstep((t - 3.4) / 0.8) * (1 - 0.4 * dim);
+    if (lin > 0) {
       const x1 = port ? oLeft + L.fw - 24 : oLeft + L.fw, y1 = port ? oC[1] + L.bh / 2 - 10 : oC[1] - L.bh / 2 - 20;
       const x2 = port ? cC[0] - 60 : cC[0] - L.fw / 2, y2 = port ? cC[1] - L.bh / 2 - 60 : cC[1] - L.bh / 2 - 20;
       drawTrail(g, { x1, y1, x2, y2, color: C.cool, alpha: 0.9 * lin, phase: t * 0.6 });
     }
 
     // the film tag belongs to the original (a fork copies the files and history, not Releases)
-    const tk = ease((t - 6.0) / 1.4);
+    const tk = ease((t - 7.4) / 1.4);
     if (tk > 0) {
-      const sway = t > 7.4 ? Math.sin((t - 7.4) * 1.3) * 3 * sstep((t - 7.4) / 1.0) : 0;
+      const sway = t > 8.8 ? Math.sin((t - 8.8) * 1.3) * 3 * sstep((t - 8.8) / 1.0) : 0;
       const tx = lerp(oC[0], L.tag[0], tk), ty = lerp(oC[1], L.tag[1], tk) + sway;
       drawFilmFrame(g, { x: tx, y: ty, w: 200, h: 112, credit: 'Releases: the film', creditW: 290, alpha: sstep(tk * 3) });
     }
 
     // original folder + history
-    const open = Math.sin(Math.PI * sstep((t - 1.5) / 1.5)) * 0.5;
+    const open = Math.sin(Math.PI * sstep((t - 1.6) / 1.6)) * 0.5;
     drawFolder(g, { x: oC[0], y: oC[1], w: L.fw, h: L.bh, label: TAB, sheets: FILES, lines: CELL_LINES, open, signed: true, tone: 'main', alpha: oIn * oA });
     const grow = sstep((t - 0.3) / 1.2);
-    g.save(); g.beginPath(); g.rect(oLeft - 2, oHistY - 2, L.fw + 4, 4 + L.hh * grow); g.clip();
-    drawHistory(g, { x: oLeft, y: oHistY, w: L.fw, h: L.hh, n: N, colors: COLORS, alpha: oIn * oA }); g.restore();
+    if (grow > 0.001) { g.save(); g.beginPath(); g.rect(oLeft - 2, oHistY - 2, L.fw + 4, L.hh * grow + 2); g.clip();
+      drawHistory(g, { x: oLeft, y: oHistY, w: L.fw, h: L.hh, n: N, colors: COLORS, alpha: oIn * oA }); g.restore(); }
     const cnt = `${N} commits`;
 
     // copy
-    if (t >= 1.8) {
-      const born = sstep((t - 1.8) / 0.5);
+    if (t >= 2.0) {
+      const born = t < 2.3 ? Math.sin(Math.PI * clamp((t - 2.0) / 0.3)) * 0.5 : sstep((t - 2.3) / 0.25) * 0.5 + 0.5;
       const cLeft = cC[0] - L.fw / 2, cHy = bodyBottom(cH[1]) + HIST_GAP;
-      drawFolder(g, { x: cC[0], y: cC[1], w: L.fw, h: L.bh, label: TAB, sheets: FILES, lines: CELL_LINES, open: 0, signed: false, tone: 'copy', alpha: born });
-      const cg = sstep((t - 4.6) / 2.0);
-      g.save(); g.beginPath(); g.rect(cH[0] - L.fw / 2 - 2, cHy - 2, L.fw + 4, 4 + L.hh * cg); g.clip();
-      drawHistory(g, { x: cH[0] - L.fw / 2, y: cHy, w: L.fw, h: L.hh, n: N, colors: COLORS, alpha: born }); g.restore();
-      const la = sstep((t - 3.2) / 0.9), ly = cC[1] - L.bh / 2 - 40 - 10 - 17;
+      drawFolder(g, { x: cC[0], y: cC[1], w: L.fw, h: L.bh, label: 'your copy', sheets: FILES, lines: CELL_LINES, open: 0, signed: false, tone: 'copy', alpha: born });
+      const cg = sstep((t - 6.0) / 2.5);
+      if (cg > 0.001) { g.save(); g.beginPath(); g.rect(cH[0] - L.fw / 2 - 2, cHy - 2, L.fw + 4, L.hh * cg + 2); g.clip();
+        drawHistory(g, { x: cH[0] - L.fw / 2, y: cHy, w: L.fw, h: L.hh, n: N, colors: COLORS, alpha: born }); g.restore(); }
+      const la = sstep((t - 5.4) / 0.6), ly = cC[1] - L.bh / 2 - 40 - 10 - 17;
       const parts = [['github.com/', '#ffffff'], ['your-name', C.amber]];
       g.save(); g.font = `400 28px ${MONO}`; const ws = parts.map((p) => g.measureText(p[0]).width), tot = ws[0] + ws[1]; g.restore();
       let x = L.copyLabel === 'right' ? 664 - tot : cLeft;
       parts.forEach((p, i) => { text(g, p[0], x, ly, 28, p[1], 'left', true, la); x += ws[i]; });
-      const ca = sstep((t - 6.4) / 0.6);
+      const ca = sstep((t - 8.3) / 0.6);
       if (L.cntLeft) text(g, cnt, cH[0] - L.fw / 2 - 16, cHy + L.hh / 2, 28, C.sec, 'right', false, ca);
       else text(g, cnt, cH[0] + L.fw / 2 + 16, cHy + L.hh / 2, 28, C.sec, 'left', false, ca);
     }
-    text(g, cnt, oLeft + L.fw + 16, oHistY + L.hh / 2, 28, C.sec, 'left', false, sstep((t - 1.0) / 0.5) * oA);
+    if (L.cntLeft) text(g, cnt, oLeft, oHistY + L.hh + 24, 28, C.sec, 'left', false, sstep((t - 1.0) / 0.5) * oA);
+    else text(g, cnt, oLeft + L.fw + 16, oHistY + L.hh / 2, 28, C.sec, 'left', false, sstep((t - 1.0) / 0.5) * oA);
   }
 
   return {
     render(t, w, h) {
-      if (reduced) t = 8;
+      if (reduced) t = 10;
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; renderer.setSize(w, h, false); }
       draw(t, w, h); tex.needsUpdate = true; renderer.render(scene, camera);
     },

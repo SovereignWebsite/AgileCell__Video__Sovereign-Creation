@@ -34,13 +34,13 @@ const seg = (t, a, b) => sstep((t - a) / (b - a));
 // design pixels. cov: main folder at frame 0 (c0), eased (c1, portrait only), middle (mid); copy offsets; end/cred poses and text.
 const LAY = {
   port: { DW: 720, DH: 1280, line: 896,
-    head: { x: 360, y: [318, 408], size: 80, al: 'c', maxW: 640 },
-    c0: [279, 769, 430, 312], c1: [279, 659, 430, 312], mid: [300, 545, 430, 312], cw: 150, ch: 100, off: [302, 72], rest2: [275, 115],
-    end: { f: [360, 240, 240, 120], head: [360, 347], sub: [360, 430, 36], addr: [[360, 535], [360, 577]], llms: [360, 645], src: [360, 705], split: true },
+    head: { x: 360, y: [345, 427], size: 80, al: 'c', maxW: 608 },
+    c0: [279, 667.5, 430, 295], c1: [279, 667.5, 430, 295], mid: [285, 545, 430, 295], cw: 140, ch: 96, off: [302, 72], rest2: [300, 115],
+    end: { f: [360, 233, 240, 110], head: [360, 347], sub: [360, 430, 36], addr: [[360, 535], [360, 577]], llms: [360, 645], src: [360, 705], split: true },
     cred: { f: [360, 225, 180, 100], title: [[360, 330], [360, 374]], ids: [90, 440, 54], voice: [360, 720], src: [[360, 770], [360, 806]], al: 'c', srcSplit: true } },
   land: { DW: 1280, DH: 720, line: 504,
-    head: { x: 64, y: [185, 280], size: 76, al: 'l', maxW: 660 },
-    c0: [960, 325, 430, 310], c1: [960, 325, 430, 310], mid: [640, 255, 430, 310], cw: 150, ch: 100, off: [190, 120], rest2: [275, 120],
+    head: { x: 64, y: [185, 280], size: 76, al: 'l', maxW: 600 },
+    c0: [880, 325, 410, 310], c1: [880, 325, 410, 310], mid: [640, 255, 410, 310], cw: 128, ch: 90, off: [270, 120], rest2: [290, 120],
     end: { f: [640, 130, 200, 100], head: [640, 300], sub: [640, 362, 36], addr: [[640, 414]], llms: [640, 452], src: [640, 488], split: false },
     cred: { f: [220, 290, 300, 170], title: [[440, 150]], ids: [470, 215, 50], voice: [440, 440], src: [[440, 485]], al: 'l', srcSplit: false } },
 };
@@ -75,11 +75,11 @@ export async function create({ canvas, THREE, reduced }) {
     ctx.fillStyle = C.ground; ctx.fillRect(0, 0, DW, DH);
 
     // ---- poses
-    const tE = seg(t, 12.3, 13.4), tM = seg(t, 3.3, 4.4), uP = port ? seg(t, 0, 0.5) : 0, isC = t >= 26.3;
+    const tE = seg(t, 13.0, 13.4), tM = seg(t, 3.3, 4.4), uP = port ? seg(t, 0, 0.5) : 0, isC = t >= 26.3;
     const lm = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
     let P = lm(L.c0, L.c1, uP); P = lm(P, L.mid, tM); P = lm(P, L.end.f, tE); if (isC) P = L.cred.f.slice();
     const bob = Math.sin(t * 0.9) * 4 * gm * (1 - tE);
-    const opCover = 0.6 * seg(t, 4.5, 6.0), op = isC ? 0 : opCover * (1 - tE);
+    const opCover = lerp(0.25, 0.6, seg(t, 4.5, 6.0)), op = isC ? 0 : opCover * (1 - tE);
     const coverA = 1 - tE;
     const [cx, cy0, fw, fh] = P, cy = cy0 + bob;
     const light = ctx.createRadialGradient(cx, cy, 20, cx, cy, DH * 0.42);
@@ -88,18 +88,24 @@ export async function create({ canvas, THREE, reduced }) {
     const vg = ctx.createRadialGradient(DW / 2, DH / 2, Math.min(DW, DH) * 0.45, DW / 2, DH / 2, Math.max(DW, DH) * 0.75); vg.addColorStop(0, 'rgba(8,16,36,0)'); vg.addColorStop(1, 'rgba(8,16,36,0.5)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, DW, DH);
 
+    // ---- "no servers to rent": from 10.8 s the rented things stand round and behind the folder, then dissolve (11.6 to 13.2 s)
+    const rA = seg(t, 10.8, 11.4) * (isC ? 0 : 1), rF = seg(t, 11.6, 13.2);
+    if (rA > 0.001 && t < 13.4) {
+      const RX = [['dashboard', 230, 118, -185], ['database', 130, -172, -128], ['invoice', 120, 205, -20], ['server', 230, 30, 168]];
+      RX.forEach(([kind, rw, dx, dy]) => K.drawRented(ctx, { x: L.mid[0] + dx, y: L.mid[1] + dy, w: rw, kind, fade: rF, alpha: rA }));
+    }
+
     // ---- the hero folder (the cell's own, signed). On the cover it has the tab "Sovereign-Creation"; later it is small and plain.
-    const coverish = !isC && t < 12.3, small = fw < 330;
-    const bounds = K.drawFolder(ctx, { x: cx, y: cy, w: fw, h: fh, label: coverish && !small ? TAB : '', sheets: small ? [] : FILES, lines: small ? [] : ['{', '  "cell": "' + cell.repo.split('/')[1] + '",', '  "title": "Sovereign creation",'], open: op, signed: true, tone: 'main', detail: fw < 160 ? 'low' : 'full', alpha: 1 });
+    const coverish = !isC && t < 13.0, small = fw < 330;
+    const bounds = K.drawFolder(ctx, { x: cx, y: cy, w: fw, h: fh, label: coverish && !small ? TAB : '', sheets: small ? [] : FILES, lines: small ? [] : ['{', '  "cell": "' + cell.repo.split('/')[1] + '",', '  "title": "Sovereign creation",'], open: op, signed: true, tone: 'main', seal: 'front', plate: false, detail: fw < 160 ? 'low' : 'full', alpha: 1 });
     const frontTop = Math.round(cy - fh / 2 + fh * (0.36 + 0.27 * op)), nA0 = (1 - seg(t, 3.9, 4.4)) * coverA * (isC ? 0 : 1);
 
     // ---- inside the folder: "AI agent team" and the three lights, first as roles, then as the real ids
     if (nA0 > 0.001 && fw > 330) {
       ctx.save(); ctx.globalAlpha = nA0;
-      txt(ctx, 'AI agent team', cx, frontTop + 36, 28, C.text, { w: 700 });
-      const rows = [['designer', 'cl-1.design', 1], ['critic', 'cl-1.critic', 2], ['writer', 'cl-1.writer', 3]], R = 6, pr = Math.max(46, K.lightPitch(R)), y0 = frontTop + 36 + 40;
-      const roleA = 1 - seg(t, 2.4, 2.8), idA = seg(t, 2.8, 3.2), ro = R * 3.3;
-      ctx.font = `500 24px ${MONO}`; const pwMax = Math.max(...rows.map((r) => ctx.measureText(r[1]).width)) + 34, left = cx - (ro + 12 + pwMax) / 2, lx = left + ro;
+      const rows = [['designer', 'cl-1.design', 1], ['critic', 'cl-1.critic', 2], ['writer', 'cl-1.writer', 3]], R = 6, pr = Math.max(46, K.lightPitch(R)), y0 = frontTop + 36;
+      const roleA = 1 - seg(t, 2.4, 2.8), idA = seg(t, 2.8, 3.2), ro = R * 3.3, lx = cx - fw / 2 + 8 + 20 + ro;
+      txt(ctx, 'AI agent', cx + fw / 2 - 8 - 20 - 62, frontTop + 52, 28, C.text, { w: 700 }); txt(ctx, 'team', cx + fw / 2 - 8 - 20 - 62, frontTop + 86, 28, C.text, { w: 700 });
       rows.forEach(([role, id, ci], i) => {
         const col = AGENT_COLS[IDS.indexOf(id)] ?? AGENT_COLS[ci], y = y0 + i * pr, pulse = 0.45 + 0.4 * Math.sin(t * 2.2 + i * 1.3) * gm, ph = t * 0.5 * gm + i;
         if (roleA > 0.001) K.drawLight(ctx, { x: lx, y, r: R, color: col, name: role, alpha: roleA, pulse, phase: ph, nameSize: 24 });
@@ -112,9 +118,9 @@ export async function create({ canvas, THREE, reduced }) {
     let cA = 0, ccx = 0, ccy = 0;
     const rest1 = [cx + L.off[0], cy + L.off[1]];
     if (t < 7.0) { cA = 1 - seg(t, 2.3, 2.8); ccx = rest1[0] + Math.sin(t * 0.8) * 3 * gm + gm * 3; ccy = rest1[1] + Math.sin(t * 0.6 + 1) * 3 * gm; }
-    else { const q = seg(t, 7.0, 9.5); cA = sstep((t - 7.0) / 0.5); const r2 = [cx + L.rest2[0], cy + L.rest2[1]], b0 = [cx + 150, cy + 95];
+    else { const q = seg(t, 7.0, 9.5); cA = sstep((t - 7.0) / 0.5); const r2 = [cx + L.rest2[0], cy + L.rest2[1]], b0 = [cx + fw / 2 + 70, cy + 95];
       ccx = lerp(b0[0], r2[0], q) + gm * 2; ccy = lerp(b0[1], r2[1], q) + Math.sin(t * 0.8) * 3; }
-    cA *= (1 - seg(t, 11.8, 12.6)); if (isC) cA = 0;
+    cA *= (1 - seg(t, 10.4, 11.1)); if (isC) cA = 0;
     if (cA > 0.001) {
       const trailA = cA * (t < 7.0 ? 1 : seg(t, 7.4, 8.6));
       if (trailA > 0.01) K.drawTrail(ctx, { x1: bounds.right - 8, y1: cy - fh * 0.22, x2: ccx, y2: ccy - L.ch / 2 - 18, color: C.cool, alpha: trailA * 0.95, phase: t * 0.8 * gm });

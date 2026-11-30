@@ -56,8 +56,9 @@ export async function create({ canvas, THREE, reduced }) {
   const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), geo = new THREE.PlaneGeometry(2, 2);
   scene.add(new THREE.Mesh(geo, mat));
 
+  let avoid = [];
   function spark(S, a, b, p, col) { // a travelling dot with a short trail
-    const e = eOut(p); for (let k = 0; k < 7; k++) { const q = clamp(e - k * 0.035); S.globalAlpha = (1 - k / 7) * 0.8 * (1 - seg(p, 0.8, 1)); S.fillStyle = col; S.beginPath(); S.arc(lerp(a[0], b[0], q), lerp(a[1], b[1], q), 6 - k * 0.5, 0, 7); S.fill(); } S.globalAlpha = 1;
+    const e = eOut(p); for (let k = 0; k < 7; k++) { const q = clamp(e - k * 0.035); const px = lerp(a[0], b[0], q), py = lerp(a[1], b[1], q), near = avoid.some((r) => px > r[0] - 14 && px < r[2] + 14 && py > r[1] - 14 && py < r[3] + 14); if (near) continue; S.globalAlpha = (1 - k / 7) * 0.8 * (1 - seg(p, 0.8, 1)); S.fillStyle = col; S.beginPath(); S.arc(px, py, 6 - k * 0.5, 0, 7); S.fill(); } S.globalAlpha = 1;
   }
 
   function draw(t, w, h) {
@@ -66,9 +67,10 @@ export async function create({ canvas, THREE, reduced }) {
     const bg = S.createRadialGradient(O.W / 2, 500, 60, O.W / 2, 560, 1000); bg.addColorStop(0, '#142750'); bg.addColorStop(0.6, C.ground); bg.addColorStop(1, '#0a1630');
     S.fillStyle = bg; S.fillRect(0, 0, 1280, 1280); S.textBaseline = 'middle';
     const H = O.hero, R = O.rows, r = O.r;
+    S.font = `500 24px ${MONO}`; avoid = agents.map((a, i) => { const st = O.strip(i), w = S.measureText(a.name).width; return O.port ? [st[0] - w / 2, st[1] + 40, st[0] + w / 2, st[1] + 68] : [st[0] + 36, st[1] - 25, st[0] + 36 + w + 60, st[1] + 25]; });
     // the cell's folder: open while the agents come out, and again as the draft leaves
     const open = 0.8 * seg(t, 0.05, 0.4) * (1 - seg(t, 2.2, 2.8)) + 0.6 * seg(t, 6.4, 7.0) * (1 - seg(t, 7.6, 8.2));
-    drawFolder(S, { x: H.x, y: H.y, w: H.w, h: H.h, label: HERO, sheets: FILES, open, signed: true, tone: 'main' });
+    drawFolder(S, { x: H.x, y: H.y, w: H.w, h: H.h, label: HERO, sheets: FILES, open, signed: true, tone: 'main', seal: 'front', plate: false });
 
     // agents: lights with names and small home folders; in portrait the row then gathers into a zig-zag strip
     const mv = (i) => (O.port ? seg(t, 2.35 + 0.05 * i, 2.9 + 0.05 * i) : 0), fadeHome = 1 - seg(t, 2.4, 2.9);
@@ -79,7 +81,7 @@ export async function create({ canvas, THREE, reduced }) {
       const pulse = Math.max(0.15, clamp(1 - Math.abs(t - KT(i) - 0.2) / 0.4), clamp(1 - Math.abs(t - (6.4 + 0.1 * i) - 0.2) / 0.4)), ph = t * 0.5 + i;
       const rowA = 1 - seg(m, 0, 0.5), al = sstep(p * 2.5);
       if (rowA > 0.01) {
-        const right = drawLight(S, { x: pos[0], y: pos[1], r, color: a.col, name: p > 0.8 ? a.name : '', nameSize: 24, alpha: al * rowA, pulse, phase: ph });
+        const right = drawLight(S, { x: pos[0], y: pos[1], r, color: a.col, name: a.name, nameSize: 24, alpha: al * rowA, pulse, phase: ph });
         const fa = seg(t, AT(i) + 0.4, AT(i) + 0.8) * rowA * fadeHome;
         if (fa > 0.01) {
           const fl = R.fx - 50;
