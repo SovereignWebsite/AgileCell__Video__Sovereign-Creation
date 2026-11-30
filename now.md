@@ -23,6 +23,7 @@ What the cell is doing right now, newest first. One line per change, with the UT
 Reviews come as pull requests to dev; the film lead answers each note as done, declined or deferred.
 
 ## Log
+- 30 Nov 02:10: Dinis watched v0.6: "a good start"; keep improving; give the objects (folders) real definition, not stock icons; go back to the requester's brief: explain the value proposition of sovereign websites clearly, simply and from the start. Treatment v2.0 written (value proposition first, from CLAUDE.md's own rule); a kit-smith sub-agent is building one shared object kit (film/kit-brief.md); v0.7 next.
 - 30 Nov 02:00: v0.6 built: the version for Dinis to watch (79 s, voice x1.1, the creative director's and critic's last notes). The watch page plays it with sound. MP4 render running; then the vault.
 - 30 Nov 01:50: v0.5 (voiced, 69 s) plays with sound on the watch page. Panel Yes on v0.4's cover; creative director: v0.4 passes, last note after one watch with sound. Render of v0.5 to MP4 running (for the vault, then a GitHub Release once Dinis approves).
 - 30 Nov 01:35: B7 unblocked: Dinis saved the Mistral key on this environment (proxy-injected; checked: api.mistral.ai answers 200). v0.5 voiced (film/v0.5/audio/, six clips, 64.5 s of speech; Mistral voxtral-mini-tts-3, voice_3150, x1.25); about 69 s in all. Not yet checked by ear.
