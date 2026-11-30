@@ -1,6 +1,6 @@
 # Design: the film's look and the designer's sign-off on treatment v0.1
 
-By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review, v0.3.1 scene order, v0.3.3 end card). Version 0.3.3 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
+By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review, v0.3.1 scene order, v0.3.3 end card, v0.4 objects). Version 0.4 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
 
 ## Sign-off on the treatment (B3, designer)
 Signed off for the look, with four conditions. None changes the story.
@@ -26,6 +26,7 @@ One ground, one accent, named agent lights, a cap of six. Every text colour is a
 | Token | Value | On ground / on panel | Use |
 |---|---|---|---|
 | ground | #0f1e3d | | the background of every scene |
+| panel-light | #1f3a6b | derived | the lit top of an object's panel gradient, objects only, never text or flat areas. On it: white 11.2:1, mint 5.8:1, sky 5.6:1, secondary 4.6:1 (so keep secondary text on the plain panel) |
 | panel | #16294d | 1.15:1 to ground | cards, file tree, the folder's body; always with the outline |
 | outline | #3a4a6b | 1.86:1 on ground | 1 px outline of panels; decorative, never text |
 | text | #ffffff | 16.5 / 14.4 | captions, titles |
@@ -43,7 +44,7 @@ Teal is used for one thing: account B's light in scene 5, because a second accou
 
 **Agent lights.** Six lights need not be six hues: each light has its name beside it and its own position on the ring, so colour never carries identity alone. Order: sky, lilac, rose, sand, then sky and lilac again with different names. The cap of six on screen stays.
 
-No gradients on text, no drop shadows, no photographs of people (none anywhere in the film).
+No photographs of people (none anywhere in the film). **Depth and light are allowed on objects only** (panels, folders, cards, pages, film frames): a material gradient, edge highlights, grain, and a soft contact shadow under the object, with one light direction (from the top) in every scene. They are never allowed on text: no gradient on text, no glow or bloom behind a label, no shadow under text. (v0.4: agreed by the art director on 30 Nov, relayed by the film lead, after Dinis said the objects "look like stock icons".)
 
 ### Superseded (v0.1, 29 Nov 2026)
 These values are retired and must not appear in any scene: ground #0d1117, panel #161b22, line #30363d, text #f0f6fc, muted #9da7b3, accent green #3fb950, fade #6e7681, and the agent set #58a6ff, #d2a8ff, #ffa657, #f778ba, #79c0ff, #e3b341. Reason: they follow GitHub's dark theme, and no film wears another company's design system.
@@ -128,3 +129,22 @@ Layout as built in v0.3 (by eye, to measure; the title word has since changed, b
 | Art director agreed 30 Nov, conditions 1 to 7, scene 8 replaces the end-card template for this film | Recorded in "Cover and end card"; supersedes v0.3.2's "not recorded" note |
 | Condition 4: one source line on the card | Recorded as open: v0.3 has the source in the credits only. To check on the v0.4 end card, with condition 2 (bottom fifth clear, all content above y 1024) |
 | End title "Yours to keep." | Recorded; the layout is unchanged |
+
+## Objects (v0.4): the film's object kit
+The shared drawing module (sc-kit) follows these rules, passed to the kit-smith by the film lead on 30 Nov as binding.
+- **Sizes.** All text on an object is 24 px or more at 720 wide: tab label, key-card file name and fingerprint, commit chip, address bar, page title. Sheet file names are either 24 px or more (front sheet only) or drawn as texture lines with no text. Agent-light names 26 to 28 px.
+- **Keys.** The fingerprint on a key card is the first 16 hex characters only, never more, never any private part. The identicon is drawn in mint from the fingerprint. Teal never colours a cl-1 key.
+- **Colour meaning.** Mint is for signed things only. Teal is account B only. One amber per frame (Dinis's ring or key, or the headline word, not both).
+- **Film frame.** A credit line of 24 px or more in secondary text (for example "frame from AgileCell__Video__SSC-Folk-Heritage").
+- **History lines.** 3 px lines with 1 px gaps (2 px lines alias and shimmer at 720); group them if the count is large, with the count labelled.
+- **Folder.** Not a stock silhouette: irregular layer offsets (the back panel 6 to 10 px wider than the middle, sheets rotated about -2 to +1.5 degrees at different heights), a tab with a 45 degree shoulder, not centred. At least 320 px wide when it is the subject. A 2 px white outline at about 85% stays the dominant edge, with a 1 px inner highlight on the top edges and grain under 4% opacity.
+  - Signed repository: a mint seal (a 28 to 32 px circle with a check) on the tab corner, as well as the thin mint seam, so it reads at tile size.
+  - Copy: the same sheets with the same file names (a copy carries the files), outline white at about 60%, dashed along the tab only, a dotted trail to the original, and its own history lines with the same count.
+  - A repository with no home yet: dashed outline throughout, labelled "no home repository yet" at 24 px or more.
+
+## Revision v0.4, 30 Nov 2026
+| Point | Answer |
+|---|---|
+| Depth and light on objects only, never text; one light direction | Recorded under Colour; agreed by the art director 30 Nov (relayed by the film lead) |
+| panel-light #1f3a6b, derived, objects only | Added to the token table with contrast figures |
+| Kit rules (sizes, keys, colour meaning, film frame credit, history lines, folder) | Recorded under "Objects" |
