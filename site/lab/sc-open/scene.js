@@ -126,7 +126,7 @@ export async function create({ canvas, THREE, reduced }) {
     // folder pose through the film
     const tE = seg(t, 10.4, 11.8), tC = t >= 20 ? 1 : 0;
     const pos = (a, b, k2) => [lerp(a[0], b[0], k2), lerp(a[1], b[1], k2)];
-    const tM = seg(t, 3, 4.2), uP = port ? seg(t, 0.6, 1.4) : 0, uh = uP * (1 - tM), cs = 1 - 0.28 * uh; // portrait: the cover folder eases up and smaller (to y 575 to 815) clear of the captions
+    const tM = seg(t, 3.3, 4.4), uP = port ? seg(t, 0, 0.5) : 0, uh = uP * (1 - tM), cs = 1 - 0.28 * uh; // portrait: the cover folder eases up and smaller (to y 575 to 815) clear of the captions
     let fp = pos(pos([cov.f[0], lerp(cov.f[1], 694, uP)], cov.mid, tM), end.f, tE); fp = pos(fp, cred.f, tC);
     let fs = lerp(cov.s * cs, end.s, tE); let fsy = lerp(cov.s * cov.asp * cs, end.s, tE); fs = lerp(fs, cred.s, tC); fsy = lerp(fsy, cred.s, tC);
     const tabh = lerp(lerp(64 * cs, 34 * end.s, tE), 34 * cred.s, tC), tabw = lerp(lerp(310 * cs, 0.4 * 280 * end.s, tE), 0.4 * 280 * cred.s, tC);
@@ -153,7 +153,7 @@ export async function create({ canvas, THREE, reduced }) {
     folderFront(ctx, k, F);
     // the agents' names as the folder's contents: a light and an id per row, inside the body
     if (nA0 > 0.001) {
-      const { top, Y, h } = geom(F), cy = (top + Y + h) / 2, roleA = (1 - seg(t, 2.5, 3.1)) * nA0, idA = seg(t, 2.6, 3.2) * nA0;
+      const { top, Y, h } = geom(F), cy = (top + Y + h) / 2, roleA = (1 - seg(t, 2.4, 2.8)) * nA0, idA = seg(t, 2.8, 3.2) * nA0;
       const ag = ['design', 'critic', 'writer'].map((n) => IDS.find((i) => i.endsWith('.' + n))), roles = ['designer', 'critic', 'writer'];
       ctx.save(); bodyPath(ctx, F); ctx.clip();
       const rows = (labels, size, wt, mono, A, step) => {
@@ -174,7 +174,7 @@ export async function create({ canvas, THREE, reduced }) {
     ctx.restore();
 
     // ---- the fork: a smaller, cooler copy of the whole folder, in front, lower right; dashed history lines and commits run to it
-    const q = t < 6.5 ? 1 - seg(t, 3.2, 4.6) : seg(t, 9, 10.6), forkIn = Math.min(1, q * 3) * (1 - seg(t, 10.6, 11.3));
+    const q = t < 6.5 ? 1 - seg(t, 3.2, 4.0) : seg(t, 9, 10.6), forkIn = (t < 6.5 ? sstep((q - 0.6) / 0.4) : Math.min(1, q * 3)) * (1 - seg(t, 10.6, 11.3));
     if (forkIn > 0.001) {
       const gF = geom(F), off = t < 6.5 ? [cov.off[0] * cs, cov.off[1] * lerp(1, 0.72, uh) * (port ? 1 : 1)] : cov.off2, drift = (t < 6.5 ? Math.min(Math.max(t - 0.6, 0), 2.4) : Math.max(t - 9, 0)) * 3;
       const fsc = lerp(cov.fs * 0.6, cov.fs * (t < 6.5 ? cs : 1), q);
@@ -196,7 +196,7 @@ export async function create({ canvas, THREE, reduced }) {
     }
 
     // ---- cover headline: complete at 0, holds to about 3 s, fades by 3.8 s while the cards settle
-    const hA = (1 - seg(t, 3.0, 3.8)), hy = -seg(t, 3.0, 3.8) * 16;
+    const hA = (1 - seg(t, 2.8, 3.3)), hy = -seg(t, 2.8, 3.3) * 16;
     if (hA > 0.001) {
       const H = cov.head;
       ctx.save(); ctx.globalAlpha = hA; ctx.translate(0, hy); ctx.shadowColor = 'rgba(8,16,36,0.7)'; ctx.shadowBlur = 10 * k;

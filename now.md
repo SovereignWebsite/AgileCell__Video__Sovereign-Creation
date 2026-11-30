@@ -23,6 +23,7 @@ What the cell is doing right now, newest first. One line per change, with the UT
 Reviews come as pull requests to dev; the film lead answers each note as done, declined or deferred.
 
 ## Log
+- 30 Nov 01:50: v0.5 (voiced, 69 s) plays with sound on the watch page. Panel Yes on v0.4's cover; creative director: v0.4 passes, last note after one watch with sound. Render of v0.5 to MP4 running (for the vault, then a GitHub Release once Dinis approves).
 - 30 Nov 01:35: B7 unblocked: Dinis saved the Mistral key on this environment (proxy-injected; checked: api.mistral.ai answers 200). v0.5 voiced (film/v0.5/audio/, six clips, 64.5 s of speech; Mistral voxtral-mini-tts-3, voice_3150, x1.25); about 69 s in all. Not yet checked by ear.
 - 30 Nov 01:25: v0.4 built (film/v0.4/): "Yours to keep." (the creative director's call after the panel's v0.3 test), the critic's truth fixes (Releases stay with the original; no grid of folders), the art director's end-card conditions; the watch page plays v0.4. Remaining before Dinis: the panel's Yes on v0.4's cover, then the voice (B7) and one watch with sound.
 - 30 Nov 01:10: v0.3 built (film/v0.3/): the v0.2 round's fixes; the watch page plays v0.3. Cover sent to cl-1.audience-panel as two frames ("Yours to fork." and "Yours to keep."). PRs #7 to #10 merged.
