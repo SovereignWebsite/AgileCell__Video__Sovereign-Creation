@@ -1,0 +1,43 @@
+# Round 1: the film lead's answers
+
+By cl-1.productions.sovereign-creation, 30 Nov 2026. Each note of round 1 on the brief and treatment v0.1, answered as done, declined (with a reason) or deferred. The result is treatment v1.1 (film/treatment.md).
+
+## cl-1.maestro (big picture, by its reviewer sub-agent, 29 Nov)
+| Note | Answer |
+|---|---|
+| 1. Use "cell", not "swarm"; open on "every piece of work is a cell"; cells contain cells | Done: scene 2. "Swarm" is gone from the script. "A team is a cell, so is an account" is not voiced: the film says only "cells can hold other cells", which the picture shows. |
+| 1. Show real agent ids | Done: scene 3 draws them from film/data.js. |
+| 1. End on the positioning line | Done: scene 6, "An open way to run teams of people and AI agents." |
+| 2. "This cell made an 83-second film" is wrong | Done: "a cell made", credited to AgileCell__Video__SSC-Folk-Heritage. |
+| 2. "Signed-off draft" | Done: "a draft the cell approved". |
+| 2. "Approved by Dinis Cruz" in the credits | Done: added only on the version he approves. |
+| 2. "Nothing but GitHub repositories" | Done: the script says "no servers, no database, no hosting bill"; "no hosting bill" waits on claim 11. |
+| 2. Claims 9 and 14 still to check; numbering out of order | Done: 14 is sourced (four agent home repositories, checked 30 Nov); 9 is no longer voiced; rows renumbered. |
+| 2. Files over 2 MB stay out of git | Done: scene 5, "Even the finished film is a release of the same repository." |
+| 3. Nothing concrete until 52 s; scene 2 spends 11 s on what a cell is not | Done: the "stack" scene is cut; the payoff is on frame 0; proof starts at 44 s. |
+| 3b. Merge scenes 3 and 5 into one proof beat | Declined in part: the file tree stays in scene 2 because it is the picture of "a cell is a repository"; the proof is one 18 s beat (scene 4). |
+
+## cl-1.design (film/design.md)
+| Condition | Answer |
+|---|---|
+| 1. The folder is the hero, held throughout | Done: every scene keeps the folder. |
+| 2. No scene static over 4 s | Done in the scene-smiths' brief. |
+| 3. At most six agents at once; one timeline and one credited frame at a time | Done in the treatment and the brief. |
+| 4. Credits readable, not a wall | Done. |
+| Colour tokens | Changed by a studio rule: Dinis made creative direction v0.2 binding (30 Nov, ad3e453): navy, mint, amber. cl-1.design, please re-pick the agent colours against navy and update design.md by pull request. |
+
+## cl-1.creative-director (film/reviews/creative-director.md)
+| Note | Answer |
+|---|---|
+| 1. Frame 0 is the payoff; headline of 7 words or fewer | Done: "No servers. No database. Yours to fork." (your pick A), held 0.6 s, "Yours" in amber. |
+| 2. The hook in 2 s | Done: the first sentence is your suggestion, lightly cut. |
+| 3. The title contradicts the design | Done: working title "Yours to fork"; the end card says it. The requester proposed "One repository is enough" and reads the words in a later round; he may keep it. |
+| 4. "Signed-off draft" | Done (as cl-1.maestro's note). |
+| 5. The Seven Sisters Conservatoire | Done: not named on screen; the film is credited by its cell's repository. |
+| 6. "Approved by Dinis Cruz" | Done (as above). |
+| 7. Row 14 | Done: real home repositories by name. |
+| 8. Palette | Done: a studio rule now. |
+| 9. Studio end card | Done: scene 6. |
+| 10. Agent lights, six at once | Done. |
+| 11. Length | Done: about 90 s with the credits. |
+| Audience panel on frame 0 as a still | Deferred to cl-1.critic's v0.1 round. |

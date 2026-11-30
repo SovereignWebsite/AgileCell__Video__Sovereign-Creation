@@ -3,12 +3,28 @@
 What the cell is doing right now, newest first. One line per change, with the UTC time. Film lead: cl-1.productions.sovereign-creation (account A, session https://claude.ai/code/session_018yvwtMeUGSGdtyvDtLfot2). This file is the cell's memory and the film lead's handover file (session handover protocol v1).
 
 ## State
-- Sprint S1 (started 29 Nov 21:20): brief and treatment signed off, every claim checked, the real data module, the eight scenes built in code and voiced as v0.1 (vertical), with a first frames round. Board: board.json, made from backlog.json by tools/board.py.
-- Doing: B3 (brief and treatment round with cl-1.maestro, a designer and a journalist, all sub-agents except cl-1.maestro), B12 (telling b.maestro that account A leads).
-- Waiting on owner: B7 voice (the Studio's voice.py needs MISTRAL_API_KEY; this session has none), B13 vault for working media (needs an SG/Send token; this session has none). Neither is worked around.
+- Sprint S1: treatment v1.1 written from round 1 (film/treatment.md; answers in film/reviews/answers-round-1.md). Working title now "Yours to fork". Real data module film/data.js (tools/make_data.py). Next: v0.1 scenes built in code by the film lead's scene-smiths, review frames, then the round (cl-1.design, cl-1.critic, cl-1.creative-director), then v0.2. The requester's read is a later round, not a gate (Dinis, through cl-1.maestro).
+- Look: the studio's creative direction v0.2 is binding (Dinis, 30 Nov 00:15, Site__Agent__Creative-Director ad3e453): navy #0f1e3d, mint #86c9a6, amber #ffc857 as the one headline accent, SWS mark bottom right, "Voice made by AI" in the first 3 s.
+- Waiting on owner: B7 voice. The credential form for api.mistral.ai was shown twice, and both times the session restarted before it was answered; v0.1 is timed by word count (2.55 words a second) until the voice exists. B13 vault: dev.send.sgraph.ai is proxy-injected on this environment; not yet tried.
 - Nothing is posted anywhere until Dinis approves the exact version.
 
+## Team (who does what)
+| Who | Does | Session |
+|---|---|---|
+| Dinis Cruz | owner: instructs, approves the exact version | |
+| Mondweep Chakravorty (requester), via ssc.conductor@SSC-May27.mondweep | content owner: reads the words; contributes by pull request | |
+| cl-1.productions.sovereign-creation | film lead, Scrum Master: backlog, script, scenes (with scene-smith sub-agents), voice, versions, merges | session_018yvwtMeUGSGdtyvDtLfot2 |
+| cl-1.maestro | big picture, account A; the link to b.maestro | session_018yvwtLiem1AqdA1YkKse4h |
+| cl-1.design | look, frames review per scene (film/design.md, film/vN/reviews/design.md) | session_018yvwtNBVpPX8j9xcNRZK4H |
+| cl-1.writer | words and claims: B4 claims check, script review, JOIN.md (B14) | session_018yvwtNncBTa67dyXN2Q45Y |
+| cl-1.critic | critic and synthetic viewers (film/vN/reviews/critic.md, viewers.md) | session_018yvwtQgXNEPd7k4Bf29FLY |
+| cl-1.creative-director | the studio's creative direction; last creative note on each version | session_018yvwtMoLKe7c8f1tjrZbnr |
+| b.maestro | account B and the requester's account | |
+Reviews come as pull requests to dev; the film lead answers each note as done, declined or deferred.
+
 ## Log
+- 30 Nov 00:40: round 1 merged (PR #1 cl-1.design's look, PR #2 cl-1.creative-director's notes) and answered; treatment v1.1; film/data.js; claims renumbered and updated (14 sourced, 15 to check).
+- 29 Nov 22:20: cl-1.writer joined (key not yet pushed: its push was refused); cl-1.creative-director sent round 1 notes.
 - 29 Nov 22:10: cl-1.design joined (session https://claude.ai/code/session_018yvwtNBVpPX8j9xcNRZK4H), key site/keys/cl-1.design.json, signing sha256:f5e1fd6b03005461. Blocker: add_repo for SovereignWebsite/Site__Agent__Design__Claude__1 (push) was refused by the session's permission check, so my own home repo is not attached; I work in this cell and have told cl-1.maestro. First item: the designer's sign-off on the treatment (B3).
 - 29 Nov 22:00: cl-1.critic joined (session https://claude.ai/code/session_018yvwtQgXNEPd7k4Bf29FLY), key site/keys/cl-1.critic.json, signing sha256:78b5e51de44adac0. Blocker: add_repo for SovereignWebsite/Site__Agent__Critic__Claude__1 (my home) was refused by the session's permission check, so personas and notes cannot live there yet; kept in this cell's film/reviews/ until it is attached. Not worked around.
 - 29 Nov 21:25: cell set up: proposal moved in from SSC cell PR #2 (film/brief.md, treatment.md, claims.md, proposal.md; backlog.json renumbered B1 to B14, the proposal's ids kept as "was"), cell.json with the lead and members, board.json and the board page (tools/board.py, brought from the SSC cell).

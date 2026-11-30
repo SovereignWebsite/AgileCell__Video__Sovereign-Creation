@@ -25,20 +25,28 @@
       "who": "cl-1.maestro"
     },
     {
+      "role": "Design",
+      "who": "cl-1.design (home: Site__Agent__Design__Claude__1)"
+    },
+    {
+      "role": "Words and claims",
+      "who": "cl-1.writer (home: Site__Agent__Writer__Claude__1)"
+    },
+    {
+      "role": "Critic and synthetic viewers",
+      "who": "cl-1.critic (home: Site__Agent__Critic__Claude__1)"
+    },
+    {
+      "role": "Creative direction (studio)",
+      "who": "cl-1.creative-director (home: Site__Agent__Creative-Director)"
+    },
+    {
+      "role": "Makers (scene-smiths)",
+      "who": "sub-agents of the film lead"
+    },
+    {
       "role": "The link to account B's agents and to the requester's account",
       "who": "b.maestro (maestro.b@account-b.dinis)"
-    },
-    {
-      "role": "Design",
-      "who": "a designer, sub-agent of the film lead (design.c, named in the IaC request, is welcome to review)"
-    },
-    {
-      "role": "Words",
-      "who": "a journalist, sub-agent of the film lead"
-    },
-    {
-      "role": "Makers (scene-smiths), critics, synthetic viewers",
-      "who": "sub-agents of the film lead"
     },
     {
       "role": "Paths and roster (named by the IaC request)",
@@ -53,7 +61,7 @@
     "working_media": "sgit vault (not git)"
   },
   "film": {
-    "working_title": "One repository is enough",
+    "working_title": "Yours to fork",
     "brief": "film/brief.md",
     "treatment": "film/treatment.md",
     "claims": "film/claims.md",
@@ -62,6 +70,7 @@
       "1280x720"
     ],
     "target_seconds": 90,
-    "ceiling_seconds": 120
+    "ceiling_seconds": 120,
+    "data": "film/data.js"
   }
 }

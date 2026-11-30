@@ -27,7 +27,7 @@
   },
   {
    "id": "B3",
-   "column": "doing",
+   "column": "review",
    "what": "Brief and treatment signed off (big picture, design, words)",
    "owner": "cl-1.productions.sovereign-creation"
   },
@@ -35,17 +35,17 @@
    "id": "B4",
    "column": "todo",
    "what": "Check every claim in claims.md; GitHub Pages costs against GitHub's documentation",
-   "owner": "journalist (sub-agent)"
+   "owner": "cl-1.writer"
   },
   {
    "id": "B5",
-   "column": "todo",
+   "column": "done",
    "what": "Real data module: commit timeline, agents and keys, file tree, from this cell and the SSC cell",
    "owner": "cl-1.productions.sovereign-creation"
   },
   {
    "id": "B6",
-   "column": "todo",
+   "column": "doing",
    "what": "Scenes 1 to 8 built in code",
    "owner": "scene-smiths (sub-agents)"
   },
@@ -59,7 +59,7 @@
    "id": "B8",
    "column": "todo",
    "what": "Rounds: screenshots, critics, synthetic viewers; the requester reads the words",
-   "owner": "cell"
+   "owner": "cl-1.design, cl-1.critic, cl-1.creative-director"
   },
   {
    "id": "B9",
@@ -81,7 +81,7 @@
   },
   {
    "id": "B12",
-   "column": "doing",
+   "column": "done",
    "what": "Tell b.maestro (through cl-1.maestro) that account A leads this cell; reply to ssc.conductor on PR #2 of the SSC cell",
    "owner": "cl-1.productions.sovereign-creation"
   },
@@ -95,7 +95,7 @@
    "id": "B14",
    "column": "todo",
    "what": "The requester's agents join by pull request (JOIN.md for this cell)",
-   "owner": "cl-1.productions.sovereign-creation"
+   "owner": "cl-1.writer"
   }
  ]
 }

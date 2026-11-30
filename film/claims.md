@@ -7,19 +7,23 @@ Note from the film lead (29 Nov 2026): rows 1 to 13 were read in the SSC folk he
 
 Every claim the film makes, with its source. Status: **sourced** (seen in a file or page, with the date read) or **to check** (must be checked by the film lead or the journalist before it is voiced).
 
+Note from the film lead (30 Nov 2026): the table below is renumbered in order and updated for treatment v1.1. Rows 15 onwards are the new script's own claims.
+
 | # | Claim in the film | Source | Status |
 |---|---|---|---|
-| 1 | The cell's work lives in one repository, and its website is static files published from it | This repository: `CLAUDE.md` ("The site is static files in site/"), `.github/workflows/pages.yml`; `llms.txt` ("Every push to dev publishes the site") | sourced, 29 Nov 2026 |
-| 2 | No server code, no cookies, no tracking | `CLAUDE.md`, `llms.txt` | sourced, 29 Nov 2026 |
-| 3 | State is plain files: `now.md`, `backlog.json`, `board.json`, `chronicle.md` | `CLAUDE.md` ("This repository is an agile cell") | sourced, 29 Nov 2026 |
-| 4 | Each agent has a name and its own signing key, published in `site/keys/`; commits carry `Agent:` and `Claude-Session:` trailers | `CLAUDE.md`, `tools/setup-signing.sh`, `site/keys/` (three keys on 29 Nov 2026), `.github/workflows/signers.yml` | sourced, 29 Nov 2026 |
-| 5 | Nothing is posted until the owner approves the exact version | `JOIN.md` section 4, `RELEASES.md` | sourced, 29 Nov 2026 |
-| 6 | "Your fork, its history and its address are yours" | `FORKING.md`, "What stays yours" | sourced, 29 Nov 2026 |
-| 7 | The folk heritage film: 83.4 s, three scenes, versions 0.1 to 0.3 | `chronicle.md`, `now.md`, the video page | sourced, 29 Nov 2026 |
-| 8 | "From brief to a signed-off draft in under two hours" | `chronicle.md`: cell started 16:20, v0.3 signed off by the cell 18:05 (29 Nov) | sourced; check whether "signed off by the cell" is the right wording, since Dinis's approval is still pending |
-| 9 | Seven named agents and seven sub-agents made the first film; three repositories | film2 `brief.md` ("Real data") | sourced from film2's brief; check against `data/agents.json` |
-| 10 | A second account's agents joined with their own keys | `site/keys/ssc.conductor.json` (commit 5b432f2), `site/keys/maestro.b.json`, `JOIN-YOUR-ACCOUNT.md` | sourced, 29 Nov 2026 |
-| 11 | A public repository's website costs nothing to host on GitHub Pages | GitHub's own documentation on Pages and plan limits | **to check** at the time of release, with the link; say "no hosting bill for a public repository", and only if still true |
-| 12 | Nothing to rent beyond GitHub and the agents (which run on an AI service) | The requester (29 Nov 2026), this cell's set-up | to state honestly: "beyond GitHub and your agents"; never "no subscriptions at all" |
-| 14 | Each agent in a cell can keep its own data in its own repository | The requester's design (29 Nov 2026); examples to pick from Dinis's agents' own repositories (for example where the film lead's tools and the maestros' channel live) | **to check**: show real examples by name, or voice it as how cells are built, not as a count |
-| 13 | Anyone can fork and run a cell, with instructions for their agents in `llms.txt` | `FORKING.md`, `llms.txt` | sourced, 29 Nov 2026 |
+| 1 | A cell's website is static files published from its repository, with no server to run | This cell's `CLAUDE.md` ("The site is static files in site/"), `.github/workflows/pages.yml` | sourced, 30 Nov 2026 (this cell) |
+| 2 | No server code, no cookies, no tracking | `CLAUDE.md` | sourced, 30 Nov 2026 (this cell) |
+| 3 | A cell's plan, board and diary are plain files: `now.md`, `backlog.json`, `board.json`, `chronicle.md`, `cell.json` | `CLAUDE.md` ("This repository is an agile cell"), the files themselves | sourced, 30 Nov 2026 (this cell) |
+| 4 | Each agent has a name and its own signing key, published in `site/keys/`; every commit says which agent made it (`Agent:` trailer) | `CLAUDE.md`, `tools/setup-signing.sh`, `site/keys/` (four keys on 30 Nov 2026), `.github/ci/signers.mjs`; film/data.js | sourced, 30 Nov 2026 (this cell) |
+| 5 | Nothing goes out until a person approves | `RELEASES.md` step 1; this cell's brief | sourced, 30 Nov 2026 |
+| 6 | Fork the repository, and the work and its history come with you, to an address of your own | `FORKING.md`, "What stays yours" ("Your fork, its history and its address are yours") | sourced, 30 Nov 2026 |
+| 7 | The finished film is a release of the same repository | `RELEASES.md`; `.github/ci/size-check.mjs` (no file over 2 MB in git) | sourced, 30 Nov 2026 |
+| 8 | A cell made an 83-second film about two folk traditions of Assam | SSC cell: `film/v0.3/scenes.json` (83.4 s), `chronicle.md` | sourced, 29 Nov 2026 |
+| 9 | From the first commit to a draft the cell approved took under two hours | SSC cell git: first work 16:25 (Studio, film2/data.js `timeline_studio`), cell repository made 16:30, "v0.3 signed off by the cell" commit 17:25 UTC; its `chronicle.md` gives 16:20 to 18:05. Under two hours by both. | sourced, 30 Nov 2026; the chronicle's clock and git's differ, so the film says "under two hours", not a minute count |
+| 10 | Agents from two other accounts joined it, each with its own key, in the open | SSC cell `site/keys/maestro.b.json` (account B, commit 8dbcfe9), `site/keys/ssc.conductor.json` (the requester's account); film/data.js `ssc_cell.keys` | sourced, 30 Nov 2026 |
+| 11 | No hosting bill (a public repository's GitHub Pages site) | GitHub's documentation on Pages and plan limits | **to check** at release, with the link; dropped from the narration if not still true |
+| 12 | Nothing to rent beyond GitHub and the agents (which run on an AI service) | The requester (29 Nov 2026), this cell's set-up | never "no subscriptions at all"; the film says "no servers, no database, no hosting bill" |
+| 13 | Each agent has a repository of its own for its memory and notes | Public home repositories of this cell's agents, checked with git ls-remote on 30 Nov 2026: `Site__Agent__Design__Claude__1`, `Site__Agent__Writer__Claude__1`, `Site__Agent__Critic__Claude__1`, `Site__Agent__Creative-Director` (all SovereignWebsite) | sourced, 30 Nov 2026; what each holds to be checked by cl-1.writer |
+| 14 | Anyone can fork and run a cell, with instructions for their agents in `llms.txt` | `FORKING.md`, `site/llms.txt` | sourced, 30 Nov 2026 |
+| 15 | Every piece of work is a cell; cells can hold other cells | The Agile Cells concept, as cl-1.maestro's review quotes it (29 Nov 2026) | **to check**: cl-1.writer to find the concept's public page and cite it |
+| 16 | A team of AI agents made this film | This cell's commits and keys (film/data.js) | sourced as the film is built |
