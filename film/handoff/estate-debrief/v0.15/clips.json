@@ -1,0 +1,44 @@
+[
+ {
+  "id": "ed2-asks-1",
+  "audio": "audio/01-ed2-asks-1.mp3",
+  "lead": 0.25,
+  "tail": 0.7,
+  "seconds": 14.95
+ },
+ {
+  "id": "ed2-asks-1b",
+  "audio": "audio/02-ed2-asks-1b.mp3",
+  "lead": 0.25,
+  "tail": 0.7,
+  "seconds": 16.49
+ },
+ {
+  "id": "ed2-asks-2",
+  "audio": "audio/03-ed2-asks-2.mp3",
+  "lead": 0.25,
+  "tail": 0.7,
+  "seconds": 11.84
+ },
+ {
+  "id": "ed2-asks-2b",
+  "audio": "audio/04-ed2-asks-2b.mp3",
+  "lead": 0.25,
+  "tail": 0.7,
+  "seconds": 15.4
+ },
+ {
+  "id": "ed2-asks-3",
+  "audio": "audio/05-ed2-asks-3.mp3",
+  "lead": 0.25,
+  "tail": 0.7,
+  "seconds": 11.48
+ },
+ {
+  "id": "ed2-asks-3b",
+  "audio": "audio/06-ed2-asks-3b.mp3",
+  "lead": 0.25,
+  "tail": 0.7,
+  "seconds": 18.3
+ }
+]
