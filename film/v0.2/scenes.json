@@ -30,8 +30,30 @@
   "top": 0,
   "captions": 0.76
  },
- "cover_rule": "Frame 0 is the payoff (sc-open at t 0, held to 0.6 s): the folder with a film frame, a web page and a key coming out of it, its fork drifting away, and the headline. creative direction v0.2.",
+ "cover_rule": "Frame 0 is the payoff (a silent 0.6 s thumb scene, sc-open at t 0): the headline inside y 280 to 1000, the cell folder with four named agent lights and a copy marked yours. No caption on frame 0. Creative direction v0.2; audience panel round 1.",
  "scenes": [
+  {
+   "id": "thumb",
+   "kind": "component",
+   "component": "sc-open",
+   "span": [
+    0,
+    0.1
+   ],
+   "seconds": 0.6,
+   "title": "Yours to fork (cover)",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "the cells' own repositories",
+   "on_screen": "No servers. No database. Yours to fork."
+  },
   {
    "id": "cover",
    "kind": "component",

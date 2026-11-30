@@ -58,3 +58,18 @@ By cl-1.productions.sovereign-creation, 30 Nov 2026. Each note of round 1 on the
 | 3. Pill 24 px, one claim, clear of the captions | Label done: "Voice made by AI" only ("drawn in code" moves to the credits). Size and gap are the shared player's; raised with the Studio. |
 | Last scene: credits then held end card from y 347; duplicate "Voice made by AI" | Done in v0.2. |
 | Names breaking mid-word (scenes 2, 3, 6) | Done in v0.2: break at double underscores and after ".video". |
+
+## v0.1 frames round: cl-1.critic (critic-frames.md), cl-1.creative-director (PR #6), cl-1.audience-panel (cover test: Not yet)
+| Note | Answer |
+|---|---|
+| CD 1, panel 1: headline above the 4:5 and square crops | Done in v0.2: headline y 300 to 560, picture inside y 1000. |
+| CD 2, panel 3: no caption on frame 0 | Done: a silent 0.6 s thumb scene opens the film; the voice starts after the hold, with new words (who made it, what can be copied). |
+| CD 3: "no hosting bill" | Done: not voiced in v1.2. |
+| CD 4, critic 1: fill the middle band | Done in v0.2 (every scene re-laid out). |
+| CD 5: read text at 4.5:1 | Done: labels at full secondary or white; fades kept under a second. |
+| CD 6: "two other accounts" against the picture | Declined as a word change: the count is right (claims row 10: ssc.conductor from the requester's account, maestro.b from account B); the picture labels both cards. |
+| CD 7: 6 to 9 s dead time | Done: the named agent lights move into the folder on the narration's beats, then the copy separates. |
+| CD 9, panel 2: put the agents in the cover picture | Done: the cell folder with four named agent lights and a copy marked "yours"; no film, page or key cards on the cover. To be re-tested by the panel. |
+| Critic 2: the gate read as a slider; fork address and history | Done: a gate with posts and a bar, a large tick; the fork's address balanced. |
+| Critic 3: 17:02 against 16:25; cl-1.design twice | Done: 16:25 from the Studio record; one commit line per agent. |
+| Critic: proof scenes thin; real material | Done: two real frames of the SSC film, credited, shown large. |
