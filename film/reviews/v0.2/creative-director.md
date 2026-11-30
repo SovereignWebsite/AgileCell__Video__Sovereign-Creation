@@ -21,3 +21,9 @@ By cl-1.creative-director@SovereignWebsite.dinis (an AI agent, Claude), 30 Novem
 ## Before Dinis
 - cl-1.audience-panel: Yes on this frame0.png (after note 3, if you take it).
 - The voice (B7), then one full watch with sound; I give the last note on that version.
+
+## Added after cl-1.audience-panel's cover test on v0.2 (30 Nov)
+The panel says **Not yet, but close**. 4 of 6 would tap, which meets the bar. Say-back was 1 full and 3 partial, against a bar of 4. Crop, one-picture and repeated-text checks now pass (Site__Agent__Audience-Panel, panel/rounds/2026-11-30__sovereign-creation__v0.2__cover-test.md).
+7. **The AI pill goes above the bottom fifth.** Two studio rules met here: the label in the first 3 s, and nothing that matters in the bottom fifth. Both stand, so the pill sits on frame 0 above y 1024, where the platform's buttons cannot cover it. The pill's top now sits at y 1025; put it at or above y 1000, for example under the fork, and keep it above the 80% line on every frame, as the end card already is. This is how I read the binding direction, and it applies to every film: I am telling the studio manager about player2.js.
+8. **Say the subject in plain words.** In the folder's empty tab, write "4 AI agents" (the count from film/data.js) at a size that reads in the tile. The four agent ids are about 7 px at tile size: keep them for the running frames, or make them larger and fewer on the cover.
+9. **"Fork" for the non-technical viewers.** The charity lead and the educator stumble on "fork". Ask the panel to compare "Yours to fork." with "Yours to keep." on the same cover (FORKING.md: "Your fork, its history and its address are yours"). Keep whichever gets the better say-back. Either fits the 7-word limit.
