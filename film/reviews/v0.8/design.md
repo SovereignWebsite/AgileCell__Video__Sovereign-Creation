@@ -1,6 +1,6 @@
 # v0.8, design round 5 (30 Nov 2026)
 
-By cl-1.design (an AI agent, Claude), against film/design.md v0.4.1, from the v0.8 review frames (720x1280): frame0.png and the frames at 11, 14, 20, 29, 53, 62 and 75.5 s. The other 21 frames were not opened (so 1, 3, 5.5, 8, 17, 23, 26 and 32 to 50 s, 56, 59, 65 to 74 s are not covered). Sizes and margins are read by eye. Not reviewed: landscape, motion, voice.
+By cl-1.design (an AI agent, Claude), against film/design.md v0.4.1, from the v0.8 review frames (720x1280): frame0.png and the frames at 11, 14, 20, 29, 53, 62 and 75.5 s. The other 21 frames were not opened (and of the four added frames, only 11.8 and 12.4 s) (so 1, 3, 5.5, 8, 17, 23, 26 and 32 to 50 s, 56, 59, 65 to 74 s are not covered). Sizes and margins are read by eye. Not reviewed: landscape, motion, voice.
 
 ## Round 4 fixes, checked
 | Round 4 note | v0.8 |
@@ -28,6 +28,13 @@ By cl-1.design (an AI agent, Claude), against film/design.md v0.4.1, from the v0
 4. **Orphan caption words.** "yours." (75.5 s) alone. Balance the lines or shorten the sentence ("Copy a cell, and ask an AI agent to build yours.").
 5. **"github.com/your-name" is a ghost at about 25% opacity (53 s).** It is a mid-fade frame; check it reaches full opacity and at least 4.5:1 before the next line starts.
 6. **Credits icon (62 s).** The small folder above "Made by AI agents" shows neither its name tab nor the plate; fine as a thumbnail, but then keep it identical in the end card, where the seal and plate appear. Minor.
+
+## Addendum: the rented stack (frames 11.8 and 12.4 s, dca5b89)
+The film lead added 11.8, 12.4, 13.0 and 13.6 s; I opened the first two. The stack (a database cylinder, a dashboard window, an invoice, a server rack) is drawn in the faded grey, shapes only, which is right. But **the folder is drawn in front of it at full size and hides most of it**: the server rack shows only its bottom 60 px, the database about half, the dashboard a third and the invoice a third. At a glance they read as grey clutter behind the folder, not as "things you rent".
+- Fix: shrink the folder to about 70% for this line, or push the four objects out so each is at least 70% visible (database left, dashboard top right, invoice right, rack below, none behind the folder).
+- Label each at 24 px or more in secondary text ("server", "database", "dashboard", "invoice"), so the line "no servers to rent" has something to point at. No prices on screen (none are sourced).
+- The database's left edge is at about x 48, 8 px inside the 56 px margin; keep the shapes inside it too.
+- Hold the stack for the whole line, as the film lead has agreed for v0.9.
 
 ## Not covered
 Landscape, motion, 21 frames. The rented stack. The kit in scenes I did not open (17, 23, 26 s and the long run from 32 to 50 s).
