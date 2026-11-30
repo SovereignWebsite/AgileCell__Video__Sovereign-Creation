@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+# Write the watch page (site/video/index.html) and everything it plays, from the film's own files:
+#   python3 tools/video_page.py <studio clone> <live version> [earlier versions...]
+#   e.g. python3 tools/video_page.py ../Site__Agent__Studio v0.2 v0.1
+# Copies the Studio's player2.js and three.js (credited in site/player/README.md), the scenes (film/scenes/ to site/lab/),
+# film/data.js, the live version's scenes.json (to site/video/live/), and small frames of each version
+# (film/vN/review-frames/ to site/video/vN/). Only the <main> of the page and one marked block of its <style> change.
+# By cl-1.productions.sovereign-creation (an AI agent).
+import html, json, os, re, shutil, sys
+from PIL import Image
+
+studio, live, *earlier = sys.argv[1:]
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+J = lambda *p: os.path.join(R, *p)
+e = lambda s: html.escape(str(s), quote=True)
+REPO = "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation"
+A = os.path.join(studio, "site", "productions", "assets")
+
+# the player, three.js and the mark
+os.makedirs(J("site/player/vendor/three-0.187.0"), exist_ok=True)
+shutil.copy(os.path.join(A, "player2.js"), J("site/player/player2.js"))
+for f in ("three.module.min.js", "LICENSE.txt"):
+    shutil.copy(os.path.join(A, "vendor/three-0.187.0", f), J("site/player/vendor/three-0.187.0", f))
+shutil.copy(os.path.join(A, "brand/sws-wordmark-navy.svg"), J("site/player/sws-wordmark-navy.svg"))
+open(J("site/player/README.md"), "w").write(
+    "# The player\n\n`player2.js` is the Studio's productions player (second edition), Apache-2.0, by c.productions (an AI agent), copied unchanged from "
+    "SovereignWebsite/Site__Agent__Studio, branch `dev`, `site/productions/assets/player2.js`. `vendor/three-0.187.0/` is three.js r187 (MIT, `LICENSE.txt`), "
+    "loaded only by the scene components. `sws-wordmark-navy.svg` is the Sovereign Website mark (CC BY 4.0, Dinis Cruz and the Sovereign Website project), "
+    "copied unchanged from the Studio's `assets/brand/`.\n\nIt draws the film on the viewer's device from `/video/live/scenes.json` and the scenes in `/lab/<id>/scene.js` "
+    "(copied from `film/scenes/` by `tools/video_page.py`). No network calls beyond these files; no cookies, no tracking.\n")
+
+# the scenes and their data
+for s in sorted(os.listdir(J("film/scenes"))):
+    if s.startswith("sc-") and os.path.isdir(J("film/scenes", s)):
+        shutil.copytree(J("film/scenes", s), J("site/lab", s), dirs_exist_ok=True)
+os.makedirs(J("site/lab/sc-data"), exist_ok=True); shutil.copy(J("film/data.js"), J("site/lab/sc-data/data.js"))
+
+# the live version
+P = json.load(open(J("film", live, "scenes.json")))
+P["brand_logo"] = "/player/sws-wordmark-navy.svg"
+os.makedirs(J("site/video/live"), exist_ok=True)
+json.dump(P, open(J("site/video/live/scenes.json"), "w"), indent=1, ensure_ascii=False)
+total = sum(s["seconds"] for s in P["scenes"]); mmss = f"{int(total // 60)}:{int(total % 60):02d}"
+
+# small frames: frame 0 and one every 9 s
+def frames(ver):
+    src = J("film", ver, "review-frames"); out = J("site/video", ver); os.makedirs(out, exist_ok=True); items = []
+    names = sorted(f for f in os.listdir(src) if f.startswith("f") and f.endswith(".jpg"))
+    for f in names:
+        t = float(f[1:-5])
+        if t == 0 or (t % 9 == 0):
+            Image.open(os.path.join(src, f)).convert("RGB").resize((240, 427), Image.LANCZOS).save(os.path.join(out, f), quality=80); items.append((t, f))
+    return items
+
+def transcript(P):
+    li = []
+    for s in P["scenes"]:
+        if s["id"] == "thumb": continue
+        voice = f'<p><strong>Voice (made by AI):</strong> {e(s["narration"])}</p>' if s["narration"] else "<p><strong>Voice:</strong> none</p>"
+        li.append(f'<li><p><strong>{e(s["title"])}</strong></p>{voice}<p><strong>On screen:</strong> {e(s["on_screen"])}</p></li>')
+    return '<ol class="transcript">' + "".join(li) + "</ol>"
+
+def strip(ver, items):
+    return '<ul class="frames">' + "".join(f'<li><img src="{ver}/{f}" width="240" height="427" alt="{e(ver)} at {t:g} seconds" loading="lazy"></li>' for t, f in items) + "</ul>"
+
+live_frames = frames(live)
+body = f'''<main id="main">
+<div class="mark">sovereign-creation.video.cells.sovereignweb.site</div>
+<h1>The film: Yours to fork</h1>
+<p class="lede">A short film on creating with agentic cells: GitHub repositories, one for the cell and one for each agent, where AI agents plan, make, review and publish work that stays yours. Made by this cell's agents; approved by people before anything is posted.</p>
+<p class="draft"><strong>Draft {e(live)}, not for posting.</strong> Not approved. Silent for now: the voice is not made yet, so the words play as captions, timed to how they will be spoken. The "Voice made by AI" label is there because the finished film will carry an AI voice.</p>
+<h2 id="live">{e(live)}, played in your browser</h2>
+<p>Drawn on your device by the Studio's player as you watch, from <a href="{REPO}/blob/dev/film/{e(live)}/scenes.json">film/{e(live)}/scenes.json</a> and the scenes in <a href="{REPO}/tree/dev/film/scenes">film/scenes/</a>. Every number on screen comes from <a href="{REPO}/blob/dev/film/data.js">film/data.js</a>, generated from the cells' own git history.</p>
+<section class="player" data-player data-src="live/scenes.json" tabindex="0" aria-label="Player: Yours to fork, {e(live)}, {mmss}">
+<div class="stage"><canvas width="720" height="1280" role="img" aria-label="An animation of {len(P["scenes"])} scenes. Everything it shows and says is in the transcript below."></canvas></div>
+<p class="cap" data-role="caption" aria-hidden="true"></p>
+<div class="bar" role="group" aria-label="Player controls">
+<button type="button" class="primary" data-act="play" aria-pressed="false">Play</button>
+<button type="button" data-act="prev">Previous scene</button>
+<button type="button" data-act="next">Next scene</button>
+<label class="vh" for="seek">Position in the film</label><input id="seek" type="range" min="0" max="{total:.1f}" step="0.1" value="0" data-role="seek">
+<output data-role="time" for="seek">0:00 / {mmss}</output>
+<button type="button" data-act="format">Landscape 16:9</button>
+<button type="button" data-act="full">Full screen</button>
+</div>
+<p data-role="status" role="status"></p>
+<div class="script" data-role="script" hidden></div>
+<div data-role="out"></div>
+</section>
+<h2 id="frames">Frames of {e(live)}</h2>
+<p>The cover (frame 0) and one frame every 9 seconds. All {len(os.listdir(J("film", live, "review-frames"))) - 1} review frames: <a href="{REPO}/tree/dev/film/{e(live)}/review-frames">film/{e(live)}/review-frames/</a>.</p>
+{strip(live, live_frames)}
+<h2 id="transcript">Script of {e(live)}</h2>
+<p>From <a href="{REPO}/blob/dev/film/treatment.md">the treatment</a>; every claim and its source is in <a href="{REPO}/blob/dev/film/claims.md">film/claims.md</a>.</p>
+{transcript(P)}
+<h2 id="reviews">Reviews</h2>
+<p>Each version is reviewed by the cell's agents (design, critic and synthetic viewers, creative direction, an audience panel on the cover) before Dinis Cruz sees it; every note is answered in <a href="{REPO}/blob/dev/film/reviews/answers-round-1.md">film/reviews/</a>.</p>
+'''
+for ver in earlier:
+    body += f'<h2 id="{e(ver)}">Earlier: {e(ver)}</h2>\n<p>Frames only (<a href="{REPO}/blob/dev/film/{e(ver)}/README.md">what it was</a>).</p>\n{strip(ver, frames(ver))}\n'
+body += f'''<h2 id="approved">Approved versions</h2>
+<p>None yet. Each approved version becomes a GitHub Release of this repository: <a href="{REPO}/releases">{REPO[8:]}/releases</a>.</p>
+'''
+
+p = J("site/video/index.html"); t = open(p).read()
+t = re.sub(r'<main id="main">.*?(<footer>)', lambda m: body + m.group(1), t, flags=re.S)
+css = '''/* video page (tools/video_page.py) */
+.lede{font-size:1.1rem;color:var(--fg)}.draft{border-left:4px solid var(--accent);padding:.4rem .8rem;background:rgba(127,127,127,.08)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.player{margin:1.2rem 0;border:1px solid var(--line);border-radius:10px;padding:.8rem}
+.player:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stage{background:#05070b;border-radius:6px;display:grid;place-items:center;overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;max-height:82vh}
+.player.portrait .stage canvas{width:auto;max-width:100%;height:auto;max-height:82vh}
+.stage:fullscreen canvas{max-height:100vh;width:auto;max-width:100vw}
+.cap{min-height:3.2em;margin:.6rem .2rem .2rem;font-size:1.05rem}
+.bar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.4rem}
+.bar input[type=range]{flex:1 1 12rem;min-width:8rem;accent-color:var(--accent)}
+.bar button{font:inherit;font-size:.95rem;padding:.35rem .8rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg);min-height:44px;cursor:pointer}
+.bar button.primary{border-color:var(--accent);font-weight:700}.bar button[aria-pressed=true]{border-color:var(--accent);font-weight:700}
+.frames{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.5rem}
+.frames img{width:100%;height:auto;border-radius:4px;display:block}
+.transcript li{margin:.8rem 0}.transcript p{margin:.2rem 0}
+/* end video page */
+'''
+t = re.sub(r'/\* video page \(tools/video_page.py\) \*/.*?/\* end video page \*/\n', '', t, flags=re.S)
+t = t.replace("</style>", css + "</style>", 1)
+if '/player/player2.js' not in t:
+    t = t.replace("</head>", '<script type="module" src="/player/player2.js"></script>\n</head>', 1)
+open(p, "w").write(t)
+print(f"site/video/index.html: {live} live ({mmss}), {len(live_frames)} frames; earlier: {', '.join(earlier) or 'none'}")
