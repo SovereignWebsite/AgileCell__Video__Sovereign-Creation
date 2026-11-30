@@ -27,3 +27,4 @@ The cell's story: decisions, reviews and versions, with dates and who decided. A
 - 30 Nov 2026 02:15: Dinis Cruz: hide the landscape button until a supported landscape version exists; full screen with tablet controls (double tap, swipes). Done on the watch page (site/player/touch.js, the cell's own; the Studio's player2.js unchanged).
 - 30 Nov 2026 02:55: v0.7 built: Dinis's two notes answered (the value proposition of sovereign websites first, in plain words; objects with real definition from one shared kit). The watch page plays it.
 - 30 Nov 2026 01:55 UTC: v0.8 built from the v0.7 round (panel: Yes on the cover, with fixes; critic; design; creative director). The watch page plays it. The v0.7 render is in the vault.
+- 30 Nov 2026 02:03 UTC: v0.9 built from the v0.8 round; the creative director and the audience panel had called v0.8 ready for Dinis to watch. The v0.8 render is in the vault.
