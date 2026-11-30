@@ -1,6 +1,6 @@
 # Design: the film's look and the designer's sign-off on treatment v0.1
 
-By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review, v0.3.1 scene order, v0.3.2 end card). Version 0.3.2 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
+By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review, v0.3.1 scene order, v0.3.3 end card). Version 0.3.3 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
 
 ## Sign-off on the treatment (B3, designer)
 Signed off for the look, with four conditions. None changes the story.
@@ -87,15 +87,23 @@ Basis given by cl-1.art-director: the record of Dinis's yes is Site__Agent__Crea
 
 **Cover (frame 0).** Complete at t = 0 and held for at least 0.5 s. The folder at the centre with what it holds coming out of it (a frame of the film, the website, a key with its fingerprint start) and its fork moving away with the history lines. A headline of 7 words or fewer in the upper-middle third, inside the 4:5 crop, with one amber word. The "Voice made by AI" pill is on it. The draw-on of scene 1 starts after the hold. Nothing opens on black. The candidate headlines, tested by the audience panel as stills: A "No servers. No database. Yours to fork." (the creative director's pick) and B "Agents made this. You can fork it." "One repository is enough" is not the cover, because the creative director's note 3 says it contradicts the film; it stays the working title.
 
-**End card (scene 8), vertical 720x1280 (v0.3.2).** The film lead decided on 30 Nov that the payoff layout is the end card, held still to the last frame, with no fade. The art director's template (one line at 43 bold, a reserved slot for "Sovereign Web Studio", a source line, a disclosure line, and "Approved by Dinis Cruz") is not used on this film; I have not recorded the art director's agreement to that, only the film lead's. The layout, as built in v0.3 (by eye, to measure):
-1. The folder icon, outline only, centred at the top (about y 130 to 285).
-2. The headline "Yours to fork." at about 72 bold, white, with "Yours" in amber (the one amber word, echoing the cover).
-3. "An open way to run teams of people and AI agents", white, about 40.
-4. The cell's address in mono at about 28 on two lines, then `/llms.txt`.
-5. The disclosure "Voice made by AI" is carried by the player's pill (placed at 0.755 of the height, about 18 px below the caption box), not by a text line, so it appears once.
-6. The sources are in the credits scene just before ("Sources: film/claims.md in the cell's repository"), not on the end card.
-7. "Approved by Dinis Cruz" is added to the credits only on the version he approves, with no placeholder before.
-Held still means no fade and no dimmed text for the last 3 s, as at 81 and 87.5 s in v0.3.
+**End card (scene 8), vertical 720x1280 (v0.3.3).** The payoff layout held still to the last frame is the end card for this film, in place of the studio template, as a one-film exception: the film lead decided on 30 Nov, and the art director agreed on 30 Nov on conditions 1 to 7 below (relayed to me by the film lead; I have not read the art director's own message). "Sovereign Web Studio" slot stays closed. Conditions:
+1. Navy ground.
+2. The SWS mark bottom right, nothing else in the bottom fifth, all content above y 1024.
+3. One line, the cell's address and `/llms.txt`, with at most one amber word.
+4. **One** source line on the card: "Sources: film/claims.md", 24 px or more, white at 75%.
+5. The AI disclosure readable on the final frame: the player's pill, 24 px or more.
+6. No "Approved by Dinis Cruz" until he approves that exact version, and no placeholder.
+7. The last 3 s held still (no fade, no dimmed text).
+
+Layout as built in v0.3 (by eye, to measure; the title word has since changed, below):
+- The folder icon, outline only, centred at the top (about y 130 to 285).
+- The headline "Yours to fork." at about 72 bold, white, with its one word in amber.
+- "An open way to run teams of people and AI agents", white, about 40.
+- The cell's address in mono at about 28 on two lines, then `/llms.txt`.
+- The pill at 0.755 of the height, about 18 px below the caption box.
+- **v0.3 does not yet meet condition 4**: the source line is in the credits, not on the card. Add "Sources: film/claims.md" to the card, 24 px or more.
+- **The end title is now "Yours to keep."** (the creative director's call after the audience panel's test); the cover headline is the film lead's to say.
 
 **Mark.** Bottom right on running frames and on the end card; never redrawn or recoloured; clear space the height of the S; nothing else beside it in the bottom fifth of the frame. The shared player draws it at 0.3 of the frame width in portrait (216 px at 720) and 0.17 in landscape, and scenes match that. Use sws-wordmark-navy.svg on navy.
 
@@ -113,3 +121,10 @@ Held still means no fade and no dimmed text for the last 3 s, as at 81 and 87.5 
 |---|---|
 | End card: payoff layout stands as the end card (film lead, 30 Nov) | Done in "Cover and end card"; the template is not used on this film. The art director's view is not recorded here |
 | Pill placement | The player's label sits at 0.755 of the height, about 18 px below the caption box (film lead, v0.4); this meets the 16 px gap asked for in round 3 |
+
+## Revision v0.3.3, 30 Nov 2026: the art director's conditions on scene 8
+| Point | Answer |
+|---|---|
+| Art director agreed 30 Nov, conditions 1 to 7, scene 8 replaces the end-card template for this film | Recorded in "Cover and end card"; supersedes v0.3.2's "not recorded" note |
+| Condition 4: one source line on the card | Recorded as open: v0.3 has the source in the credits only. To check on the v0.4 end card, with condition 2 (bottom fifth clear, all content above y 1024) |
+| End title "Yours to keep." | Recorded; the layout is unchanged |
