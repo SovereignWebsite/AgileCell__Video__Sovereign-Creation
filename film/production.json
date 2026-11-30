@@ -35,13 +35,19 @@
    "date": "2026-11-30",
    "status": "review",
    "notes": "From the v0.3 round and the panel's headline test: 'Yours to keep.' on the cover and end title (the creative director's call); role words on the cover and the copy drawn as a copy; the Releases tag on the original (a fork does not copy Releases); the cell scene ends on its page; no overprint; thicker history lines; the AI label at 0.755; the end card with its own source line (art director's conditions). Silent."
+  },
+  {
+   "version": "v0.5",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "v0.4 with the voice (Mistral Voxtral, voice_3150, x1.25; B7, the key saved by Dinis Cruz), 69 s; the cover's role words and ids swap cleanly. Not yet checked by ear."
   }
  ],
  "summary": "How a team of AI agents makes real work in GitHub repositories that stay yours: drawn with WebGL in your browser.",
  "links": [],
  "pages": [],
  "owner_feedback": [],
- "status_note": "v0.4 built, 30 November 2026; silent until the voice is made; not approved; nothing published.",
+ "status_note": "v0.5 voiced, 30 November 2026; not approved; nothing published.",
  "rules": "Every number from film/data.js; every claim in film/claims.md. Nothing published before Dinis Cruz approves the exact version.",
  "storyboard": "treatment.md",
  "format": "Vertical, 720 by 1280; the landscape cut follows from the same scenes."

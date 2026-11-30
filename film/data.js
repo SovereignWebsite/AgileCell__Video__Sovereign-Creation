@@ -361,6 +361,18 @@ export const DATA = {
     "utc": "2026-11-30T00:58:56Z",
     "who": "cl-1.productions.sovereign-creation",
     "what": "Merge cl-1.design v0.3.2: scene 8 matches the build (payoff held as the end card)"
+   },
+   {
+    "sha": "78efd5c",
+    "utc": "2026-11-30T01:01:24Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.4: Yours to keep; the critic's truth fixes; the art director's end card; the watch page plays v0.4"
+   },
+   {
+    "sha": "6ece824",
+    "utc": "2026-11-30T01:05:29Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.5: the voice (B7), Mistral Voxtral, 69 s; the watch page script carries the audio"
    }
   ],
   "keys": [

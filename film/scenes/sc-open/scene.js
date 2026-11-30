@@ -153,7 +153,7 @@ export async function create({ canvas, THREE, reduced }) {
     folderFront(ctx, k, F);
     // the agents' names as the folder's contents: a light and an id per row, inside the body
     if (nA0 > 0.001) {
-      const { top, Y, h } = geom(F), cy = (top + Y + h) / 2, roleA = (1 - seg(t, 2.5, 3.1)) * nA0, idA = seg(t, 2.6, 3.2) * nA0;
+      const { top, Y, h } = geom(F), cy = (top + Y + h) / 2, roleA = (1 - seg(t, 2.4, 2.8)) * nA0, idA = seg(t, 2.8, 3.2) * nA0;
       const ag = ['design', 'critic', 'writer'].map((n) => IDS.find((i) => i.endsWith('.' + n))), roles = ['designer', 'critic', 'writer'];
       ctx.save(); bodyPath(ctx, F); ctx.clip();
       const rows = (labels, size, wt, mono, A, step) => {
