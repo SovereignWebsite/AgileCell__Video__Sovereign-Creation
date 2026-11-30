@@ -80,6 +80,7 @@ function wrapAddr(c, maxW) {
 }
 
 // The cell's page: browser bar with the address, a title bar, text lines, a video frame. k: how much is open.
+let T = 0;
 function page(c, L, k, content) {
   const [px, py, pw, ph] = L.page;
   c.save(); c.globalAlpha = clamp(k * 3);
@@ -94,32 +95,35 @@ function page(c, L, k, content) {
   // title bar
   const t1 = 1;
   c.globalAlpha = clamp(k * 3) * t1; c.fillStyle = WHITE; c.font = `bold 30px ${SANS}`; c.textBaseline = 'middle'; c.fillText('Sovereign creation', px + 24, by + 38);
+  { const ap = Math.sin(Math.PI * clamp((T - 14.2) / 1.6)); if (ap > 0.01) { c.globalAlpha = clamp(k * 3) * ap; c.fillStyle = AMBER; c.fillText('Sovereign creation', px + 24, by + 38); } }
   // lines
-  const lw = L.pageStack ? [0.5, 0.42, 0.5, 0.34] : [0.62, 0.55, 0.62, 0.4], vw = L.pageStack ? 0.32 : 0.45;
+  const lw = L.pageStack ? [0.5, 0.42, 0.5, 0.34] : [0.62, 0.55, 0.62, 0.4], vw = L.pageStack ? 0.32 : 0.36;
   lw.forEach((f, i) => { const ti = clamp((content - 0.35 - i * 0.08) * 3); c.globalAlpha = clamp(k * 3) * ti; rr(c, px + 24, by + 66 + i * 26, (pw - 48) * f * ti, 12, 6); c.fillStyle = '#4f6a9c'; c.fill(); });
   // video frame
   const fv = clamp((content - 0.65) * 3), vwid = (pw - 48) * vw, vh = vwid * 0.56;
-  const vx = L.pageStack ? px + pw - 24 - vwid : px + 24, vy = L.pageStack ? by + 66 : by + 200;
+  const vx = L.pageStack ? px + pw - 24 - vwid : px + 24, vy = L.pageStack ? by + 66 : by + 190;
   c.globalAlpha = clamp(k * 3) * fv; rr(c, vx, vy, vwid, vh, 10); c.fillStyle = '#0f1e3d'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = MINT; c.stroke();
   c.beginPath(); c.moveTo(vx + vwid / 2 - 9, vy + vh / 2 - 13); c.lineTo(vx + vwid / 2 + 14, vy + vh / 2); c.lineTo(vx + vwid / 2 - 9, vy + vh / 2 + 13); c.closePath(); c.fillStyle = MINT; c.fill();
-  if (!L.pageStack) { // landscape: a few more lines under the video, to fill the page
+  if (false) { // landscape: a few more lines under the video, to fill the page
     [0.9, 0.7].forEach((f, i) => { const ti = clamp((content - 0.75 - i * 0.1) * 3); c.globalAlpha = clamp(k * 3) * ti; rr(c, px + 24, vy + vh + 22 + i * 26, (pw - 48) * f * ti, 12, 6); c.fillStyle = '#4f6a9c'; c.fill(); });
   }
   c.restore(); c.restore();
 }
 
 function draw(c, t, L) {
+  T = t;
   const { W, H } = L;
   // ground
   const bg = c.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, Math.max(W, H) * 0.75);
   bg.addColorStop(0, '#142750'); bg.addColorStop(1, '#0c1932'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
 
+  const gk = 1 - 0.05 * seg(t, 13, 14.5); c.save(); c.translate(W / 2, H * 0.36); c.scale(gk, gk); c.translate(-W / 2, -H * 0.36);
   const rows = FILES.length, P = L.panel;
   const rowPos = (i) => [L.rowX + 20, L.rowY0 + i * L.rowDY];
   const tText = (i) => 4.15 + i * 0.6;                    // file i starts rising
   const sIdx = FILES.indexOf('site/');
   const pageK = seg(t, 8.8, 9.3), content = seg(t, 9.5, 12.9);
-  const draw13 = seg(t, 13, 14.4), pull = seg(t, 14.0, 16.0);
+  const draw13 = 0, pull = 0;
 
   // folder position and size
   const move = seg(t, 3.6, 4.8);
@@ -143,7 +147,7 @@ function draw(c, t, L) {
   const mainW = [0, -150];                                  // main folder in world units, folder width 300
   const camX = 0, camY = lerp(mainW[1], 0, wk);
   const toScreen = (wx, wy) => [cellC[0] + sc * (wx - camX), cellC[1] + sc * (wy - camY)];
-  const phase3 = t >= 13;
+  const phase3 = false;
 
   if (!phase3) {
     // panel (4 s)
@@ -178,6 +182,8 @@ function draw(c, t, L) {
       if (g >= 0.98) { page(c, L, 1, content); }
       else { L2.page = [nx, ny, nw, nh]; c.globalAlpha *= 0.9; rr(c, nx, ny, nw, nh, 12); c.fillStyle = PANEL; c.fill(); c.lineWidth = 3; c.strokeStyle = MINT; c.shadowColor = MINT; c.shadowBlur = 12; c.stroke(); }
       c.restore();
+      if (t > 13) { const u = ((t - 13) / 1.2) % 1, [lx0, ly0, lx1, ly1] = L.pageStack ? [P[0] + P[2] / 2, P[1] + P[3], P[0] + P[2] / 2, py] : [P[0] + P[2] - 14, ry, px, ry], pa = Math.sin(Math.PI * u);
+        c.save(); c.globalAlpha = pa; c.fillStyle = WHITE; c.shadowColor = WHITE; c.shadowBlur = 16; c.beginPath(); c.arc(lerp(lx0, lx1, u), lerp(ly0, ly1, u), 6, 0, 7); c.fill(); c.restore(); }
     }
     c.restore();
   } else {
@@ -201,6 +207,7 @@ function draw(c, t, L) {
     }
     c.restore();
   }
+  c.restore();
 }
 
 export async function create({ canvas, THREE, reduced }) {

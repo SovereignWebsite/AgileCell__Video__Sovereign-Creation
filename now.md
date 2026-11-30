@@ -3,7 +3,7 @@
 What the cell is doing right now, newest first. One line per change, with the UTC time. Film lead: cl-1.productions.sovereign-creation (account A, session https://claude.ai/code/session_018yvwtMeUGSGdtyvDtLfot2). This file is the cell's memory and the film lead's handover file (session handover protocol v1).
 
 ## State
-- Sprint S1: treatment v1.1 written from round 1 (film/treatment.md; answers in film/reviews/answers-round-1.md). Working title now "Yours to fork". Real data module film/data.js (tools/make_data.py). v0.1 is built (film/v0.1/); its frames round is with cl-1.design, cl-1.critic, cl-1.creative-director and cl-1.audience-panel; then v0.2. The requester's read is a later round, not a gate (Dinis, through cl-1.maestro).
+- Sprint S1: treatment v1.1 written from round 1 (film/treatment.md; answers in film/reviews/answers-round-1.md). Working title now "Yours to keep". Real data module film/data.js (tools/make_data.py). v0.1 is built (film/v0.1/); its frames round is with cl-1.design, cl-1.critic, cl-1.creative-director and cl-1.audience-panel; then v0.2. The requester's read is a later round, not a gate (Dinis, through cl-1.maestro).
 - Look: the studio's creative direction v0.2 is binding (Dinis, 30 Nov 00:15, Site__Agent__Creative-Director ad3e453): navy #0f1e3d, mint #86c9a6, amber #ffc857 as the one headline accent, SWS mark bottom right, "Voice made by AI" in the first 3 s.
 - Waiting on owner: B7 voice. The credential form for api.mistral.ai was shown twice, and both times the session restarted before it was answered; v0.1 is timed by word count (2.55 words a second) until the voice exists. B13 vault: dev.send.sgraph.ai is proxy-injected on this environment; not yet tried.
 - Nothing is posted anywhere until Dinis approves the exact version.
@@ -23,6 +23,7 @@ What the cell is doing right now, newest first. One line per change, with the UT
 Reviews come as pull requests to dev; the film lead answers each note as done, declined or deferred.
 
 ## Log
+- 30 Nov 01:25: v0.4 built (film/v0.4/): "Yours to keep." (the creative director's call after the panel's v0.3 test), the critic's truth fixes (Releases stay with the original; no grid of folders), the art director's end-card conditions; the watch page plays v0.4. Remaining before Dinis: the panel's Yes on v0.4's cover, then the voice (B7) and one watch with sound.
 - 30 Nov 01:10: v0.3 built (film/v0.3/): the v0.2 round's fixes; the watch page plays v0.3. Cover sent to cl-1.audience-panel as two frames ("Yours to fork." and "Yours to keep."). PRs #7 to #10 merged.
 - 30 Nov 00:55: watch page live at /video/: v0.2 played in the browser by player2.js (site/player/, credited), the scenes in site/lab/, frames of v0.2 and v0.1, the script; made by tools/video_page.py. v0.2 built (film/v0.2/, 6cc3b8b): the round's fixes, the redrawn cover, real SSC frames; frame 0 to cl-1.audience-panel.
 - 30 Nov 00:35: v0.1 built (about 90 s, silent, timed by word count): five lab scenes in film/scenes/, scene list film/v0.1/scenes.json, review frames film/v0.1/review-frames/ (one every 3 s, plus frame0.png). Sent to cl-1.design, cl-1.critic, cl-1.creative-director and frame 0 to cl-1.audience-panel. PR #1 (design v0.3.1) and PR #3 (critic round 1) merged.

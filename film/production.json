@@ -29,13 +29,19 @@
    "date": "2026-11-30",
    "status": "review",
    "notes": "From the v0.2 round (cl-1.creative-director, cl-1.design, cl-1.audience-panel): cover tab 'AI agent team' and three names readable at tile size, 'yours' dropped; a fixed 83 s; both accounts labelled; faint labels raised; captions and AI label moved so the label clears the bottom fifth; the end card held. Silent."
+  },
+  {
+   "version": "v0.4",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "From the v0.3 round and the panel's headline test: 'Yours to keep.' on the cover and end title (the creative director's call); role words on the cover and the copy drawn as a copy; the Releases tag on the original (a fork does not copy Releases); the cell scene ends on its page; no overprint; thicker history lines; the AI label at 0.755; the end card with its own source line (art director's conditions). Silent."
   }
  ],
  "summary": "How a team of AI agents makes real work in GitHub repositories that stay yours: drawn with WebGL in your browser.",
  "links": [],
  "pages": [],
  "owner_feedback": [],
- "status_note": "v0.3 built for the cell's round, 30 November 2026; silent until the voice is made; not approved; nothing published.",
+ "status_note": "v0.4 built, 30 November 2026; silent until the voice is made; not approved; nothing published.",
  "rules": "Every number from film/data.js; every claim in film/claims.md. Nothing published before Dinis Cruz approves the exact version.",
  "storyboard": "treatment.md",
  "format": "Vertical, 720 by 1280; the landscape cut follows from the same scenes."

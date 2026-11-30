@@ -34,11 +34,12 @@ const lerp = (a, b, k) => a + (b - a) * k;
 
 // Layouts at design size. fw: folder width; o/c: unit centre x and top y for the original (start, end) and the copy.
 const LAY = {
-  port: { W: 720, H: 1280, fw: 300, fh: 140, sh: 125, o0: [360, 250], o1: [330, 60], c1: [500, 458], tag: 'left', below: true },
-  land: { W: 1280, H: 720, fw: 320, fh: 170, sh: 150, o0: [640, 52], o1: [320, 52], c1: [760, 52], tag: 'right', below: true },
+  port: { W: 720, H: 1280, fw: 300, fh: 110, o0: [360, 250], o1: [300, 60], c1: [500, 0], tag: 'left', below: false },
+  land: { W: 1280, H: 720, fw: 320, fh: 140, o0: [640, 52], o1: [270, 52], c1: [830, 52], tag: 'right', below: true },
 };
 
-for (const k of Object.keys(LAY)) LAY[k].gap = LAY[k].sh / N;
+for (const k of Object.keys(LAY)) { const L = LAY[k]; L.sh = Math.min(N * 3.5, 171.5); L.gap = L.sh / N; L.g = 10; }
+LAY.port.c1[1] = LAY.port.o1[1] + 68 + 2 * LAY.port.g + LAY.port.fh + LAY.port.sh + 6;
 
 function folderPath(g, x, y, w, h) {
   const r = 18, tw = w * 0.42, th = 22;
@@ -88,8 +89,8 @@ function drawStack(g, cx, top, L, bright, tOf, tail, off) {
     g.globalAlpha = bright * clamp(k * 1.4);
     g.fillStyle = LINES[i];
     const ww = L.fw * k;
-    g.beginPath(); g.roundRect(x0, y, ww, Math.min(3.4, L.gap - 2), 1); g.fill();
-    if (tail) { const s = clamp(tail(i)); if (s > 0) { g.globalAlpha = bright * s * 0.9; g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(x0 + L.fw * ((s * 0.9) % 1) - 10, y, 20, Math.min(3.4, L.gap - 2), 1); g.fill(); } }
+    g.beginPath(); g.roundRect(x0, y, ww, Math.max(1.5, L.gap - 1), 1); g.fill();
+    if (tail) { const s = clamp(tail(i)); if (s > 0) { g.globalAlpha = bright * s * 0.9; g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(x0 + L.fw * ((s * 0.9) % 1) - 10, y, 20, Math.max(1.5, L.gap - 1), 1); g.fill(); } }
   }
   g.globalAlpha = 1;
 }
@@ -104,7 +105,7 @@ function label(g, cx, y, parts, alpha) {
 
 function drawTag(g, cx, cy, k, alpha, tagW) {
   // A film frame card labelled "Releases: the film".
-  const w = tagW, h = 130;
+  const w = tagW, h = 156;
   g.save(); g.globalAlpha = alpha * clamp(k * 3);
   const x = cx - w / 2, y = cy - h / 2;
   g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 18; g.shadowOffsetY = 6;
@@ -121,7 +122,7 @@ function drawTag(g, cx, cy, k, alpha, tagW) {
   g.fillStyle = ig; g.fillRect(fx + 8, fy + 12, fw - 16, fh - 24);
   g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(cx - 8, fy + fh / 2 - 9); g.lineTo(cx + 10, fy + fh / 2); g.lineTo(cx - 8, fy + fh / 2 + 9); g.closePath(); g.fill();
   g.font = `bold 28px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = '#ffffff';
-  g.fillText('Releases: the film', cx, y + h - 46);
+  g.fillText('Releases:', cx, y + h - 74); g.fillText('the film', cx, y + h - 40);
   g.restore();
 }
 
@@ -148,7 +149,7 @@ export async function create({ canvas, THREE, reduced }) {
     bg.addColorStop(0, '#142750'); bg.addColorStop(0.55, NAVY); bg.addColorStop(1, '#0b1832');
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
 
-    const LBL_H = 68, GAP = 14;
+    const LBL_H = 68, GAP = L.g;
     // Unit geometry: label top = U, folder top = U + LBL_H + GAP, stack top = folderTop + fh + GAP.
     const unit = (cx, U) => ({ cx, U, ft: U + LBL_H + GAP, st: U + LBL_H + GAP + L.fh + GAP });
 
@@ -175,7 +176,7 @@ export async function create({ canvas, THREE, reduced }) {
     };
 
     // lineage: faint dashed path from original to copy
-    const lin = sstep((t - 3.6) / 1.2) * (1 - 0.5 * dimK);
+    const lin = sstep((t - 3.6) / 1.2) * (1 - 0.5 * dimK) * (port ? 1 : 1 - sstep((t - 8.2) / 0.6));
     if (lin > 0 && pk > 0.02) {
       g.save(); g.globalAlpha = 0.5 * lin; g.setLineDash([3, 12]); g.lineCap = 'round'; g.lineWidth = 3; g.strokeStyle = SEC;
       g.beginPath();
@@ -193,30 +194,26 @@ export async function create({ canvas, THREE, reduced }) {
     g.fillStyle = '#ffffff'; g.fillText(addrParts[0], O.cx, O.U);
     g.fillStyle = '#ffffff'; g.fillText(addrParts[1], O.cx, O.U + 34);
     g.restore();
+    // the film tag belongs to the ORIGINAL (a fork copies files and history, not Releases)
+    const tk = ease((t - 8.4) / 2.0);
+    if (tk > 0) {
+      const sway = t > 10.6 ? Math.sin((t - 10.6) * 1.3) * 4 * sstep((t - 10.6) / 1.2) : 0;
+      drawTag(g, lerp(O.cx, O.cx + L.fw / 2 + 14 + 100, tk), O.ft + L.fh * 0.58 + sway, tk, 1, 200);
+    }
     g.save(); g.globalAlpha = oIn;
     drawOne(O, oBright * oIn, lerp(0.85, 0.35, dimK), (i) => (t - 0.7 - i * 0.1) / 0.5, null);
     g.restore();
     // commit count beside the stack
     const cnt = sstep((t - 2.0) / 0.8);
     const countTxt = `${N} commits`;
-    const countAt = (u, a) => { g.save(); g.globalAlpha = a; g.font = `28px ${SANS}`; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = SEC; if (L.below) { g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(countTxt, u.cx, u.st + N * L.gap + 4); } else g.fillText(countTxt, u.cx - L.fw / 2 - 14, u.st + (N * L.gap) / 2); g.restore(); };
-    countAt(O, cnt * oBright);
+    const countAt = (u, a, below) => { g.save(); g.globalAlpha = a; g.font = `28px ${SANS}`; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = SEC; if (below) { g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(countTxt, u.cx, u.st + N * L.gap + 4); } else g.fillText(countTxt, u.cx - L.fw / 2 - 14, u.st + (N * L.gap) / 2); g.restore(); };
+    countAt(O, cnt * oBright, true);
 
     // copy
     if (t >= 3.0) {
       const born = sstep((t - 3.0) / 0.5);
       const glowK = lerp(0.6, 1.25, sstep((t - 8) / 1.5));
       g.save(); g.globalAlpha = born;
-      // tag first (behind the folder so it slides out of it)
-      const tk = ease((t - 8.6) / 2.0);
-      if (tk > 0) {
-        const fx = C.cx, fy = C.ft + L.fh * 0.62;
-        const sgn = L.tag === 'left' ? -1 : 1;
-        const out = L.fw / 2 + 15 + 135;
-        const tcx = lerp(fx, fx + sgn * out, tk);
-        const sway = t > 10.6 ? Math.sin((t - 10.6) * 1.3) * 4 * sstep((t - 10.6) / 1.2) : 0;
-        drawTag(g, tcx, fy + sway + (port ? 10 : 0), tk, 1, port ? 270 : 270);
-      }
       // the copy's stack: lines follow the folder with a lag, line for line
       const lagOff = (i) => {
         const pi = ease((t - 3.2 - (N - i) * 0.045) / 3.4);
@@ -230,7 +227,7 @@ export async function create({ canvas, THREE, reduced }) {
       // address label of the copy
       const la = sstep((t - 5.4) / 1.2);
       label(g, C.cx, C.U + LBL_H - 34, [['github.com/', '#ffffff'], ['your-name', AMBER]], la);
-      countAt(C, sstep((t - 6) / 1) );
+      countAt(C, sstep((t - 6) / 1), L.below);
     }
     tex.needsUpdate = true;
   }

@@ -1,4 +1,4 @@
-// The frame of "Yours to fork": the cover and hook, the end card and the credits, in one scene of 25 s (the film plays
+// The frame of "Yours to keep": the cover and hook, the end card and the credits, in one scene of 25 s (the film plays
 // it as three slices: 0 to 11, 11 to 20, 20 to 25). The cell's folder is the hero. On the cover it sends out a film
 // frame, a web page and a key card showing a real signing fingerprint, and a cooler copy of the folder drifts away with
 // history lines behind it (the fork). Then everything settles back in and the folder opens, ready for the next scene.
@@ -9,7 +9,7 @@ import { DATA } from '../sc-data/data.js';
 
 export const meta = {
   id: 'sc-open',
-  title: 'Yours to fork: cover, end card and credits',
+  title: 'Yours to keep: cover, end card and credits',
   beat: 'One folder sends out a film, a page and a signed key, and a copy of it drifts away: the fork. Then the empty folder and the address; then the credits.',
   seconds: 25,
   sources: [{ title: "The cell's repository", url: 'https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation' }],
@@ -29,12 +29,12 @@ const seg = (t, a, b) => sstep((t - a) / (b - a));
 // design pixels. cov: folder centre, scale, fork centre; head: headline; end/cred: poses and text positions.
 const LAY = {
   port: { DW: 720, DH: 1280, line: 896,
-    cov: { f: [360, 765], s: 1.714, asp: 0.917, fs: 0.786, off: [186, 125], off2: [190, 190], mid: [360, 525], head: { x: 360, y: [335, 425, 515], size: 80, al: 'c' } },
-    end: { f: [360, 205], s: 0.72, head: [360, 347], sub: [360, 430, 36, 620], addr: [[360, 535], [360, 577]], llms: [360, 645], split: true },
+    cov: { f: [260, 765], s: 1.357, asp: 1.158, fs: 0.643, off: [301, 53], off2: [210, 200], mid: [360, 525], head: { x: 360, y: [335, 425, 515], size: 80, al: 'c' } },
+    end: { f: [360, 205], s: 0.72, head: [360, 347], sub: [360, 430, 36, 620], addr: [[360, 535], [360, 577]], llms: [360, 645], src: [360, 705], split: true },
     cred: { f: [360, 245], s: 0.62, title: [[360, 380], [360, 426]], ids: [360, 500, 44], voice: [360, 745], src: [[360, 800], [360, 838]], al: 'c', srcSplit: true } },
   land: { DW: 1280, DH: 720, line: 504,
-    cov: { f: [940, 275], s: 1.7, asp: 0.924, fs: 0.7, off: [150, 125], off2: [150, 150], mid: [640, 235], head: { x: 64, y: [100, 192, 284], size: 76, al: 'l' } },
-    end: { f: [640, 138], s: 0.68, head: [640, 300], sub: [640, 366, 36, 1100], addr: [[640, 424]], llms: [640, 466], split: false },
+    cov: { f: [900, 275], s: 1.7, asp: 0.924, fs: 0.643, off: [220, 145], off2: [220, 150], mid: [640, 235], head: { x: 64, y: [100, 192, 284], size: 76, al: 'l' } },
+    end: { f: [640, 138], s: 0.68, head: [640, 300], sub: [640, 362, 36, 1100], addr: [[640, 414]], llms: [640, 452], src: [640, 488], split: false },
     cred: { f: [220, 300], s: 0.95, title: [[440, 150]], ids: [440, 205, 36], voice: [440, 395], src: [[440, 435]], al: 'l', srcSplit: false } },
 };
 
@@ -43,11 +43,11 @@ function txt(ctx, s, x, y, size, col, o = {}) {
   ctx.font = `${o.w || 400} ${size}px ${o.mono ? MONO : FONT}`; ctx.textAlign = o.al || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = col;
   ctx.globalAlpha = (o.a ?? 1) * ctx.globalAlpha; ctx.fillText(s, x, y); ctx.globalAlpha = ctx.globalAlpha / Math.max(o.a ?? 1, 1e-6);
 }
-// the headline line "Yours to fork." with only Yours in amber
+// the headline line "Yours to keep." with only Yours in amber
 function yours(ctx, x, y, size, al, a = 1) {
   ctx.save(); ctx.globalAlpha *= a; ctx.font = `700 ${size}px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  const w1 = ctx.measureText('Yours').width, w2 = ctx.measureText(' to fork.').width, tot = w1 + w2, x0 = al === 'c' ? x - tot / 2 : x;
-  ctx.fillStyle = C.amber; ctx.fillText('Yours', x0, y); ctx.fillStyle = C.white; ctx.fillText(' to fork.', x0 + w1, y); ctx.restore();
+  const w1 = ctx.measureText('Yours').width, w2 = ctx.measureText(' to keep.').width, tot = w1 + w2, x0 = al === 'c' ? x - tot / 2 : x;
+  ctx.fillStyle = C.amber; ctx.fillText('Yours', x0, y); ctx.fillStyle = C.white; ctx.fillText(' to keep.', x0 + w1, y); ctx.restore();
 }
 
 // the folder: back with tab, an inner glow, the front panel that opens a little. fill 0..1 (1 = solid panel, 0 = outline only)
@@ -129,7 +129,7 @@ export async function create({ canvas, THREE, reduced }) {
     const tM = seg(t, 3, 4.2), uP = port ? seg(t, 0.6, 1.4) : 0, uh = uP * (1 - tM), cs = 1 - 0.28 * uh; // portrait: the cover folder eases up and smaller (to y 575 to 815) clear of the captions
     let fp = pos(pos([cov.f[0], lerp(cov.f[1], 694, uP)], cov.mid, tM), end.f, tE); fp = pos(fp, cred.f, tC);
     let fs = lerp(cov.s * cs, end.s, tE); let fsy = lerp(cov.s * cov.asp * cs, end.s, tE); fs = lerp(fs, cred.s, tC); fsy = lerp(fsy, cred.s, tC);
-    const tabh = lerp(lerp(64 * cs, 34 * end.s, tE), 34 * cred.s, tC), tabw = lerp(lerp(330 * cs, 0.4 * 280 * end.s, tE), 0.4 * 280 * cred.s, tC);
+    const tabh = lerp(lerp(64 * cs, 34 * end.s, tE), 34 * cred.s, tC), tabw = lerp(lerp(310 * cs, 0.4 * 280 * end.s, tE), 0.4 * 280 * cred.s, tC);
     const bob = Math.sin(t * 0.9) * 5 * gm * (1 - tE * 0.6) + Math.sin(t * 0.7) * 3 * tE * (1 - seg(t, 14.5, 15.8));
     const light = ctx.createRadialGradient(fp[0], fp[1], 20, fp[0], fp[1], DH * 0.42);
     light.addColorStop(0, `rgba(255,255,255,${0.08 + 0.02 * br})`); light.addColorStop(0.5, 'rgba(70,120,130,0.05)'); light.addColorStop(1, 'rgba(0,0,0,0)');
@@ -146,49 +146,54 @@ export async function create({ canvas, THREE, reduced }) {
     const nA0 = (1 - seg(t, 10.0, 10.7)) * coverA;
     const F = { x: fp[0], y: fp[1] + bob, s: fs, sy: fsy, tabh, tabw, fill: Math.max(0, fill), col: C.white, open, a: 1, glow: glowK };
 
-    // ---- the fork: a cooler copy drifting away to the right, history lines behind it
-    const q = t < 6.5 ? 1 - seg(t, 3.2, 4.6) : seg(t, 9, 10.6), forkIn = Math.min(1, q * 3) * (1 - seg(t, 10.6, 11.3));
-    if (forkIn > 0.001) {
-      const off = t < 6.5 ? [cov.off[0] * cs, lerp(cov.off[1], 62, uh)] : cov.off2, drift = t < 6.5 ? Math.min(Math.max(t - 0.6, 0), 2.4) * 4 : Math.max(t - 9, 0) * 4;
-      const fx = lerp(F.x, F.x + off[0] + Math.sin(t * 0.8) * 5 * gm + drift * 0.6, q), fy = lerp(F.y, F.y + off[1] + Math.sin(t * 0.6 + 1) * 5 * gm + drift * 0.5, q);
-      const fsc = lerp(cov.fs * 0.6, cov.fs * (t < 6.5 ? cs : 1), q), ex = fx - 140 * fsc, ey = fy + 62 * fsc, len = 200 * q;
-      ctx.save(); ctx.globalAlpha = forkIn;
-      // history lines trail behind the copy; commits (dots) travel along them towards it
-      for (let i = 0; i < 3; i++) {
-        const y = ey + (i - 1) * 13 + i * 3, x1 = ex - len - i * 24;
-        const lg = ctx.createLinearGradient(x1, 0, ex, 0); lg.addColorStop(0, 'rgba(157,180,214,0)'); lg.addColorStop(1, i === 1 ? 'rgba(157,180,214,0.8)' : 'rgba(157,180,214,0.5)');
-        ctx.strokeStyle = lg; ctx.lineWidth = 2.5; ctx.setLineDash([14, 10]); ctx.lineDashOffset = t * (14 + i * 4) * gm; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(ex, y); ctx.stroke(); ctx.setLineDash([]);
-        for (let j = 0; j < 2; j++) { const u = (((t * 0.25 + j * 0.5 + i * 0.17) % 1) + 1) % 1, e = gm > 0 ? u : (j * 0.5 + i * 0.17 + 0.2) % 1;
-          ctx.fillStyle = i === 1 ? C.white : C.cool; ctx.globalAlpha = forkIn * Math.sin(Math.PI * e) * 0.95; ctx.beginPath(); ctx.arc(lerp(x1, ex, e), y, 5, 0, 7); ctx.fill(); }
-        ctx.globalAlpha = forkIn;
-      }
-      const FF = { x: fx, y: fy, s: fsc, fill: 0.95, col: C.cool, open: 0, a: 0.95, glow: 0.4 + 0.3 * Math.sin(t * 1.4 + 2) * gm };
-      folderBack(ctx, k, FF); folderFront(ctx, k, FF);
-      ctx.restore();
-    }
-
     // ---- the original folder; the cards come out of it and sink back (3 to 4.8 s)
     ctx.save(); ctx.globalAlpha = 1;
     folderBack(ctx, k, F);
-    if (nA0 > 0.001) { const G = geom(F); ctx.save(); ctx.globalAlpha = nA0; txt(ctx, 'AI agent team', F.x - G.w / 2 + G.tabw / 2, G.Y + G.tab / 2 + 8, 40 * cs, C.white, { w: 700 }); ctx.restore(); }
+    if (nA0 > 0.001) { const G = geom(F); ctx.save(); ctx.globalAlpha = nA0; txt(ctx, 'AI agent team', F.x - G.w / 2 + G.tabw / 2, G.Y + G.tab / 2 + 8, 38 * cs, C.white, { w: 700 }); ctx.restore(); }
     folderFront(ctx, k, F);
     // the agents' names as the folder's contents: a light and an id per row, inside the body
-    const nA = nA0;
-    if (nA > 0.001) {
-      const names = ['design', 'critic', 'writer'].map((n) => IDS.find((i) => i.endsWith('.' + n))), { top, Y, h } = geom(F);
-      ctx.save(); bodyPath(ctx, F); ctx.clip(); ctx.font = `400 ${44 * cs}px ${MONO}`;
-      const bw = Math.max(...names.map((n) => ctx.measureText(n).width)), x0 = F.x - bw / 2 + 24 * cs, step = 62 * cs, cy = (top + Y + h) / 2;
-      names.forEach((nm, i) => {
-        const col = AGENT_COLS[IDS.indexOf(nm)], y = cy + (i - 1) * step, tb = 4.5 + 1.5 * i, bt = Math.exp(-(((t - tb) / 0.45) ** 2)), pulse = 1 + 0.15 * Math.sin(t * 2.2 + i * 1.5) * gm + 0.9 * bt, r = 11 * cs * pulse, lx = x0 - 34 * cs;
-        ctx.globalAlpha = nA;
-        const gr = ctx.createRadialGradient(lx, y, 0, lx, y, r * 3); gr.addColorStop(0, col); gr.addColorStop(0.3, col + '99'); gr.addColorStop(1, col + '00');
-        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(lx, y, r * 3, 0, 7); ctx.fill();
-        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(lx, y, r * 0.5, 0, 7); ctx.fill();
-        txt(ctx, nm, x0, y, 44 * cs, C.white, { mono: 1, al: 'left' });
-      });
+    if (nA0 > 0.001) {
+      const { top, Y, h } = geom(F), cy = (top + Y + h) / 2, roleA = (1 - seg(t, 2.5, 3.1)) * nA0, idA = seg(t, 2.6, 3.2) * nA0;
+      const ag = ['design', 'critic', 'writer'].map((n) => IDS.find((i) => i.endsWith('.' + n))), roles = ['designer', 'critic', 'writer'];
+      ctx.save(); bodyPath(ctx, F); ctx.clip();
+      const rows = (labels, size, wt, mono, A, step) => {
+        if (A < 0.001) return;
+        ctx.font = `${wt} ${size}px ${mono ? MONO : FONT}`; const bw = Math.max(...labels.map((n) => ctx.measureText(n).width)), x0 = F.x - bw / 2 + 24 * cs;
+        labels.forEach((nm, i) => {
+          const col = AGENT_COLS[IDS.indexOf(ag[i])], y = cy + (i - 1) * step, tb = 4.5 + 1.5 * i, bt = Math.exp(-(((t - tb) / 0.45) ** 2)), pulse = 1 + 0.15 * Math.sin(t * 2.2 + i * 1.5) * gm + 0.9 * bt, r = 11 * cs * pulse, lx = x0 - 34 * cs;
+          ctx.globalAlpha = A;
+          const gr = ctx.createRadialGradient(lx, y, 0, lx, y, r * 3); gr.addColorStop(0, col); gr.addColorStop(0.3, col + '99'); gr.addColorStop(1, col + '00');
+          ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(lx, y, r * 3, 0, 7); ctx.fill();
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(lx, y, r * 0.5, 0, 7); ctx.fill();
+          txt(ctx, nm, x0, y, size, C.white, { mono, al: 'left', w: wt });
+        });
+      };
+      rows(roles, 48 * cs, 700, false, roleA, 66 * cs); rows(ag, 40 * cs, 400, true, idA, 62 * cs);
       ctx.restore();
     }
     ctx.restore();
+
+    // ---- the fork: a smaller, cooler copy of the whole folder, in front, lower right; dashed history lines and commits run to it
+    const q = t < 6.5 ? 1 - seg(t, 3.2, 4.6) : seg(t, 9, 10.6), forkIn = Math.min(1, q * 3) * (1 - seg(t, 10.6, 11.3));
+    if (forkIn > 0.001) {
+      const gF = geom(F), off = t < 6.5 ? [cov.off[0] * cs, cov.off[1] * lerp(1, 0.72, uh) * (port ? 1 : 1)] : cov.off2, drift = (t < 6.5 ? Math.min(Math.max(t - 0.6, 0), 2.4) : Math.max(t - 9, 0)) * 3;
+      const fsc = lerp(cov.fs * 0.6, cov.fs * (t < 6.5 ? cs : 1), q);
+      const fx = lerp(F.x, F.x + off[0] + Math.sin(t * 0.8) * 3 * gm + drift, q), fy = lerp(F.y, F.y + off[1] + Math.sin(t * 0.6 + 1) * 3 * gm + drift * 0.4, q);
+      const FF = { x: fx, y: fy, s: fsc, sy: fsc * 1.09, tabh: 37 * fsc, tabw: 126 * fsc, fill: 0.95, col: C.cool, open: 0, a: 0.95, glow: 0.4 + 0.3 * Math.sin(t * 1.4 + 2) * gm }, gC = geom(FF);
+      ctx.save(); ctx.globalAlpha = forkIn;
+      // history lines: from the main folder's right edge, over to the top of the copy
+      const sx0 = gF.X + gF.w, ex0 = fx - gC.w * 0.1, ey0 = gC.Y - 2;
+      for (let i = 0; i < 3; i++) {
+        const sy0 = F.y - gF.h * 0.34 + i * 14, exi = ex0 + i * 16, c1 = [sx0 + 50 * q, sy0 - 40 - i * 6], c2 = [exi, ey0 - 50 - i * 4], pt = (e) => [(1 - e) ** 3 * sx0 + 3 * (1 - e) ** 2 * e * c1[0] + 3 * (1 - e) * e * e * c2[0] + e ** 3 * exi, (1 - e) ** 3 * sy0 + 3 * (1 - e) ** 2 * e * c1[1] + 3 * (1 - e) * e * e * c2[1] + e ** 3 * ey0];
+        ctx.strokeStyle = i === 1 ? 'rgba(157,180,214,0.85)' : 'rgba(157,180,214,0.5)'; ctx.lineWidth = 2.5; ctx.setLineDash([12, 9]); ctx.lineDashOffset = -t * (14 + i * 4) * gm;
+        ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], exi, ey0); ctx.stroke(); ctx.setLineDash([]);
+        for (let j = 0; j < 2; j++) { const u = (((t * 0.25 + j * 0.5 + i * 0.17) % 1) + 1) % 1, e = gm > 0 ? u : (j * 0.5 + i * 0.17 + 0.2) % 1, [bx, by] = pt(e);
+          ctx.fillStyle = i === 1 ? C.white : C.cool; ctx.globalAlpha = forkIn * Math.sin(Math.PI * e) * 0.95; ctx.beginPath(); ctx.arc(bx, by, 5, 0, 7); ctx.fill(); }
+        ctx.globalAlpha = forkIn;
+      }
+      folderBack(ctx, k, FF); folderFront(ctx, k, FF);
+      ctx.restore();
+    }
 
     // ---- cover headline: complete at 0, holds to about 3 s, fades by 3.8 s while the cards settle
     const hA = (1 - seg(t, 3.0, 3.8)), hy = -seg(t, 3.0, 3.8) * 16;
@@ -221,6 +226,7 @@ export async function create({ canvas, THREE, reduced }) {
       else txt(ctx, ADDR, e.addr[0][0], e.addr[0][1], 30, C.white, { mono: 1 });
       ctx.restore();
       const a4 = eIn(12.9, 13.4); ctx.save(); ctx.globalAlpha *= a4; ctx.translate(0, (1 - a4) * 10); txt(ctx, '/llms.txt', e.llms[0], e.llms[1], 30, C.white, { mono: 1 }); ctx.restore();
+      const a5 = eIn(13.4, 13.9); ctx.save(); ctx.globalAlpha *= a5 * 0.75; txt(ctx, 'Sources: film/claims.md', e.src[0], e.src[1], 26, C.white); ctx.restore();
       ctx.restore();
     }
 

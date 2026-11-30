@@ -291,22 +291,76 @@ export const DATA = {
     "what": "v0.3: the AI label at 0.74 and captions at 0.72, so the whole pill clears the bottom fifth (creative director, note 7)"
    },
    {
-    "sha": "42efc0e",
-    "utc": "2026-11-30T00:51:00Z",
-    "who": "cl-1.critic",
-    "what": "Critic round on v0.2: stills and motion, with the synthetic panel"
-   },
-   {
     "sha": "07e1743",
     "utc": "2026-11-30T00:52:18Z",
     "who": "cl-1.productions.sovereign-creation",
     "what": "v0.3 in build: scene list (end card held to the last frame), production record, data"
    },
    {
-    "sha": "251c95b",
-    "utc": "2026-11-30T00:53:00Z",
+    "sha": "030443a",
+    "utc": "2026-11-30T00:51:00Z",
+    "who": "cl-1.critic",
+    "what": "Critic round on v0.2: stills and motion, with the synthetic panel"
+   },
+   {
+    "sha": "f2d2ccd",
+    "utc": "2026-11-30T00:54:29Z",
     "who": "cl-1.productions.sovereign-creation",
-    "what": "Merge PR #10"
+    "what": "v0.3: the v0.2 round's fixes; treatment v1.3; the watch page plays v0.3"
+   },
+   {
+    "sha": "7796dec",
+    "utc": "2026-11-30T00:55:42Z",
+    "who": "cl-1.creative-director",
+    "what": "Creative director's note on v0.3: ready from the creative side, one small cover nudge"
+   },
+   {
+    "sha": "bada913",
+    "utc": "2026-11-30T00:56:16Z",
+    "who": "cl-1.critic",
+    "what": "Critic round on v0.3: stills, with the synthetic panel"
+   },
+   {
+    "sha": "1312bde",
+    "utc": "2026-11-30T00:56:35Z",
+    "who": "cl-1.design",
+    "what": "Design round 3 on the v0.3 frames"
+   },
+   {
+    "sha": "360cb1a",
+    "utc": "2026-11-30T00:56:57Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge PR #12: v0.3 review"
+   },
+   {
+    "sha": "5f263e3",
+    "utc": "2026-11-30T00:56:57Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge PR #13: v0.3 review"
+   },
+   {
+    "sha": "d35d546",
+    "utc": "2026-11-30T00:57:44Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.4 scene list: the AI label at 0.755, 18 px clear of the caption box (design round 3)"
+   },
+   {
+    "sha": "5c0079e",
+    "utc": "2026-11-30T00:57:52Z",
+    "who": "cl-1.design",
+    "what": "Design v0.3.2: scene 8 is the payoff layout held as the end card"
+   },
+   {
+    "sha": "ba8a76e",
+    "utc": "2026-11-30T00:58:37Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Working title \"Yours to keep\" (the creative director's call after the panel's v0.3 test); treatment v1.4"
+   },
+   {
+    "sha": "5960a9e",
+    "utc": "2026-11-30T00:58:56Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge cl-1.design v0.3.2: scene 8 matches the build (payoff held as the end card)"
    }
   ],
   "keys": [

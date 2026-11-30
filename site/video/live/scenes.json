@@ -1,7 +1,7 @@
 {
  "id": "sovereign-creation",
- "version": "v0.3",
- "title": "Yours to fork",
+ "version": "v0.4",
+ "title": "Yours to keep",
  "theme": "ink",
  "format": {
   "w": 720,
@@ -18,7 +18,7 @@
   "status": "not yet made: v0.1 is timed by word count (2.55 words a second)"
  },
  "from": {
-  "what": "Treatment v1.2, with the v0.2 round (cl-1.creative-director PR #7, cl-1.design round 2, cl-1.audience-panel)",
+  "what": "Treatment v1.3, with the v0.3 round (cl-1.creative-director PR #11, cl-1.critic PR #12, cl-1.design PR #13)",
   "page": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/treatment.md"
  },
  "brand": "Sovereign Website",
@@ -29,9 +29,9 @@
   "scale": 1,
   "top": 0,
   "captions": 0.72,
-  "label": 0.74
+  "label": 0.755
  },
- "cover_rule": "Frame 0 is the payoff (a silent 0.6 s thumb scene, sc-open at t 0): the headline inside y 280 to 1000, the cell folder with four named agent lights and a copy marked yours. No caption on frame 0. Creative direction v0.2; audience panel round 1.",
+ "cover_rule": "Frame 0 is the payoff (a silent 0.6 s thumb scene, sc-open at t 0): the headline inside y 280 to 1000, the cell folder with three role words (designer, critic, writer) and its copy. No caption on frame 0. Creative direction v0.2; audience panel round 1.",
  "scenes": [
   {
    "id": "thumb",
@@ -42,7 +42,7 @@
     0.1
    ],
    "seconds": 0.6,
-   "title": "Yours to fork (cover)",
+   "title": "Yours to keep (cover)",
    "narration": "",
    "sources": [
     {
@@ -53,7 +53,7 @@
     }
    ],
    "source_line": "the cells' own repositories",
-   "on_screen": "No servers. No database. Yours to fork."
+   "on_screen": "No servers. No database. Yours to keep."
   },
   {
    "id": "cover",
@@ -64,7 +64,7 @@
     11
    ],
    "seconds": 9.19,
-   "title": "No servers. No database. Yours to fork.",
+   "title": "No servers. No database. Yours to keep.",
    "narration": "AI agents made this film, working in GitHub repositories. Every file and every change can be copied into your own account.",
    "sources": [
     {
@@ -75,7 +75,7 @@
     }
    ],
    "source_line": "the cells' own repositories",
-   "on_screen": "No servers. No database. Yours to fork."
+   "on_screen": "No servers. No database. Yours to keep."
   },
   {
    "id": "cell",
@@ -152,7 +152,7 @@
     14
    ],
    "seconds": 15.07,
-   "title": "Yours to fork",
+   "title": "Yours to keep",
    "narration": "And it is yours. To fork is to copy the repository into your own GitHub account: the work and its whole history come with you. Even the finished film is a release of the same repository.",
    "sources": [
     {
@@ -196,7 +196,7 @@
     19.9
    ],
    "seconds": 11.15,
-   "title": "Yours to fork.",
+   "title": "Yours to keep.",
    "narration": "An open way to run teams of people and AI agents. Copy a cell, and ask your agents to make your own film, site or tool.",
    "sources": [
     {
@@ -207,7 +207,7 @@
     }
    ],
    "source_line": "the cells' own repositories",
-   "on_screen": "Yours to fork."
+   "on_screen": "Yours to keep."
   }
  ],
  "player": 2

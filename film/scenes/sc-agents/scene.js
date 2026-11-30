@@ -57,7 +57,7 @@ const LAND = {
   ],
 };
 const AT = (i) => 0.3 + 0.95 * i; // arrival of agent i
-const LIT = (i) => 5.1 + 0.55 * i; // its key card
+const LIT = (i) => 5.25 + 0.5 * i; // its key card
 
 function wrap(ctx, text, maxW) {
   const toks = text.match(/[^./-]*[./-]|[^./-]+/g) || [text], lines = []; let cur = '';
@@ -145,9 +145,9 @@ export async function create({ canvas, THREE, reduced }) {
         const fw = O.fold[0], fh = O.fold[1], dx = F[0] - L[0], dy = F[1] - L[1], dd = Math.hypot(dx, dy), ux = dx / dd, uy = dy / dd;
         const edge = Math.abs(ux * fh) > Math.abs(uy * fw) ? fw / 2 / Math.abs(ux) : fh / 2 / Math.abs(uy), a0 = O.lr + 6, a1 = dd - Math.min(edge, dd * 0.6) - 4, e2 = eOut(Math.min(1, fp * 1.6));
         S.save(); S.strokeStyle = SEC; S.globalAlpha = 0.8; S.lineWidth = 2.5; S.beginPath(); S.moveTo(L[0] + ux * a0, L[1] + uy * a0); S.lineTo(L[0] + ux * lerp(a0, a1, e2), L[1] + uy * lerp(a0, a1, e2)); S.stroke(); S.restore();
-        const hl = a.repo ? sstep((t - AT(i) - 0.5) / 0.12) * (1 - sstep((t - AT(i) - 1.25) / 0.12)) : 0;
-        S.save(); S.globalAlpha = sstep((fp - 0.35) / 0.65); folder(S, F[0], F[1], fw * (1 + hl * 0.2), fh * (1 + hl * 0.2), a.repo ? WHITE : SEC, 3, a.repo ? 8 + hl * 14 : 0, a.repo ? 0.2 + hl * 0.2 : 0.06, !a.repo); S.restore();
-        if (hl > 0.01) { S.save(); S.globalAlpha = hl; S.font = `26px ${MONO}`; S.fillStyle = WHITE; S.textAlign = 'center'; S.textBaseline = 'middle'; S.fillText(a.repo, O.cap[0], O.cap[1]); S.restore(); }
+        const hl = sstep((t - AT(i) - 0.4) / 0.12) * (1 - sstep((t - AT(i) - 1.1) / 0.12));
+        S.save(); S.globalAlpha = sstep((fp - 0.35) / 0.65); folder(S, F[0], F[1], fw * (1 + hl * 0.2), fh * (1 + hl * 0.2), a.repo ? WHITE : SEC, 3, a.repo ? 8 + hl * 14 : 0, a.repo ? 0.2 + hl * 0.2 : 0.06 + hl * 0.06, !a.repo); S.restore();
+        if (hl > 0.01) { S.save(); S.globalAlpha = hl; S.textAlign = 'center'; S.textBaseline = 'middle'; if (a.repo) { S.font = `26px ${MONO}`; S.fillStyle = WHITE; S.fillText(a.repo, O.cap[0], O.cap[1]); } else { S.font = '26px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; S.fillStyle = '#9aa7bd'; S.fillText('no home repository yet', O.cap[0], O.cap[1]); } S.restore(); }
       }
       // the name beside the light: white, always there once it has arrived
       S.save(); S.globalAlpha = sstep((p - 0.7) / 0.3); S.font = `28px ${MONO}`; S.fillStyle = WHITE; const n = sl.name; textBlock(S, wrap(S, a.id, n.w), n.x, n.y, n.a, n.v, 33); S.restore();
@@ -158,7 +158,7 @@ export async function create({ canvas, THREE, reduced }) {
     const cards = agents.map((a, i) => { S.font = `30px ${MONO}`; const lines = wrap(S, `site/keys/${a.id}.json`, Zc.w - Zc.pad * 2 - 14); return { a, i, lines, h: lines.length * 34 + 30 + Zc.pad }; });
     const hA = Math.max(...cards.filter((c) => c.i % 2 === 0).map((c) => c.h), 0);
     cards.forEach((c) => {
-      const tIn = LIT(c.i) + 0.35, nxt = cards[c.i + 2], tOut = nxt ? LIT(c.i + 2) + 0.35 - 0.05 : 8.1, p = clamp((t - tIn) / 0.3), al = eOut(p) * (1 - sstep((t - (tOut - 0.2)) / (nxt ? 0.2 : 0.4)));
+      const tIn = LIT(c.i) + 0.35, nxt = cards[c.i + 2], tOut = nxt ? LIT(c.i + 2) + 0.35 - 0.05 : 8.15, p = clamp((t - tIn) / 0.3), al = eOut(p) * (1 - sstep((t - (tOut - 0.2)) / 0.2));
       const tp = clamp((t - LIT(c.i)) / 0.4), y = Zc.top + (c.i % 2 ? hA + 12 : 0);
       if (tp > 0 && tp < 1) dotTrail(S, slot(c.i).light, [Zc.x + Zc.w / 2, y + c.h / 2], tp, c.a.col, 7);
       if (al <= 0.01) return;
