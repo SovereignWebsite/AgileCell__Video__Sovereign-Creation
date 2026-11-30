@@ -25,7 +25,7 @@ const keyName = TC.keys.map((k) => k.agent.split('@')[0]);
 const LINES = TC.commits.map((c) => { const i = keyName.indexOf(c.who); return i >= 0 ? AGENT[i % AGENT.length] : SEC; });
 const N = LINES.length;
 const ADDR = TC.address;
-const addrParts = (() => { const i = ADDR.indexOf('.'); return [ADDR.slice(0, i), ADDR.slice(i)]; })();
+const addrParts = (() => { const i = ADDR.indexOf('.cells'); return [ADDR.slice(0, i), ADDR.slice(i)]; })();
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -34,9 +34,11 @@ const lerp = (a, b, k) => a + (b - a) * k;
 
 // Layouts at design size. fw: folder width; o/c: unit centre x and top y for the original (start, end) and the copy.
 const LAY = {
-  port: { W: 720, H: 1280, fw: 280, fh: 170, gap: 8, o0: [360, 250], o1: [330, 60], c1: [500, 478], tag: 'left', below: false },
-  land: { W: 1280, H: 720, fw: 320, fh: 170, gap: 8, o0: [640, 52], o1: [320, 52], c1: [760, 52], tag: 'right', below: true },
+  port: { W: 720, H: 1280, fw: 300, fh: 150, sh: 140, o0: [360, 250], o1: [330, 60], c1: [500, 452], tag: 'left', below: false },
+  land: { W: 1280, H: 720, fw: 320, fh: 170, sh: 150, o0: [640, 52], o1: [320, 52], c1: [760, 52], tag: 'right', below: true },
 };
+
+for (const k of Object.keys(LAY)) LAY[k].gap = LAY[k].sh / N;
 
 function folderPath(g, x, y, w, h) {
   const r = 18, tw = w * 0.42, th = 22;
@@ -86,8 +88,8 @@ function drawStack(g, cx, top, L, bright, tOf, tail, off) {
     g.globalAlpha = bright * clamp(k * 1.4);
     g.fillStyle = LINES[i];
     const ww = L.fw * k;
-    g.beginPath(); g.roundRect(x0, y, ww, 3.4, 1.7); g.fill();
-    if (tail) { const s = clamp(tail(i)); if (s > 0) { g.globalAlpha = bright * s * 0.9; g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(x0 + L.fw * ((s * 0.9) % 1) - 10, y - 0.3, 20, 4, 2); g.fill(); } }
+    g.beginPath(); g.roundRect(x0, y, ww, Math.min(3.4, L.gap - 2), 1); g.fill();
+    if (tail) { const s = clamp(tail(i)); if (s > 0) { g.globalAlpha = bright * s * 0.9; g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(x0 + L.fw * ((s * 0.9) % 1) - 10, y, 20, Math.min(3.4, L.gap - 2), 1); g.fill(); } }
   }
   g.globalAlpha = 1;
 }
@@ -189,7 +191,7 @@ export async function create({ canvas, THREE, reduced }) {
     const oLabAlpha = oIn * oBright;
     g.save(); g.globalAlpha = oLabAlpha; g.font = `28px ${MONO}`; g.textBaseline = 'top'; g.textAlign = 'center';
     g.fillStyle = '#ffffff'; g.fillText(addrParts[0], O.cx, O.U);
-    g.fillStyle = SEC; g.fillText(addrParts[1], O.cx, O.U + 34);
+    g.fillStyle = '#ffffff'; g.fillText(addrParts[1], O.cx, O.U + 34);
     g.restore();
     g.save(); g.globalAlpha = oIn;
     drawOne(O, oBright * oIn, lerp(0.85, 0.35, dimK), (i) => (t - 0.7 - i * 0.1) / 0.5, null);
@@ -197,7 +199,7 @@ export async function create({ canvas, THREE, reduced }) {
     // commit count beside the stack
     const cnt = sstep((t - 2.0) / 0.8);
     const countTxt = `${N} commits`;
-    const countAt = (u, a) => { g.save(); g.globalAlpha = a; g.font = `28px ${SANS}`; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = SEC; if (L.below) { g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(countTxt, u.cx, u.st + N * L.gap + 6); } else g.fillText(countTxt, u.cx - L.fw / 2 - 16, u.st + (N * L.gap) / 2); g.restore(); };
+    const countAt = (u, a) => { g.save(); g.globalAlpha = a; g.font = `28px ${SANS}`; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = SEC; if (L.below) { g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText(countTxt, u.cx, u.st + N * L.gap + 4); } else g.fillText(countTxt, u.cx - L.fw / 2 - 14, u.st + (N * L.gap) / 2); g.restore(); };
     countAt(O, cnt * oBright);
 
     // copy
@@ -210,10 +212,10 @@ export async function create({ canvas, THREE, reduced }) {
       if (tk > 0) {
         const fx = C.cx, fy = C.ft + L.fh * 0.62;
         const sgn = L.tag === 'left' ? -1 : 1;
-        const out = L.fw / 2 + 15 + (port ? 145 : 135);
+        const out = L.fw / 2 + 15 + 135;
         const tcx = lerp(fx, fx + sgn * out, tk);
         const sway = t > 10.6 ? Math.sin((t - 10.6) * 1.3) * 4 * sstep((t - 10.6) / 1.2) : 0;
-        drawTag(g, tcx, fy + sway + (port ? 10 : 0), tk, 1, port ? 290 : 270);
+        drawTag(g, tcx, fy + sway + (port ? 10 : 0), tk, 1, port ? 270 : 270);
       }
       // the copy's stack: lines follow the folder with a lag, line for line
       const lagOff = (i) => {
@@ -227,7 +229,7 @@ export async function create({ canvas, THREE, reduced }) {
       g.restore();
       // address label of the copy
       const la = sstep((t - 5.4) / 1.2);
-      label(g, C.cx, C.U + LBL_H - 34, [['your-name', AMBER], ['.example', '#ffffff']], la);
+      label(g, C.cx, C.U + LBL_H - 34, [['github.com/', '#ffffff'], ['your-name', AMBER]], la);
       countAt(C, sstep((t - 6) / 1) );
     }
     tex.needsUpdate = true;

@@ -27,15 +27,15 @@ const LAY = {
   port: { W: 720, H: 1280,
     label: [360, 78, 28], bigC: [360, 450], bigW: 440,
     smallC: [360, 112], smallW: 150,
-    panel: [56, 196, 608, 346], rowX: 96, rowY0: 238, rowDY: 46,
-    page: [56, 580, 608, 310], pageStack: true,
-    cell: [360, 450], s: 0.5 },
+    panel: [56, 196, 608, 324], rowX: 96, rowY0: 236, rowDY: 44,
+    page: [56, 548, 608, 298], pageStack: true,
+    cell: [360, 450], s: 0.56 },
   land: { W: 1280, H: 720,
     label: [640, 62, 28], bigC: [640, 300], bigW: 440,
     smallC: [139, 92], smallW: 130,
     panel: [64, 150, 400, 352], rowX: 100, rowY0: 192, rowDY: 46,
     page: [540, 56, 676, 446], pageStack: false,
-    cell: [640, 262], s: 0.55 },
+    cell: [640, 262], s: 0.7 },
 };
 
 function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
@@ -73,6 +73,7 @@ function glyph(c, name, x, y, col) {
 }
 
 function wrapAddr(c, maxW) {
+  if (maxW > 0) { const i = ADDR.indexOf('.cells'); if (i > 0) return [ADDR.slice(0, i), ADDR.slice(i)]; }
   const parts = ADDR.split(/(?<=\.)/), lines = []; let cur = '';
   for (const p of parts) { if (cur && c.measureText(cur + p).width > maxW) { lines.push(cur); cur = p; } else cur += p; }
   lines.push(cur); return lines;
@@ -92,7 +93,7 @@ function page(c, L, k, content) {
   const by = py + barH + 3;
   // title bar
   const t1 = clamp((content - 0.15) * 3);
-  c.globalAlpha = clamp(k * 3) * t1; rr(c, px + 24, by + 24, (pw - 48) * 0.62 * t1, 26, 8); c.fillStyle = WHITE; c.fill();
+  c.globalAlpha = clamp(k * 3) * t1; c.fillStyle = WHITE; c.font = `bold 30px ${SANS}`; c.textBaseline = 'middle'; c.fillText('Sovereign creation', px + 24, by + 38);
   // lines
   const lw = L.pageStack ? [0.5, 0.42, 0.5, 0.34] : [0.62, 0.55, 0.62, 0.4], vw = L.pageStack ? 0.38 : 0.45;
   lw.forEach((f, i) => { const ti = clamp((content - 0.35 - i * 0.08) * 3); c.globalAlpha = clamp(k * 3) * ti; rr(c, px + 24, by + 74 + i * 26, (pw - 48) * f * ti, 12, 6); c.fillStyle = '#4f6a9c'; c.fill(); });
@@ -130,7 +131,7 @@ function draw(c, t, L) {
   // label (0 to 4 s)
   const lab = Math.min(seg(t, 0.2, 0.9), 1 - seg(t, 3.4, 4.1));
   if (lab > 0) {
-    c.save(); c.globalAlpha = lab; c.fillStyle = MINT; c.font = `28px ${MONO}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.save(); c.globalAlpha = lab; c.fillStyle = SEC; c.font = `28px ${MONO}`; c.textAlign = 'center'; c.textBaseline = 'middle';
     const parts = REPO.split(/(?<=__)/), maxW = W - 128; let lines = [REPO];
     if (c.measureText(REPO).width > maxW) { lines = []; let cur = ''; for (const p of parts) { if (cur && c.measureText(cur + p).width > maxW) { lines.push(cur); cur = p; } else cur += p; } lines.push(cur); }
     lines.forEach((l, i) => c.fillText(l, L.label[0], L.label[1] + (i - (lines.length - 1) / 2) * 34));
@@ -184,14 +185,16 @@ function draw(c, t, L) {
     c.save();
     const outerA = seg(t, 14.0, 15.0), cols = [-370, 0, 370], rowsY = [-150, 150];
     const [ox0, oy0] = toScreen(-560, -310), [ox1, oy1] = toScreen(560, 310);
-    if (outerA > 0) { c.save(); c.globalAlpha = outerA; rr(c, ox0, oy0, ox1 - ox0, oy1 - oy0, 70 * sc); c.fillStyle = 'rgba(22,41,79,0.55)'; c.fill(); c.lineWidth = 4; c.strokeStyle = LINE; c.stroke(); c.restore(); }
+    if (false) { c.save(); c.globalAlpha = outerA; rr(c, ox0, oy0, ox1 - ox0, oy1 - oy0, 70 * sc); c.fillStyle = 'rgba(22,41,79,0.55)'; c.fill(); c.lineWidth = 4; c.strokeStyle = LINE; c.stroke(); c.restore(); }
     let n = 0;
     for (const ry of rowsY) for (const cx of cols) {
       const isMain = cx === 0 && ry === -150; const [sx, sy] = toScreen(cx, ry);
-      if (isMain) { folder(c, sx, sy, 300 * sc, { glow: 1, lw: 5 * Math.max(0.8, sc * 1.4) }); continue; }
+      if (isMain) { folder(c, sx, sy, 300 * sc, { glow: 1, lw: 5 * Math.max(0.8, sc * 1.4) });
+        const mp = Math.sin(Math.PI * clamp((t - 16.0) / 0.9)); if (mp > 0.01) folder(c, sx, sy, 300 * sc, { alpha: mp, color: AMBER, glow: 0, lw: 5 * Math.max(0.8, sc * 1.4) });
+        continue; }
       const a = seg(t, 14.4 + n * 0.14, 15.1 + n * 0.14); n++;
       if (a <= 0) continue;
-      const pulse = (cx === 370 && ry === 150) ? Math.sin(Math.PI * clamp((t - 15.7) / 1.0)) : 0;
+      const pulse = 0;
       // a plain outline; one small folder pulses amber once
       folder(c, sx, sy, 300 * sc * 0.92, { open: false, alpha: a * (0.75 - 0.15 * pulse), glow: 0.4, color: MINT, lw: 3.5 });
       if (pulse > 0.01) folder(c, sx, sy, 300 * sc * 0.92, { open: false, alpha: pulse, color: AMBER, glow: 0, lw: 4.5 });

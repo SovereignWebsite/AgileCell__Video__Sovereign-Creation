@@ -17,13 +17,19 @@
    "date": "2026-11-30",
    "status": "building",
    "notes": "First build from treatment v1.1: five lab scenes (sc-open, sc-cell, sc-agents, sc-proof, sc-fork), vertical, studio palette, captions in frame; silent and timed by word count until the voice is made. A draft for the cell only."
+  },
+  {
+   "version": "v0.2",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "From the v0.1 round (cl-1.design, cl-1.critic, cl-1.creative-director, cl-1.audience-panel): the cover redrawn inside the crops with the agents in the folder and no caption on frame 0; the critic's word fixes (treatment v1.2); the proof's clock from 16:25 with two real SSC frames; named agent lights and a gate; player2.js (ink captions). Silent, timed by word count."
   }
  ],
  "summary": "How a team of AI agents makes real work in GitHub repositories that stay yours: drawn with WebGL in your browser.",
  "links": [],
  "pages": [],
  "owner_feedback": [],
- "status_note": "v0.1 built for the cell's frames round, 30 November 2026; silent (timed by word count) until the voice is made; not approved; nothing published.",
+ "status_note": "v0.2 built for the cell's round, 30 November 2026; silent (timed by word count) until the voice is made; not approved; nothing published.",
  "rules": "Every number from film/data.js; every claim in film/claims.md. Nothing published before Dinis Cruz approves the exact version.",
  "storyboard": "treatment.md",
  "format": "Vertical, 720 by 1280; the landscape cut follows from the same scenes."

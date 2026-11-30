@@ -16,6 +16,7 @@ export const meta = {
 };
 
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif', MONO = 'ui-monospace, Menlo, Consolas, monospace';
+const SEC = '#9aa7bd';
 const C = { navy: '#0f1e3d', panel: '#16294d', line: '#3a4a6b', white: '#ffffff', dim: '#b8c4d9', mint: '#86c9a6', amber: '#ffc857', cool: '#9db4d6' };
 const AGENT_COLS = ['#8fb8ff', '#b9a7ff', '#f2a0c0', '#d9c7a0', '#8fb8ff', '#b9a7ff'];
 const K0 = DATA.this_cell.keys[0], FP = K0.signing.replace('sha256:', '').slice(0, 16), ADDR = DATA.this_cell.address;
@@ -28,13 +29,13 @@ const seg = (t, a, b) => sstep((t - a) / (b - a));
 // design pixels. cov: folder centre, scale, fork centre; head: headline; end/cred: poses and text positions.
 const LAY = {
   port: { DW: 720, DH: 1280, line: 896,
-    cov: { f: [296, 740], s: 1, fork: [588, 735], fs: 0.52, head: { x: 360, y: [190, 282, 374], size: 80, al: 'c' } },
-    end: { f: [360, 340], s: 1.1, head: [360, 575], sub: [360, 650, 34, 620], addr: [[360, 760], [360, 800]], llms: [360, 862], split: true },
-    cred: { f: [360, 245], s: 0.62, title: [[360, 380], [360, 426]], ids: [360, 500, 44], voice: [360, 712], src: [[360, 768], [360, 806]], al: 'c', srcSplit: true } },
+    cov: { f: [360, 750], s: 2.07, asp: 0.69, fs: 0.786, off: [186, 122], off2: [190, 190], mid: [360, 525], head: { x: 360, y: [335, 425, 515], size: 80, al: 'c' } },
+    end: { f: [360, 205], s: 0.72, head: [360, 347], sub: [360, 430, 36, 620], addr: [[360, 535], [360, 577]], llms: [360, 645], split: true },
+    cred: { f: [360, 245], s: 0.62, title: [[360, 380], [360, 426]], ids: [360, 500, 44], voice: [360, 745], src: [[360, 800], [360, 838]], al: 'c', srcSplit: true } },
   land: { DW: 1280, DH: 720, line: 504,
-    cov: { f: [905, 390], s: 1, fork: [1135, 392], fs: 0.55, head: { x: 64, y: [118, 212, 306], size: 76, al: 'l' } },
+    cov: { f: [940, 275], s: 1.95, asp: 0.8, fs: 0.7, off: [150, 125], off2: [150, 150], mid: [640, 235], head: { x: 64, y: [100, 192, 284], size: 76, al: 'l' } },
     end: { f: [640, 138], s: 0.68, head: [640, 300], sub: [640, 366, 36, 1100], addr: [[640, 424]], llms: [640, 466], split: false },
-    cred: { f: [220, 300], s: 0.95, title: [[440, 150]], ids: [440, 220, 38], voice: [440, 388], src: [[440, 430]], al: 'l', srcSplit: false } },
+    cred: { f: [220, 300], s: 0.95, title: [[440, 150]], ids: [440, 205, 36], voice: [440, 395], src: [[440, 435]], al: 'l', srcSplit: false } },
 };
 
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
@@ -50,31 +51,35 @@ function yours(ctx, x, y, size, al, a = 1) {
 }
 
 // the folder: back with tab, an inner glow, the front panel that opens a little. fill 0..1 (1 = solid panel, 0 = outline only)
+// x, y centre; s width scale (w = 280 s); sy height scale (h = 210 sy)
+function geom(f) {
+  const sy = f.sy ?? f.s, w = 280 * f.s, h = 210 * sy, X = f.x - w / 2, Y = f.y - h / 2, tab = 34 * sy, r = Math.min(26, 22 * Math.min(f.s, sy)), lw = 4 * Math.min(f.s, sy, 1.2) + 1;
+  const top = Y + tab + 26 * sy + f.open * 30 * sy, ex = f.open * 9 * Math.min(f.s, sy);
+  return { w, h, X, Y, tab, r, lw, top, ex };
+}
 function folderBack(ctx, k, f) {
-  const { x, y, s, fill, col, open, a } = f, w = 280 * s, h = 210 * s, X = x - w / 2, Y = y - h / 2, tab = 34 * s, r = 22 * s;
+  const { col, fill, open, a } = f, { w, h, X, Y, tab, r, lw } = geom(f);
   ctx.save(); ctx.globalAlpha *= a;
   ctx.shadowColor = col; ctx.shadowBlur = 26 * k * (0.5 + 0.5 * f.glow);
-  ctx.strokeStyle = col; ctx.lineWidth = 4 * s + 1; ctx.lineJoin = 'round';
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.roundRect(X, Y + tab, w, h - tab, r); ctx.stroke();
-  ctx.beginPath(); ctx.roundRect(X, Y, w * 0.4, tab + r, [r, r, 0, 0]); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(X, Y, w * 0.4 * (f.s > 1.5 ? 0.6 : 1), tab + r, [r, r, 0, 0]); ctx.stroke();
   ctx.shadowBlur = 0;
   const g = ctx.createLinearGradient(0, Y, 0, Y + h); g.addColorStop(0, `rgba(255,255,255,${0.10 + 0.20 * open + 0.1 * f.glow})`); g.addColorStop(1, 'rgba(255,255,255,0.03)');
   ctx.fillStyle = g; rr(ctx, X, Y + tab, w, h - tab, r); ctx.fill();
   if (fill > 0) { ctx.globalAlpha *= fill; ctx.fillStyle = C.panel; rr(ctx, X + 2, Y + tab + 2, w - 4, h - tab - 4, r); ctx.fill(); ctx.fillStyle = g; rr(ctx, X, Y + tab, w, h - tab, r); ctx.fill(); }
   ctx.restore();
 }
+function bodyPath(ctx, f) { const { w, h, X, Y, r, top, ex } = geom(f); ctx.beginPath(); ctx.roundRect(X - ex, top, w + 2 * ex, Y + h - top, [r, r, r, r]); }
 function folderFront(ctx, k, f) {
-  const { x, y, s, fill, col, open, a } = f, w = 280 * s, h = 210 * s, X = x - w / 2, Y = y - h / 2, tab = 34 * s, r = 22 * s;
-  const top = Y + tab + 26 * s + open * 30 * s, ex = open * 9 * s;
+  const { col, fill, a } = f, { w, X, top, lw } = geom(f), sy = f.sy ?? f.s;
   ctx.save(); ctx.globalAlpha *= a; ctx.lineJoin = 'round';
-  const body = () => { ctx.beginPath(); ctx.roundRect(X - ex, top, w + 2 * ex, Y + h - top, [r, r, r, r]); };
-  if (fill > 0.001) { ctx.save(); ctx.globalAlpha *= fill; body(); ctx.fillStyle = C.panel; ctx.fill(); ctx.restore(); }
-  const g = ctx.createLinearGradient(0, top, 0, Y + h); g.addColorStop(0, `rgba(255,255,255,${0.20 + 0.1 * f.glow})`); g.addColorStop(1, 'rgba(255,255,255,0.04)');
-  body(); ctx.fillStyle = g; ctx.fill();
-  ctx.shadowColor = col; ctx.shadowBlur = 26 * k * (0.5 + 0.5 * f.glow); ctx.strokeStyle = col; ctx.lineWidth = 4 * s + 1; ctx.stroke();
-  // soft inner glow along the top edge of the front panel
-  ctx.shadowBlur = 0; ctx.save(); body(); ctx.clip(); const gg = ctx.createLinearGradient(0, top, 0, top + 46 * s);
-  gg.addColorStop(0, `rgba(255,255,255,${0.32 + 0.1 * f.glow})`); gg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gg; ctx.fillRect(X - 10, top, w + 20, 46 * s); ctx.restore();
+  if (fill > 0.001) { ctx.save(); ctx.globalAlpha *= fill; bodyPath(ctx, f); ctx.fillStyle = C.panel; ctx.fill(); ctx.restore(); }
+  const g = ctx.createLinearGradient(0, top, 0, top + 210 * sy); g.addColorStop(0, `rgba(255,255,255,${0.20 + 0.1 * f.glow})`); g.addColorStop(1, 'rgba(255,255,255,0.04)');
+  bodyPath(ctx, f); ctx.fillStyle = g; ctx.fill();
+  ctx.shadowColor = col; ctx.shadowBlur = 26 * k * (0.5 + 0.5 * f.glow); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+  ctx.shadowBlur = 0; ctx.save(); bodyPath(ctx, f); ctx.clip(); const gg = ctx.createLinearGradient(0, top, 0, top + 46 * sy);
+  gg.addColorStop(0, `rgba(255,255,255,${0.32 + 0.1 * f.glow})`); gg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gg; ctx.fillRect(X - 10, top, w + 20, 46 * sy); ctx.restore();
   ctx.restore();
 }
 
@@ -119,8 +124,9 @@ export async function create({ canvas, THREE, reduced }) {
     // folder pose through the film
     const tE = seg(t, 10.4, 11.8), tC = seg(t, 19.6, 20.8);
     const pos = (a, b, k2) => [lerp(a[0], b[0], k2), lerp(a[1], b[1], k2)];
-    let fp = pos(cov.f, end.f, tE); fp = pos(fp, cred.f, tC);
-    let fs = lerp(cov.s, end.s, tE); fs = lerp(fs, cred.s, tC);
+    const tM = seg(t, 3, 4.2);
+    let fp = pos(pos(cov.f, cov.mid, tM), end.f, tE); fp = pos(fp, cred.f, tC);
+    let fs = lerp(cov.s, end.s, tE); let fsy = lerp(cov.s * cov.asp, end.s, tE); fs = lerp(fs, cred.s, tC); fsy = lerp(fsy, cred.s, tC);
     const bob = Math.sin(t * 0.9) * 5 * gm * (1 - tE * 0.6) + Math.sin(t * 0.7) * 3 * tE * (1 - seg(t, 17, 17.6));
     const light = ctx.createRadialGradient(fp[0], fp[1], 20, fp[0], fp[1], DH * 0.42);
     light.addColorStop(0, `rgba(255,255,255,${0.08 + 0.02 * br})`); light.addColorStop(0.5, 'rgba(70,120,130,0.05)'); light.addColorStop(1, 'rgba(0,0,0,0)');
@@ -129,53 +135,55 @@ export async function create({ canvas, THREE, reduced }) {
     ctx.fillStyle = vg; ctx.fillRect(0, 0, DW, DH);
 
     // cover phase: how far the cards and the fork have settled back (3 to 5.4 s), how open the folder is
-    const settle = (a, b) => seg(t, a, b), open0 = seg(t, 4.4, 6.2) * 0.45, openBreath = 0.04 * Math.sin(t * 1.1) * seg(t, 6.2, 7);
+    const settle = (a, b) => seg(t, a, b), cp = [0, 1, 2, 3].map((i) => seg(t, 4.5 + 1.5 * i, 5.5 + 1.5 * i)), open0 = 0.1125 * (cp[0] + cp[1] + cp[2] + cp[3]), openBreath = 0.04 * Math.sin(t * 1.1) * cp[3];
     const coverA = 1 - tE; // everything of the cover fades into the end card by 11.8
     const open = (open0 + openBreath) * (1 - tE) ;
     const fill = (1 - tE) * 0.9 + tE * (1 - tE) * 0 + 0; // solid on the cover, outline later
-    const glowK = 0.5 + 0.5 * Math.sin(t * 1.6) * gm;
-    const F = { x: fp[0], y: fp[1] + bob, s: fs, fill: Math.max(0, fill), col: C.white, open, a: 1, glow: glowK };
+    const glowK = Math.min(1, 0.5 + 0.5 * Math.sin(t * 1.6) * gm + 0.12 * (cp[0] + cp[1] + cp[2] + cp[3]));
+    const F = { x: fp[0], y: fp[1] + bob, s: fs, sy: fsy, fill: Math.max(0, fill), col: C.white, open, a: 1, glow: glowK };
 
     // ---- the fork: a cooler copy drifting away to the right, history lines behind it
-    const forkIn = coverA * (1 - settle(3.2, 5.0)); // 1 while out, 0 once merged back
+    const q = t < 6.5 ? 1 - seg(t, 3.2, 4.6) : seg(t, 9, 10.6), forkIn = Math.min(1, q * 3) * (1 - seg(t, 10.6, 11.3));
     if (forkIn > 0.001) {
-      const back = settle(3.2, 5.0), fx = lerp(cov.fork[0] + Math.sin(t * 0.8) * 7 * gm + (t - 0.6 > 0 ? Math.min(t - 0.6, 2.4) * 5 : 0), F.x, back), fy = lerp(cov.fork[1] + Math.sin(t * 0.6 + 1) * 6 * gm, F.y, back);
-      const fsc = lerp(cov.fs, F.s, back), x0 = F.x + 140 * F.s * 0.9, x1 = fx - 140 * fsc;
-      ctx.save(); ctx.globalAlpha = forkIn * (1 - back * 0.3);
-      // history lines: thin lines from the folder to its copy, with commits (dots) travelling along them
+      const off = t < 6.5 ? cov.off : cov.off2, drift = t < 6.5 ? Math.min(Math.max(t - 0.6, 0), 2.4) * 4 : Math.max(t - 9, 0) * 4;
+      const fx = lerp(F.x, F.x + off[0] + Math.sin(t * 0.8) * 5 * gm + drift * 0.6, q), fy = lerp(F.y, F.y + off[1] + Math.sin(t * 0.6 + 1) * 5 * gm + drift * 0.5, q);
+      const fsc = lerp(cov.fs * 0.6, cov.fs, q), ex = fx - 140 * fsc, ey = fy + 62 * fsc, len = 200 * q;
+      ctx.save(); ctx.globalAlpha = forkIn;
+      // history lines trail behind the copy; commits (dots) travel along them towards it
       for (let i = 0; i < 3; i++) {
-        const dy = (i - 1) * 20 * fsc * 1.4, ya = F.y + (i - 1) * 8, yb = fy + dy;
-        ctx.strokeStyle = i === 1 ? 'rgba(143,195,217,0.7)' : 'rgba(143,195,217,0.4)'; ctx.lineWidth = i === 1 ? 2.5 : 2; ctx.setLineDash([14, 10]); ctx.lineDashOffset = -t * (14 + i * 4) * gm;
-        ctx.beginPath(); ctx.moveTo(x0, ya); ctx.bezierCurveTo(x0 + (x1 - x0) * 0.4, ya, x0 + (x1 - x0) * 0.6, yb, x1, yb); ctx.stroke();
-        ctx.setLineDash([]);
-        for (let j = 0; j < 2; j++) { const u = (((t * 0.22 + j * 0.5 + i * 0.17) % 1) + 1) % 1, uu = gm > 0 ? u : (j * 0.5 + i * 0.17 + 0.2) % 1, e = uu;
-          const bx = (1 - e) ** 3 * x0 + 3 * (1 - e) ** 2 * e * (x0 + (x1 - x0) * 0.4) + 3 * (1 - e) * e * e * (x0 + (x1 - x0) * 0.6) + e ** 3 * x1;
-          const by = (1 - e) ** 3 * ya + 3 * (1 - e) ** 2 * e * ya + 3 * (1 - e) * e * e * yb + e ** 3 * yb;
-          ctx.fillStyle = i === 1 ? C.white : C.cool; ctx.globalAlpha = forkIn * Math.sin(Math.PI * e) * 0.95; ctx.beginPath(); ctx.arc(bx, by, 5, 0, 7); ctx.fill(); }
-        ctx.globalAlpha = forkIn * (1 - back * 0.3);
+        const y = ey + (i - 1) * 13 + i * 3, x1 = ex - len - i * 24;
+        const lg = ctx.createLinearGradient(x1, 0, ex, 0); lg.addColorStop(0, 'rgba(157,180,214,0)'); lg.addColorStop(1, i === 1 ? 'rgba(157,180,214,0.8)' : 'rgba(157,180,214,0.5)');
+        ctx.strokeStyle = lg; ctx.lineWidth = 2.5; ctx.setLineDash([14, 10]); ctx.lineDashOffset = t * (14 + i * 4) * gm; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(ex, y); ctx.stroke(); ctx.setLineDash([]);
+        for (let j = 0; j < 2; j++) { const u = (((t * 0.25 + j * 0.5 + i * 0.17) % 1) + 1) % 1, e = gm > 0 ? u : (j * 0.5 + i * 0.17 + 0.2) % 1;
+          ctx.fillStyle = i === 1 ? C.white : C.cool; ctx.globalAlpha = forkIn * Math.sin(Math.PI * e) * 0.95; ctx.beginPath(); ctx.arc(lerp(x1, ex, e), y, 5, 0, 7); ctx.fill(); }
+        ctx.globalAlpha = forkIn;
       }
-      // the copy: cooler, a little dimmer
-      const FF = { x: fx, y: fy, s: fsc, fill: 0.9, col: C.cool, open: 0, a: 0.9, glow: 0.4 + 0.3 * Math.sin(t * 1.4 + 2) * gm };
+      const FF = { x: fx, y: fy, s: fsc, fill: 0.95, col: C.cool, open: 0, a: 0.95, glow: 0.4 + 0.3 * Math.sin(t * 1.4 + 2) * gm };
       folderBack(ctx, k, FF); folderFront(ctx, k, FF);
+      if (t < 6.5) txt(ctx, 'yours', fx, fy + 105 * fsc + 26, 26, C.white, { a: q });
       ctx.restore();
     }
 
     // ---- the original folder; the cards come out of it and sink back (3 to 4.8 s)
     ctx.save(); ctx.globalAlpha = 1;
     folderBack(ctx, k, F);
-    if (coverA > 0.001) {
-      const mouth = [F.x, F.y - 40 * F.s];
-      const cd = port ? [[-172, -150, -13, 1.0], [0, -230, 0, 1.0], [172, -150, 13, 1.0]] : [[-172, -146, -13, 1], [0, -214, 0, 1], [172, -146, 13, 1]];
-      const kinds = [cardFilm, cardPage, cardKey];
-      for (let i = 0; i < 3; i++) {
-        const p = settle(3.0 + i * 0.22, 4.7 + i * 0.22), ph = i * 2.1, wob = gm * (1 - p);
-        const cx = lerp(F.x + cd[i][0] * 1 + Math.sin(t * 0.8 + ph) * 3 * wob, mouth[0], p), cy = lerp(F.y + cd[i][1] + Math.sin(t * 1.0 + ph) * 6 * wob, mouth[1], p);
-        const rot = (cd[i][2] + Math.sin(t * 0.7 + ph) * 2.2 * wob) * Math.PI / 180 * (1 - p), sc = lerp(1, 0.3, p);
-        ctx.save(); ctx.globalAlpha = coverA * (1 - sstep((p - 0.55) / 0.45)); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(sc, sc);
-        ctx.shadowColor = 'rgba(255,255,255,0.35)'; ctx.shadowBlur = 18 * k * (1 - p); kinds[i](ctx); ctx.restore();
-      }
-    }
     folderFront(ctx, k, F);
+    // the agents' names as the folder's contents: a light and an id per row, inside the body
+    const nA = (1 - seg(t, 10.0, 10.7)) * coverA;
+    if (nA > 0.001) {
+      const names = IDS.slice(0, 4), { top, Y, h } = geom(F);
+      ctx.save(); bodyPath(ctx, F); ctx.clip(); ctx.font = `400 24px ${MONO}`;
+      const bw = Math.max(...names.map((n) => ctx.measureText(n).width)), x0 = F.x - bw / 2 + 12, step = 44 * (0.6 + 0.4 * Math.min(1, F.sy / (cov.s * cov.asp))), cy = (top + Y + h) / 2 + 2;
+      names.forEach((nm, i) => {
+        const col = AGENT_COLS[i], y = cy + (i - 1.5) * step, tb = 4.5 + 1.5 * i, bt = Math.exp(-(((t - tb) / 0.45) ** 2)), pulse = 1 + 0.15 * Math.sin(t * 2.2 + i * 1.5) * gm + 0.9 * bt, r = 7 * pulse, lx = x0 - 18;
+        ctx.globalAlpha = nA;
+        const gr = ctx.createRadialGradient(lx, y, 0, lx, y, r * 3.2); gr.addColorStop(0, col); gr.addColorStop(0.3, col + '99'); gr.addColorStop(1, col + '00');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(lx, y, r * 3.2, 0, 7); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(lx, y, r * 0.5, 0, 7); ctx.fill();
+        txt(ctx, nm, x0, y, 24, C.white, { mono: 1, al: 'left' });
+      });
+      ctx.restore();
+    }
     ctx.restore();
 
     // ---- cover headline: complete at 0, holds to about 3 s, fades by 3.8 s while the cards settle
@@ -199,16 +207,16 @@ export async function create({ canvas, THREE, reduced }) {
       }
       const e = end, ctr = e.head[0];
       ctx.save(); ctx.globalAlpha = eOut;
-      const a1 = eIn(11.5, 12.3); ctx.save(); ctx.translate(0, (1 - a1) * 14); yours(ctx, ctr, e.head[1], 80, 'c', a1); ctx.restore();
-      const a2 = eIn(12.4, 13.2); ctx.save(); ctx.globalAlpha *= a2; ctx.translate(0, (1 - a2) * 12);
+      const a1 = eIn(11.4, 11.9); ctx.save(); ctx.translate(0, (1 - a1) * 14); yours(ctx, ctr, e.head[1], 80, 'c', a1); ctx.restore();
+      const a2 = eIn(11.9, 12.4); ctx.save(); ctx.globalAlpha *= a2; ctx.translate(0, (1 - a2) * 12);
       if (port) { txt(ctx, 'An open way to run teams', e.sub[0], e.sub[1], 36, C.white); txt(ctx, 'of people and AI agents', e.sub[0], e.sub[1] + 46, 36, C.white); }
       else txt(ctx, 'An open way to run teams of people and AI agents', e.sub[0], e.sub[1], 36, C.white);
       ctx.restore();
-      const a3 = eIn(13.6, 14.4); ctx.save(); ctx.globalAlpha *= a3; ctx.translate(0, (1 - a3) * 10);
-      if (e.split) { const i = ADDR.indexOf('.', ADDR.indexOf('.') + 1) + 1; txt(ctx, ADDR.slice(0, i), e.addr[0][0], e.addr[0][1], 30, C.white, { mono: 1 }); txt(ctx, ADDR.slice(i), e.addr[1][0], e.addr[1][1], 30, C.white, { mono: 1 }); }
+      const a3 = eIn(12.4, 12.9); ctx.save(); ctx.globalAlpha *= a3; ctx.translate(0, (1 - a3) * 10);
+      if (e.split) { const i = ADDR.indexOf('.video') + 6; txt(ctx, ADDR.slice(0, i), e.addr[0][0], e.addr[0][1], 30, C.white, { mono: 1 }); txt(ctx, ADDR.slice(i), e.addr[1][0], e.addr[1][1], 30, C.white, { mono: 1 }); }
       else txt(ctx, ADDR, e.addr[0][0], e.addr[0][1], 30, C.white, { mono: 1 });
       ctx.restore();
-      const a4 = eIn(14.6, 15.4); ctx.save(); ctx.globalAlpha *= a4; ctx.translate(0, (1 - a4) * 10); txt(ctx, '/llms.txt', e.llms[0], e.llms[1], 30, C.white, { mono: 1 }); ctx.restore();
+      const a4 = eIn(12.9, 13.4); ctx.save(); ctx.globalAlpha *= a4; ctx.translate(0, (1 - a4) * 10); txt(ctx, '/llms.txt', e.llms[0], e.llms[1], 30, C.white, { mono: 1 }); ctx.restore();
       ctx.restore();
     }
 
@@ -219,17 +227,17 @@ export async function create({ canvas, THREE, reduced }) {
       if (port) { txt(ctx, 'Made by AI agents,', c.title[0][0], c.title[0][1], 36, C.white, { w: 700 }); txt(ctx, 'approved by people', c.title[1][0], c.title[1][1], 36, C.white, { w: 700 }); }
       else txt(ctx, 'Made by AI agents, approved by people', c.title[0][0], c.title[0][1], 36, C.white, { w: 700, al: 'left' });
       ctx.restore();
+      ctx.font = `400 26px ${MONO}`; const bw = Math.max(...IDS.map((id) => ctx.measureText(id).width)), bx = c.al === 'c' ? c.ids[0] - bw / 2 : c.ids[0];
       IDS.forEach((id, i) => {
-        const a = seg(t, 21.3 + i * 0.28, 21.9 + i * 0.28), y = c.ids[1] + i * c.ids[2], col = AGENT_COLS[i % AGENT_COLS.length];
+        const a = seg(t, 21.2 + i * 0.25, 21.8 + i * 0.25), y = c.ids[1] + i * c.ids[2], col = AGENT_COLS[i % AGENT_COLS.length];
         ctx.save(); ctx.globalAlpha = a; ctx.translate(0, (1 - a) * 8);
-        ctx.font = `400 28px ${MONO}`; const tw = ctx.measureText(id).width, x = c.al === 'c' ? c.ids[0] - tw / 2 : c.ids[0];
-        ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 12 * k * (0.6 + 0.4 * Math.sin(t * 2 + i * 1.3)); ctx.beginPath(); ctx.arc(x - 22, y, 7, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-        txt(ctx, id, x, y, 28, C.white, { mono: 1, al: 'left' }); ctx.restore();
+        ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 12 * k * (0.6 + 0.4 * Math.sin(t * 2 + i * 1.3)); ctx.beginPath(); ctx.arc(bx - 20, y, 7, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+        txt(ctx, id, bx, y, 26, C.white, { mono: 1, al: 'left' }); ctx.restore();
       });
-      const a5 = seg(t, 22.7, 23.5); ctx.save(); ctx.globalAlpha = a5; ctx.translate(0, (1 - a5) * 8);
-      txt(ctx, 'Voice made by AI', c.voice[0], c.voice[1], 28, C.dim, { al });
-      if (c.srcSplit) { txt(ctx, 'Sources: film/claims.md', c.src[0][0], c.src[0][1], 28, C.dim); txt(ctx, "in the cell's repository", c.src[1][0], c.src[1][1], 28, C.dim); }
-      else txt(ctx, "Sources: film/claims.md in the cell's repository", c.src[0][0], c.src[0][1], 28, C.dim, { al: 'left' });
+      const a5 = seg(t, 22.7, 23.3); ctx.save(); ctx.globalAlpha = a5; ctx.translate(0, (1 - a5) * 8);
+      txt(ctx, 'Drawn in code', c.voice[0], c.voice[1], 28, SEC, { al });
+      if (c.srcSplit) { txt(ctx, 'Sources: film/claims.md', c.src[0][0], c.src[0][1], 28, SEC); txt(ctx, "in the cell's repository", c.src[1][0], c.src[1][1], 28, SEC); }
+      else txt(ctx, "Sources: film/claims.md in the cell's repository", c.src[0][0], c.src[0][1], 28, SEC, { al: 'left' });
       ctx.restore();
     }
   }

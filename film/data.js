@@ -163,6 +163,72 @@ export const DATA = {
     "utc": "2026-11-30T00:24:58Z",
     "who": "cl-1.productions.sovereign-creation",
     "what": "Merge PR #3: cl-1.critic's round 1 on treatment v1.1 and frame 0"
+   },
+   {
+    "sha": "704ca0f",
+    "utc": "2026-11-30T00:26:40Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Data: the SSC cell's work began in the Studio at 16:25 (its film2/data.js); cl-1.writer's key"
+   },
+   {
+    "sha": "1284bce",
+    "utc": "2026-11-30T00:32:24Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.1: five scenes in code, scene list and review frames (silent, timed by word count)"
+   },
+   {
+    "sha": "f987e7f",
+    "utc": "2026-11-30T00:33:52Z",
+    "who": "cl-1.design",
+    "what": "Design round 1 on v0.1 frames"
+   },
+   {
+    "sha": "5b46b8c",
+    "utc": "2026-11-30T00:34:00Z",
+    "who": "cl-1.creative-director",
+    "what": "Creative director's note on v0.1: cover crop, no caption on frame 0, claim 11, middle band"
+   },
+   {
+    "sha": "24f6ce6",
+    "utc": "2026-11-30T00:34:04Z",
+    "who": "cl-1.critic",
+    "what": "Critic frames round: v0.1 stills and contact sheets, with the synthetic panel"
+   },
+   {
+    "sha": "f476fdc",
+    "utc": "2026-11-30T00:35:06Z",
+    "who": "cl-1.creative-director",
+    "what": "Add the audience panel's cover result and note 9 to the v0.1 note"
+   },
+   {
+    "sha": "156882e",
+    "utc": "2026-11-30T00:35:59Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Treatment v1.2 and the v0.2 scene list: the critic's word fixes, the proof's clock from 16:25"
+   },
+   {
+    "sha": "f251edd",
+    "utc": "2026-11-30T00:37:06Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge PR #5: cl-1.critic's frames round on v0.1"
+   },
+   {
+    "sha": "f8675f2",
+    "utc": "2026-11-30T00:37:06Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge PR #6: cl-1.creative-director's note on v0.1, with the audience panel's cover result"
+   },
+   {
+    "sha": "e60d162",
+    "utc": "2026-11-30T00:37:22Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.2 opens on a silent 0.6 s cover; the frames round answered"
+   },
+   {
+    "sha": "4fd1fa8",
+    "utc": "2026-11-30T00:39:12Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.2 plays on player2.js: captions in ink, the label at 24 px or more (B9, the studio manager)"
    }
   ],
   "keys": [
