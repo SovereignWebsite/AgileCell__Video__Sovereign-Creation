@@ -1,5 +1,10 @@
 [
  {
+  "id": "ed2-cover",
+  "say": "Here is what waits on you today, read from public GitHub at four fifty-one this morning, then the estate behind it.",
+  "heard": "Here is what waits on you today. Read from public GitHub at 4.51 this morning. Then the estate behind it."
+ },
+ {
   "id": "ed2-asks-1",
   "say": "Ask 1: Account B's draft behaviour policies. 3 choices. Held until you answer: no policy for account B's agents is enforced.",
   "heard": "Ask 1. Account B's Draft Behavior Policies. Three choices. Held until you answer? No policy for Account B's agents is enforced."
@@ -13,6 +18,11 @@
   "id": "ed2-asks-3",
   "say": "Ask 3: ABP film treatment version 0.3: five open questions. 2 choices. C L 3 productions A B P recommends: Keep both agent numbers, with their scopes. Held until you answer: the ABP film build.",
   "heard": "Ask 3. ABP Film Treatment, version 0.3. 5 open questions. 2 choices. CL3 Productions. ABP recommends. Keep both agent numbers with their scopes. Held until you answer the ABP Film Build."
+ },
+ {
+  "id": "ed2-asksrun-4",
+  "say": "The next seven are short; each has its detail on the debrief page. Ask number 4: AgileCells I a C: set its variable and secret, merge its pull request.",
+  "heard": "The next seven are short. Each has its detail on the debrief page. Ask number four. Agile cells IAC. Set its variable and secret. Merge its pull request."
  },
  {
   "id": "ed2-estate",

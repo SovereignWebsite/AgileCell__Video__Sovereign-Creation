@@ -1,5 +1,12 @@
 [
  {
+  "id": "ed2-cover",
+  "audio": "audio/01-ed2-cover.mp3",
+  "lead": 0.25,
+  "tail": 0.7,
+  "seconds": 7.53
+ },
+ {
   "id": "ed2-asks-1",
   "audio": "audio/04-ed2-asks-1.mp3",
   "lead": 0.25,
@@ -19,6 +26,13 @@
   "lead": 0.25,
   "tail": 0.7,
   "seconds": 18.63
+ },
+ {
+  "id": "ed2-asksrun-4",
+  "audio": "audio/07-ed2-asksrun-4.mp3",
+  "lead": 0.25,
+  "tail": 0.7,
+  "seconds": 12.34
  },
  {
   "id": "ed2-estate",
