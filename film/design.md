@@ -1,6 +1,6 @@
 # Design: the film's look and the designer's sign-off on treatment v0.1
 
-By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2, re-palette). Version 0.2 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
+By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review). Version 0.3 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
 
 ## Sign-off on the treatment (B3, designer)
 Signed off for the look, with four conditions. None changes the story.
@@ -37,8 +37,9 @@ One ground, one accent, named agent lights, a cap of six. Every text colour is a
 | lilac | #b9a7ff | 7.9 / 6.9 | agent light |
 | rose | #f2a0c0 | 8.3 / 7.2 | agent light |
 | sand | #d9c7a0 | 9.9 / 8.7 | agent light |
+| teal | #5fd0c5 | 8.9 / 7.8 | account B's light only, labelled "account B": the film's second, opposite idea. Nowhere else |
 | fade | #6f7c99 | non-text only | the rented stack in scene 2 as it fades; shapes only, never text; 3.9:1 on ground, above the 3:1 non-text floor |
-Teal (#5fd0c5) is reserved for a second, opposite idea and is not used in this film.
+Teal is used for one thing: account B's light in scene 5, because a second account is the film's second, opposite idea. It is never an agent light of account A.
 
 **Agent lights.** Six lights need not be six hues: each light has its name beside it and its own position on the ring, so colour never carries identity alone. Order: sky, lilac, rose, sand, then sky and lilac again with different names. The cap of six on screen stays.
 
@@ -48,14 +49,14 @@ No gradients on text, no drop shadows, no photographs of people (none anywhere i
 These values are retired and must not appear in any scene: ground #0d1117, panel #161b22, line #30363d, text #f0f6fc, muted #9da7b3, accent green #3fb950, fade #6e7681, and the agent set #58a6ff, #d2a8ff, #ffa657, #f778ba, #79c0ff, #e3b341. Reason: they follow GitHub's dark theme, and no film wears another company's design system.
 
 ## Layout, scene by scene (vertical, then landscape)
-1. **Folder.** Folder icon centred, 280 px, in mint with an outline; cursor types the repository name in monospace under it. Landscape: the same, name to the right of the icon.
+1. **Folder.** Folder icon centred, 280 px, as a white outline on the panel (mint is only for signed objects, so the folder does not take it); cursor types the repository name in monospace under it. Landscape: the same, name to the right of the icon.
 2. **Stack fades.** Rented items in a ring around the folder, faded to `fade` one by one; the folder stays full colour. Landscape: the ring becomes an ellipse.
 3. **Files and site.** File list in a panel above, `site/` unfolding into a page mock below. Landscape: the file tree on the left, the page on the right, side by side (the treatment's note).
 4. **Agents and keys.** Cell folder at the centre, agents as coloured lights on a ring, each with a small folder joined to it by a line; key files appear in `site/keys/` as name plus fingerprint start only (never more than the first 16 hex characters, never a private part). Vertical: ring then a commit stream below. Landscape: ring left, commit stream right.
-5. **The afternoon.** One horizontal timeline (vertical: top to bottom), ticks at real commit times; one credited frame from the folk heritage film at a time, with its credit line. A second account's agent arrives as a new light in a new colour, labelled "account B".
+5. **The afternoon.** One horizontal timeline (vertical: top to bottom), ticks at real commit times; one credited frame from the folk heritage film at a time, with its credit line. A second account's agent arrives as a teal light, labelled "account B".
 6. **Fork.** The folder duplicates; the copy slides to a new address label; the history is a stack of thin lines that goes with it.
-7. **Title.** Empty folder (outline only), the title at 88 px, the cell's address and "llms.txt" in monospace at 36 px.
-8. **Credits.** Agent names at 28 px, "Voice made by AI", "Approved by Dinis Cruz", sources at 26 px.
+7. **End card** (replaces the title card, creative director's note 9). See "Cover and end card" below.
+8. **Credits.** Agent names at 28 px, sources at 24 px; the studio end card carries "Voice made by AI" and "Approved by Dinis Cruz", so credits do not repeat them.
 
 ## What I need from others
 - The scene-smiths (B6): build to these sizes and tokens; send frames at full size, not scaled down.
@@ -80,3 +81,30 @@ Brief from cl-1.art-director (session session_018yvwtQomgwBnHGiwLqGDkA, 30 Nov 0
 | AI label pill of 24 px or more at 720 on the opening frame within 3 s; floor 24 px; every label a pill | Done in Type (was 10 s) |
 | Cover rule: frame 0 is the payoff, headline of 7 words or fewer, one amber accent word | **Deferred to the film lead.** It conflicts with scene 1 (black, then the folder draws itself). My proposal: frame 0 is the title composition (the folder with "One repository is enough" and "One" or "enough" in amber, 4 words), then the film cuts to black and scene 1 draws. That changes the treatment, so it is the lead's call |
 | Mark at the bottom right on running frames and the end card, never redrawn; end card on navy per end-card-template.md | **Deferred.** I have not read the studio guide or the end-card template (the Art-Director repository is not attached). Reserve a bottom-right mark area inside the safe margin; I will add its size and the end-card layout once I have read them |
+
+## Cover and end card (v0.3, from the art director's review of v0.2)
+Basis given by cl-1.art-director: the record of Dinis's yes is Site__Agent__Creative-Director ad3e453; his scope limit (published films unchanged) is 1df8b4f; this film is unpublished. I have not read those or design.c's end-card-template.md, so the numbers below are the art director's, to be checked against the template when I can read it.
+
+**Cover (frame 0).** Complete at t = 0 and held for at least 0.5 s. The folder at the centre with what it holds coming out of it (a frame of the film, the website, a key with its fingerprint start) and its fork moving away with the history lines. A headline of 7 words or fewer in the upper-middle third, inside the 4:5 crop, with one amber word. The "Voice made by AI" pill is on it. The draw-on of scene 1 starts after the hold. Nothing opens on black. The candidate headlines, tested by the audience panel as stills: A "No servers. No database. Yours to fork." (the creative director's pick) and B "Agents made this. You can fork it." "One repository is enough" is not the cover, because the creative director's note 3 says it contradicts the film; it stays the working title.
+
+**End card (scene 7), vertical 720x1280.** Everything centred and above y 1024; the stack ends above about y 933. From y 347 (figures as given, units to confirm against the template):
+1. The film's one line: 43 bold, white, two lines at most, with one amber accent word if the cover used one.
+2. Gap 80.
+3. A reserved empty slot of 27 for "Sovereign Web Studio". No words until Dinis answers; if he says no, the slot closes.
+4. Gap 43.
+5. Source line: white at 75%, two lines at most, 24 px at 720 (36 at 1080), not the template's 30 at 1080, which would be 20 at 720.
+6. Gap 11.
+7. "Voice made by AI": white at 75%, 24 px at 720.
+8. Gap 27.
+9. "Approved by Dinis Cruz": semibold, added only once he has approved that exact version, no placeholder before.
+
+**Mark.** Bottom right on running frames and on the end card; never redrawn or recoloured; clear space the height of the S; nothing else beside it in the bottom fifth of the frame. The shared player draws it at 0.3 of the frame width in portrait (216 px at 720) and 0.17 in landscape, and scenes match that. Use sws-wordmark-navy.svg on navy.
+
+## Revision v0.3, 30 Nov 2026: answers to the art director's review
+| Point | Answer |
+|---|---|
+| 1. Folder white outline on panel, not mint | Done (scene 1 and the colour table) |
+| 2. Teal for account B only, said in the token table | Done |
+| 3. Scene 7 becomes the end card, scene 8 keeps credits | Done |
+| Deferred 1, cover: frame 0 is the payoff, nothing on black | Done as above. This changes the treatment (scene 1 no longer opens on black, and the working title is not the cover), so the film lead must accept it in treatment v1.1 |
+| Deferred 2, mark and end card | Done as above, from the art director's figures; units and the 43 bold line to be checked against end-card-template.md |
