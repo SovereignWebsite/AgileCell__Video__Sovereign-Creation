@@ -71,13 +71,19 @@
    "date": "2026-11-30",
    "status": "review",
    "notes": "From Dinis Cruz's watch of v0.9 (\"the video and content is great, it is just the audio that seems off\"): every picture beat moved onto its word, from word timestamps measured on the voice; the credits voiced (\"Made by AI agents. Approved by people.\"); \"Voice made by AI\" on the credits only."
+  },
+  {
+   "version": "v0.11",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "Dinis Cruz on the cover: \"we should have sovereign website quite big there\". \"Sovereign Website\" is now the cover's title (96 px, the largest text), over \"A website that is yours to keep.\"; the rest as v0.10."
   }
  ],
  "summary": "How a team of AI agents makes real work in GitHub repositories that stay yours: drawn with WebGL in your browser.",
  "links": [],
  "pages": [],
  "owner_feedback": [],
- "status_note": "v0.10, 30 November 2026; not approved; nothing published.",
+ "status_note": "v0.11, 30 November 2026; not approved; nothing published.",
  "rules": "Every number from film/data.js; every claim in film/claims.md. Nothing published before Dinis Cruz approves the exact version.",
  "storyboard": "treatment.md",
  "format": "Vertical, 720 by 1280; the landscape cut follows from the same scenes."
