@@ -58,10 +58,9 @@ function fit(ctx, s, maxW) { // middle ellipsis to fit a width, in the font alre
 function text(ctx, s, x, y, size, col, o = {}) {
   ctx.font = `${o.w || 400} ${size}px ${o.mono ? MONO : FONT}`; ctx.textAlign = o.al || 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.fillText(s, x, y);
 }
-function grain(ctx, key, x0, y0, w, h, a) { // fine brushed lines and a few specks, seeded, in local coordinates so it never shimmers
-  const r = seed(key);
-  for (let yy = 1; yy < h; yy += 3) { ctx.fillStyle = `rgba(255,255,255,${(a * (0.3 + 0.7 * r())).toFixed(3)})`; ctx.fillRect(Math.round(x0 + r() * w * 0.25), Math.round(y0 + yy), Math.round(w * (0.35 + 0.6 * r())), 1); }
-  for (let i = 0; i < Math.round(w * h / 1400); i++) { ctx.fillStyle = r() < 0.5 ? `rgba(255,255,255,${a * 1.6})` : `rgba(6,12,28,${a * 3})`; ctx.fillRect(Math.round(x0 + r() * w), Math.round(y0 + r() * h), 1, 1); }
+function grain(ctx, key, x0, y0, w, h, a) { // seeded speckle grain under 4% (no line texture: it would moire in video); local coordinates, never shimmers
+  const r = seed(key), m = Math.min(a, 0.035);
+  for (let i = 0; i < Math.round(w * h / 380); i++) { const k = r(), v = r() < 0.5; ctx.fillStyle = v ? `rgba(255,255,255,${(m * (0.5 + 0.5 * k)).toFixed(3)})` : `rgba(6,12,28,${(m * (0.6 + 0.4 * k)).toFixed(3)})`; ctx.fillRect(Math.round(x0 + r() * w), Math.round(y0 + r() * h), r() < 0.5 ? 2 : 1, r() < 0.5 ? 2 : 1); }
 }
 function groundShadow(ctx, cx, cy, rx, ry, a) { // soft shape on the ground under an object
   ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx);
@@ -70,15 +69,16 @@ function groundShadow(ctx, cx, cy, rx, ry, a) { // soft shape on the ground unde
 }
 
 // ---------------------------------------------------------------------------------------------------------------- folder
-/** drawFolder(ctx, {x, y, w, h, label, sheets, open, signed, tone, alpha, detail, note}): x, y = centre of the body; the
- *  tab (40 px) sits above it, so the whole object is w by h + 40. Use w >= 320 when it is the subject.
+/** drawFolder(ctx, {x, y, w, h, label, sheets, open, signed, tone, alpha, detail, note, plate, lines}): x, y = centre of the body; the
+ *  lines (optional array of strings) are the first lines of the file, drawn 20 px mono on the front sheet (decorative texture).
+ *  plate (optional, 24 px mono) is text on the front's label plate, e.g. '61 commits'. The tab (40 px) sits above it, so the whole object is w by h + 40. Use w >= 320 when it is the subject.
  *  tone: 'main' | 'copy' (cooler, translucent, outline white 60%, dashed along the tab only, same sheets and names)
  *  | 'nohome' (dashed outline throughout; `note` is an optional pill below). detail 'low' for small sizes (about 120 px):
  *  two sheets, no grain, no text. Light comes from the top left in every object: highlights on the top and left edges,
  *  shadows fall to the bottom right. Returns the bounds {left, right, top, bottom, tabRight}. */
 export function drawFolder(ctx, o) {
-  const { x, y, w, h, label = '', sheets = [], open = 0, signed = false, tone = 'main', alpha = 1, detail = 'full', note = '' } = o;
-  const copy = tone === 'copy', nohome = tone === 'nohome', low = detail === 'low', op = clamp(open), fa = copy ? 0.9 : nohome ? 0.94 : 1;
+  const { x, y, w, h, label = '', sheets = [], open = 0, signed = false, tone = 'main', alpha = 1, detail = 'full', note = '', plate = '', lines = [] } = o;
+  const copy = tone === 'copy', nohome = tone === 'nohome', low = detail === 'low', op = clamp(open), fa = copy ? 0.9 : nohome ? 0.94 : 1, ffa = copy ? 1 : fa;
   const L = Math.round(x - w / 2), R = L + w, T = Math.round(y - h / 2), B = T + h, fs = 24, tabH = low ? clamp(Math.round(h * 0.15), 9, 14) : 40, bw = low ? 4 : 8;
   const inkA = copy ? 0.6 : 0.85, ink = copy ? 'rgba(255,255,255,0.6)' : nohome ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.85)';
   ctx.save(); ctx.globalAlpha = alpha * (copy ? 0.92 : 1);
@@ -86,8 +86,8 @@ export function drawFolder(ctx, o) {
 
   // the tab: set in from the left, 45 degree shoulders, not centred
   ctx.font = `500 ${fs}px ${MONO}`; const tx0 = L + (low ? 8 : 18), maxTab = w - (tx0 - L) - 2 * tabH - 12;
-  const tabW = low ? Math.round(w * 0.34) : Math.round(clamp(ctx.measureText(label).width + 40 + (signed ? 10 : 0), 96, Math.max(96, maxTab)));
-  const shown = low ? '' : fit(ctx, label, tabW - 24 - (signed ? 10 : 0)), tabR = tx0 + tabH + tabW;
+  const tabW = low ? Math.round(w * 0.34) : Math.round(Math.max(96, ctx.measureText(label).width + 40 + (signed ? 10 : 0))); // the tab grows to fit its label: no ellipsis
+  const shown = label, tabR = tx0 + tabH + tabW;
   const backPts = [[L, B], [L, T], [tx0, T], [tx0 + tabH, T - tabH], [tabR, T - tabH], [tabR + tabH, T], [R, T], [R, B]], backR = low ? [6, 6, 3, 3, 3, 3, 6, 6] : [12, 12, 6, 7, 7, 6, 12, 12];
 
   // ---- back panel (6 to 10 px wider than the front on each side)
@@ -106,18 +106,19 @@ export function drawFolder(ctx, o) {
   else text(ctx, shown, tx0 + tabH / 2 + 12, T - tabH / 2 + 1, fs, 'rgba(255,255,255,0.92)', { mono: 1, w: 500 });
 
   // ---- the sheets: rotated -2 to +1.5 degrees, different heights; texture lines (decorative), the front sheet names itself
-  const n = low ? 2 : clamp(sheets.length || 3, 2, 4), rng = seed('sheets' + sheets.join('|')), frontTop = Math.round(T + h * (0.3 + 0.27 * op));
-  const lastTop = Math.max(T + 12, frontTop - (low ? 14 : 40));
+  const n = low ? 2 : clamp(sheets.length || 3, 2, 4), rng = seed('sheets' + sheets.join('|')), frontTop = Math.round(T + h * (0.36 + 0.27 * op)), nl = low ? 0 : Math.min(3, lines.length);
+  const lastTop = Math.max(T + 14, frontTop - (low ? 14 : 40 + 24 * nl));
   const paper = (cx, top, sw, rot, name, k) => {
     const sh = h + 40, r = seed('p' + k + sheets.join('|'));
     ctx.save(); ctx.translate(cx, top); ctx.rotate(rot);
     ctx.shadowColor = 'rgba(4,10,26,0.5)'; ctx.shadowBlur = low ? 0 : 6; ctx.shadowOffsetX = low ? 0 : 2; ctx.shadowOffsetY = 1;
-    const g = ctx.createLinearGradient(0, 0, 0, sh); g.addColorStop(0, copy ? '#e4ebf6' : '#f6f8fc'); g.addColorStop(1, copy ? '#c4cfe2' : '#cdd6e8');
+    const g = ctx.createLinearGradient(0, 0, 0, sh); g.addColorStop(0, copy ? '#dde4f0' : '#e6ebf4'); g.addColorStop(1, copy ? '#bcc8dc' : '#c4cfe2'); // paper token: never brighter than #e6ebf4
     roundRect(ctx, -sw / 2, 0, sw, sh, 3); ctx.fillStyle = g; ctx.fill(); ctx.shadowColor = 'transparent';
     ctx.strokeStyle = 'rgba(15,30,61,0.45)'; ctx.lineWidth = 1; roundRect(ctx, -sw / 2 + 0.5, 0.5, sw - 1, sh, 3); ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(-sw / 2 + 3, 1, sw - 6, 1);
     let ty = low ? 4 : 6;
-    if (name) { text(ctx, fit(ctx, name, sw - 24), -sw / 2 + 12, ty + 13, 24, '#16294d', { mono: 1, w: 600 }); ty += 32; ctx.font = `600 24px ${MONO}`; }
+    if (name) { text(ctx, fit(ctx, name, sw - 24), -sw / 2 + 12, ty + 13, 24, '#16294d', { mono: 1, w: 600 }); ty += 32; ctx.font = `600 24px ${MONO}`;
+      if (nl) { ctx.save(); roundRect(ctx, -sw / 2, 0, sw, sh, 3); ctx.clip(); lines.slice(0, nl).forEach((ln, li) => text(ctx, ln, -sw / 2 + 12, ty + 10 + li * 24, 20, 'rgba(22,41,77,0.62)', { mono: 1 })); ctx.restore(); ty += nl * 24 + 4; } } // decorative: the file's first lines
     else { ctx.fillStyle = 'rgba(22,41,77,0.5)'; roundRect(ctx, -sw / 2 + 11, ty + 1, sw * (0.2 + 0.16 * r()), low ? 3 : 5, 2); ctx.fill(); ty += low ? 8 : 15; } // decorative: stands for a file name
     if (!low) for (let i = 0; i < 9; i++) { const lw = (sw - 22) * (i % 4 === 3 ? 0.4 + 0.2 * r() : 0.62 + 0.38 * r()); ctx.fillStyle = 'rgba(22,41,77,0.3)'; roundRect(ctx, -sw / 2 + 11, ty + i * 9.5, lw, 3.4, 1.7); ctx.fill(); }
     else for (let i = 0; i < 3; i++) { ctx.fillStyle = 'rgba(22,41,77,0.32)'; ctx.fillRect(-sw / 2 + 6, ty + i * 6, (sw - 12) * (0.6 + 0.4 * r()), 2); }
@@ -135,20 +136,28 @@ export function drawFolder(ctx, o) {
   // ---- front panel: lowered and widened as it tilts open
   const fx = Math.round(10 * op), fL = L + bw, fR = R - bw, frontPts = [[fL - fx, frontTop], [fR + fx, frontTop], [fR, B], [fL, B]], frontR = low ? 5 : 12;
   const gf = ctx.createLinearGradient(0, frontTop, 0, B);
-  if (copy) { gf.addColorStop(0, '#2c4f7a'); gf.addColorStop(1, '#162a49'); } else { gf.addColorStop(0, C.panelHi); gf.addColorStop(0.55, '#1a3260'); gf.addColorStop(1, C.panel); }
-  poly(ctx, frontPts, frontR); ctx.save(); ctx.globalAlpha *= fa; ctx.fillStyle = gf; ctx.fill(); ctx.restore();
+  if (copy) { gf.addColorStop(0, '#2c4f7a'); gf.addColorStop(1, '#162a49'); } else { gf.addColorStop(0, '#244680'); gf.addColorStop(0.5, '#1c3868'); gf.addColorStop(1, '#182e58'); } // a touch lighter and cooler than the back
+  poly(ctx, frontPts, frontR); ctx.save(); ctx.globalAlpha *= ffa; ctx.fillStyle = gf; ctx.fill(); ctx.restore();
   ctx.save(); poly(ctx, frontPts, frontR); ctx.clip();
   if (!low) grain(ctx, 'front' + tone, fL - fx, frontTop, fR - fL + 2 * fx, B - frontTop, 0.026);
   const inner = ctx.createLinearGradient(0, B - 26, 0, B); inner.addColorStop(0, 'rgba(4,10,26,0)'); inner.addColorStop(1, 'rgba(4,10,26,0.42)'); ctx.fillStyle = inner; ctx.fillRect(fL - fx, B - 26, fR - fL + 2 * fx, 26);
   const sideR = ctx.createLinearGradient(fR, 0, fR - 26, 0); sideR.addColorStop(0, 'rgba(4,10,26,0.3)'); sideR.addColorStop(1, 'rgba(4,10,26,0)'); ctx.fillStyle = sideR; ctx.fillRect(fR - 26, frontTop, 26 + fx, B - frontTop);
   const sideL = ctx.createLinearGradient(fL, 0, fL + 14, 0); sideL.addColorStop(0, 'rgba(255,255,255,0.07)'); sideL.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sideL; ctx.fillRect(fL - fx, frontTop, 14 + fx, B - frontTop);
   const fh = B - frontTop;
-  if (!low && fh > 70) { // a label plate and a groove on the front (decorative)
-    const ph = clamp(Math.round(fh * 0.2), 22, 34), pw = Math.round(w * 0.24), px = fL + 20, py = B - ph - 20;
-    ctx.fillStyle = 'rgba(4,10,26,0.28)'; roundRect(ctx, px, py, pw, ph, 5); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 1; roundRect(ctx, px + 0.5, py + 0.5, pw - 1, ph - 1, 5); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.4)'; roundRect(ctx, px + 9, py + ph / 2 - 5, pw * 0.5, 3, 1.5); ctx.fill(); roundRect(ctx, px + 9, py + ph / 2 + 2, pw * 0.34, 3, 1.5); ctx.fill();
-    ctx.strokeStyle = 'rgba(4,10,26,0.4)'; ctx.beginPath(); ctx.moveTo(fL + 14, B - 9.5); ctx.lineTo(fR - 14, B - 9.5); ctx.stroke();
+  if (!low && fh > 60) { // quiet front detail: a second highlight band, a stitched seam, a plate (text if `plate` is given)
+    const band = ctx.createLinearGradient(0, frontTop + 14, 0, frontTop + 44); band.addColorStop(0, 'rgba(255,255,255,0)'); band.addColorStop(0.45, 'rgba(255,255,255,0.055)'); band.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = band; ctx.fillRect(fL - fx, frontTop + 14, fR - fL + 2 * fx, 30);
+    ctx.strokeStyle = 'rgba(4,10,26,0.35)'; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(fL + 16, frontTop + 14.5); ctx.lineTo(fR - 16, frontTop + 14.5); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.24)'; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(fL + 16, frontTop + 13.5); ctx.lineTo(fR - 16, frontTop + 13.5); ctx.stroke(); ctx.setLineDash([]);
+    const cr = frontTop + Math.round(fh * 0.34); const cg = ctx.createLinearGradient(0, cr - 6, 0, cr + 14); cg.addColorStop(0, 'rgba(255,255,255,0)'); cg.addColorStop(0.3, 'rgba(255,255,255,0.1)'); cg.addColorStop(0.36, 'rgba(4,10,26,0.2)'); cg.addColorStop(1, 'rgba(4,10,26,0)'); ctx.fillStyle = cg; ctx.fillRect(fL - fx, cr - 6, fR - fL + 2 * fx, 20); // crease across the top third
+    const has = !!plate; ctx.font = `500 24px ${MONO}`;
+    const ph = has ? 46 : clamp(Math.round(fh * 0.12), 16, 22), pw = has ? Math.round(ctx.measureText(plate).width + 40) : Math.round(w * 0.15), px = fL + 22, py = B - ph - 22;
+    ctx.fillStyle = 'rgba(4,10,26,0.3)'; roundRect(ctx, px, py, pw, ph, has ? 7 : 4); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 1; roundRect(ctx, px + 0.5, py + 0.5, pw - 1, ph - 1, has ? 7 : 4); ctx.stroke();
+    if (has) text(ctx, plate, px + 20, py + ph / 2 + 1, 24, 'rgba(255,255,255,0.85)', { mono: 1, w: 500 });
+    else for (let i = 0; i < 3; i++) { ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fillRect(px + 8, py + 4 + i * Math.max(4, (ph - 8) / 3), pw * (i === 2 ? 0.4 : 0.7), 2); ctx.fillStyle = 'rgba(4,10,26,0.3)'; ctx.fillRect(px + 8, py + 6 + i * Math.max(4, (ph - 8) / 3), pw * (i === 2 ? 0.4 : 0.7), 1); } // decorative texture
+    if (signed) { const sx = fR - 40, sy = B - 42; ctx.fillStyle = 'rgba(134,201,166,0.16)'; ctx.beginPath(); ctx.arc(sx, sy, 14, 0, 7); ctx.fill(); ctx.strokeStyle = C.mint; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, 13, 0, 7); ctx.stroke(); ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(sx - 5, sy + 0.5); ctx.lineTo(sx - 1.5, sy + 4.5); ctx.lineTo(sx + 5.5, sy - 4); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(4,10,26,0.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(fL + 14, B - 9.5); ctx.lineTo(fR - 14, B - 9.5); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.moveTo(fL + 14, B - 8.5); ctx.lineTo(fR - 14, B - 8.5); ctx.stroke();
   }
   ctx.restore();
@@ -200,10 +209,16 @@ export function drawHistory(ctx, o) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------- light
-/** drawLight(ctx, {x, y, r, color, name, alpha, pulse, phase}): x, y = centre of the core; r = core radius (about 12);
+/** drawLight(ctx, {x, y, r, color, name, alpha, pulse, phase, detail, nameBelow, nameSize}) (nameBelow: name centred under the light, 24 px, no pill; nameSize: pill font, default 27, min 24): x, y = centre of the core; r = core radius (about 12);
  *  the name sits in a dark pill to the right. Returns the right edge. phase (radians) turns the orbit ticks. */
+/** lightPitch(r): the least centre-to-centre distance between two lights (2.2 x the orbit radius), so halos and rings never touch. */
+export const lightPitch = (r = 12) => Math.round(2.2 * 3.3 * r);
 export function drawLight(ctx, o) {
-  const { x, y, r = 12, color = C.sky, name = '', alpha = 1, pulse = 0, phase = 0 } = o, p = clamp(pulse);
+  const { x, y, r = 12, color = C.sky, name = '', alpha = 1, pulse = 0, phase = 0, detail = 'full', nameBelow = false, nameSize = 27 } = o, p = clamp(pulse);
+  if (detail === 'low') { // cover-thumbnail size: core and one halo
+    ctx.save(); ctx.globalAlpha = alpha; const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.6); g.addColorStop(0, rgba(color, 0.7 + 0.2 * p)); g.addColorStop(0.4, rgba(color, 0.25)); g.addColorStop(1, rgba(color, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.6, 0, 7); ctx.fill();
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, 7); ctx.fill(); ctx.restore(); return x + r * 2.6;
+  }
   ctx.save(); ctx.globalAlpha = alpha;
   const R3 = r * 3.6;
   const halo = ctx.createRadialGradient(x, y, 0, x, y, R3); halo.addColorStop(0, rgba(color, 0.55 + 0.3 * p)); halo.addColorStop(0.28, rgba(color, 0.2 + 0.2 * p)); halo.addColorStop(1, rgba(color, 0));
@@ -217,13 +232,15 @@ export function drawLight(ctx, o) {
   ctx.fillStyle = dot; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
   ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x, y, r * 0.42, 0, 7); ctx.fill();
   let right = x + ro + 5;
-  if (name) {
-    ctx.font = `500 27px ${MONO}`; const tw = ctx.measureText(name).width, ph = 46, pw = Math.round(tw + 34), px = Math.round(x + ro + 12), py = Math.round(y - ph / 2);
+  const ns = Math.max(24, nameSize);
+  if (name && nameBelow) { text(ctx, name, x, y + ro + 24, 24, '#ffffff', { mono: 1, w: 500, al: 'center' }); }
+  else if (name) {
+    ctx.font = `500 ${ns}px ${MONO}`; const tw = ctx.measureText(name).width, ph = Math.max(46, ns + 19), pw = Math.round(tw + 34), px = Math.round(x + ro + 12), py = Math.round(y - ph / 2);
     roundRect(ctx, px, py, pw, ph, ph / 2); ctx.fillStyle = 'rgba(8,16,36,0.94)'; ctx.fill();
     ctx.strokeStyle = C.outline; ctx.lineWidth = 2; roundRect(ctx, px, py, pw, ph, ph / 2); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px + 22, py + 3.5); ctx.lineTo(px + pw - 22, py + 3.5); ctx.stroke();
     ctx.fillStyle = color; ctx.beginPath(); ctx.arc(px + 17, y, 4.5, 0, 7); ctx.fill();
-    text(ctx, name, px + 29, y + 1, 27, '#ffffff', { mono: 1, w: 500 }); right = px + pw;
+    text(ctx, name, px + 29, y + 1, ns, '#ffffff', { mono: 1, w: 500 }); right = px + pw;
   }
   ctx.restore(); return right;
 }
@@ -234,17 +251,20 @@ function keyGlyph(ctx, cx, cy, s, col) { // a tiny key: ring, shaft, two teeth
   ctx.beginPath(); ctx.arc(-s * 0.3, 0, s * 0.2, 0, 7); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(-s * 0.1, 0); ctx.lineTo(s * 0.42, 0); ctx.moveTo(s * 0.28, 0); ctx.lineTo(s * 0.28, s * 0.17); ctx.moveTo(s * 0.42, 0); ctx.lineTo(s * 0.42, s * 0.17); ctx.stroke(); ctx.restore();
 }
-/** drawKeyCard(ctx, {x, y, w, file, fingerprint, color, alpha}): x, y = centre; h = 0.31 w. Use w >= 420 for the 24 px
+/** drawKeyCard(ctx, {x, y, w, file, fingerprint, color, alpha}): x, y = centre; h = 0.31 w (at most 140; taller only when a long name wraps). Use w >= 460 for the 24 px
  *  file name and the 24 px fingerprint (the first 8 hex digits are shown; the identicon at the right is derived from all the hex given). */
 export function drawKeyCard(ctx, o) {
-  const { x, y, w, file = '', fingerprint = '', color = C.mint, alpha = 1 } = o, h = Math.round(w * 0.31), L = Math.round(x - w / 2), T = Math.round(y - h / 2), R = L + w, B = T + h;
+  const { x, y, w, file = '', fingerprint = '', color = C.mint, alpha = 1 } = o, h0 = Math.round(Math.min(w * 0.31, 140)), L = Math.round(x - w / 2), R = L + w;
+  // a file name is never ellipsised: if it does not fit at 24 px it wraps at natural breaks (after 'cl-1.', before '.json') and the card grows
+  const room0 = w - 22 - Math.round(h0 * 0.64) - 16 - 81; ctx.font = `500 24px ${MONO}`;
+  let fl = [file]; if (ctx.measureText(file).width > room0) { const j = file.lastIndexOf('.json'), a = j > 0 ? [file.slice(0, j), file.slice(j)] : [file]; fl = ctx.measureText(a[0]).width <= room0 ? a : (() => { const d = a[0].indexOf('.') + 1, b = d > 0 && d < a[0].length ? [a[0].slice(0, d), a[0].slice(d), ...a.slice(1)] : a; return b; })(); }
+  const h = Math.max(h0, fl.length * 28 + 10 + 26 + 44), T = Math.round(y - h / 2), B = T + h;
   ctx.save(); ctx.globalAlpha = alpha;
   groundShadow(ctx, x, B + 8, w * 0.56, 12, 0.55);
   const g = ctx.createLinearGradient(0, T, 0, B); g.addColorStop(0, '#223f72'); g.addColorStop(0.5, '#192f58'); g.addColorStop(1, '#14264a');
   roundRect(ctx, L, T, w, h, 14); ctx.fillStyle = g; ctx.fill();
   ctx.save(); roundRect(ctx, L, T, w, h, 14); ctx.clip();
-  const r = seed('card' + file); // a fine security-card line pattern, strongest at the left
-  for (let i = 0; i < Math.round(w / 5); i++) { ctx.strokeStyle = rgba(color, 0.045 + 0.03 * r()); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L + i * 5 + 0.5, B); ctx.lineTo(L + i * 5 + 40.5, T); ctx.stroke(); }
+  grain(ctx, 'card' + file, L, T, w, h, 0.03);
   const sh = ctx.createLinearGradient(0, B - 20, 0, B); sh.addColorStop(0, 'rgba(4,10,26,0)'); sh.addColorStop(1, 'rgba(4,10,26,0.35)'); ctx.fillStyle = sh; ctx.fillRect(L, B - 20, w, 20);
   ctx.restore();
   ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L + 14, T + 3.5); ctx.lineTo(R - 14, T + 3.5); ctx.stroke();
@@ -256,15 +276,16 @@ export function drawKeyCard(ctx, o) {
   const ih = ctx.createLinearGradient(0, hy - hr, 0, hy + hr); ih.addColorStop(0, 'rgba(0,0,0,0.5)'); ih.addColorStop(0.5, 'rgba(0,0,0,0)'); ctx.strokeStyle = ih; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(hx, hy, hr - 1.5, 0, 7); ctx.stroke();
   ctx.strokeStyle = rgba(color, 0.7); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(hx, hy, hr, 0, 7); ctx.stroke(); keyGlyph(ctx, hx, hy, 24, color);
   // identicon at the right
-  const box = Math.round(h * 0.64), bx = R - 22 - box, by = Math.round(y - box / 2), cell = (box - 12) / 5, id = identicon(fingerprint), sd = shades(fingerprint);
+  const box = Math.round(h0 * 0.64), bx = R - 22 - box, by = Math.round(y - box / 2), cell = (box - 12) / 5, id = identicon(fingerprint), sd = shades(fingerprint);
   roundRect(ctx, bx, by, box, box, 8); ctx.fillStyle = '#0f1e3d'; ctx.fill(); ctx.strokeStyle = rgba(color, 0.55); ctx.lineWidth = 1.5; roundRect(ctx, bx + 0.5, by + 0.5, box - 1, box - 1, 8); ctx.stroke();
   for (let i = 0; i < 25; i++) if (id[i]) { const cx = bx + 6 + (i % 5) * cell, cy = by + 6 + Math.floor(i / 5) * cell; ctx.fillStyle = rgba(color, sd[i]); roundRect(ctx, cx + 1, cy + 1, cell - 2, cell - 2, 2.5); ctx.fill(); }
   // file name and fingerprint
   const tx = hx + hr + 22, room = bx - 16 - tx;
-  ctx.font = `500 24px ${MONO}`; text(ctx, fit(ctx, file, room), tx, y - h * 0.19, 24, '#ffffff', { mono: 1, w: 500 });
-  ctx.fillStyle = 'rgba(58,74,107,0.9)'; ctx.fillRect(tx, Math.round(y - 1), room, 1);
+  const blockH = fl.length * 28 + 10 + 26, y0 = y - blockH / 2;
+  fl.forEach((ln, i) => text(ctx, ln, tx, y0 + 14 + i * 28, 24, '#ffffff', { mono: 1, w: 500 }));
+  const sepY = Math.round(y0 + fl.length * 28 + 4); ctx.fillStyle = 'rgba(58,74,107,0.9)'; ctx.fillRect(tx, sepY, room, 1);
   const fp = String(fingerprint).replace(/^sha256:/, '').slice(0, 8), grp = fp.match(/.{1,4}/g)?.join(' ') || '';
-  ctx.font = `400 24px ${MONO}`; text(ctx, fit(ctx, grp, room), tx, y + h * 0.2, 24, color, { mono: 1 });
+  ctx.font = `400 24px ${MONO}`; text(ctx, grp, tx, sepY + 22, 24, color, { mono: 1 });
   ctx.restore(); return { left: L, right: R, top: T, bottom: B };
 }
 
@@ -309,7 +330,9 @@ export function drawFilmFrame(ctx, o) {
  *  the address bar (24 px mono, middle-ellipsised if long), then a heading, a hero frame and sections. progress 0..1 draws
  *  the content in from the top. */
 export function drawPage(ctx, o) {
-  const { x, y, w, h, address = '', title = '', progress = 1, alpha = 1 } = o, p = clamp(progress), L = Math.round(x - w / 2), T = Math.round(y - h / 2), R = L + w, B = T + h, tabs = 38, bar = 48, head = tabs + bar;
+  const { x, y, w, h, address = '', title = '', progress = 1, alpha = 1 } = o, p = clamp(progress), L = Math.round(x - w / 2), T = Math.round(y - h / 2), R = L + w, B = T + h, tabs = 38;
+  ctx.font = `400 24px ${MONO}`; const room = w - 16 - 14 - 56, two = ctx.measureText(address).width > room, bar = two ? 80 : 48, head = tabs + bar; // the address is shown in full: two lines if it needs them
+  let adr = [address]; if (two) { const k = address.indexOf('.video'), cut = k >= 0 ? k + 6 : address.lastIndexOf('.', Math.floor(address.length / 2)); adr = [address.slice(0, cut), address.slice(cut)]; }
   ctx.save(); ctx.globalAlpha = alpha;
   groundShadow(ctx, x + w * 0.03, B + 10, w * 0.56, 14, 0.55);
   const g = ctx.createLinearGradient(0, T, 0, B); g.addColorStop(0, '#1b3260'); g.addColorStop(1, C.panel);
@@ -324,11 +347,11 @@ export function drawPage(ctx, o) {
   poly(ctx, [[tx - 8, T + tabs], [tx, T + 7], [tx + tw, T + 7], [tx + tw + 8, T + tabs]], [4, 8, 8, 4]); ctx.fillStyle = '#294a82'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1; ctx.stroke();
   text(ctx, ttl, tx + 18, T + tabs / 2 + 4, 24, '#ffffff', { w: 600 });
   // the address bar with a lock
-  const ax = L + 16, aw = R - 14 - ax, ay = T + tabs + 6, ah = bar - 12;
+  const ax = L + 16, aw = R - 14 - ax, ay = T + tabs + 6, ah = bar - 12; // bar grows to two lines when needed
   roundRect(ctx, ax, ay, aw, ah, ah / 2); ctx.fillStyle = C.ground; ctx.fill(); ctx.strokeStyle = C.outline; ctx.lineWidth = 1.5; roundRect(ctx, ax + 0.5, ay + 0.5, aw - 1, ah - 1, ah / 2); ctx.stroke();
   const lx = ax + 20, ly = T + tabs + bar / 2; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.arc(lx, ly - 3, 4.2, Math.PI, 0); ctx.stroke(); roundRect(ctx, lx - 6.5, ly - 2, 13, 10, 2); ctx.fill();
-  ctx.font = `400 24px ${MONO}`; text(ctx, fit(ctx, address, aw - 56), ax + 40, ly + 1, 24, '#ffffff', { mono: 1 });
+  ctx.font = `400 24px ${MONO}`; adr.forEach((ln, i) => text(ctx, ln, ax + 40, ly + 1 + (adr.length === 2 ? (i ? 15 : -15) : 0), 24, '#ffffff', { mono: 1 }));
   // content, revealed from the top
   const cy0 = T + head + 2, ch = h - head - 2, reveal = ch * p, pad = 26, cw = w - 2 * pad;
   ctx.save(); ctx.beginPath(); ctx.rect(L, cy0, w, reveal); ctx.clip();
@@ -371,18 +394,18 @@ export function drawCommitChip(ctx, o) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------- gate
-/** drawGate(ctx, {x, y, w, open, approved, alpha}): x, y = centre; w = outer width across both posts (about 110 to 240).
+/** drawGate(ctx, {x, y, w, open, approved, who, alpha}): x, y = centre; w = outer width across both posts (about 110 to 240).
  *  The bar lifts as open rises; with approved, a 56 px tick circle (mint) and an amber light stand to the right
- *  (they need about 130 px more room). */
+ *  (they need about 130 px more room). who (optional, 24 px mono pill under the gate, shown once approved), e.g. 'Dinis approves'. */
 export function drawGate(ctx, o) {
-  const { x, y, w, open = 0, approved = false, alpha = 1 } = o, op = clamp(open), L = Math.round(x - w / 2), R = L + w, ph = 124, T = Math.round(y - ph / 2), B = T + ph, pw = 24;
+  const { x, y, w, open = 0, approved = false, who = '', alpha = 1 } = o, op = clamp(open), L = Math.round(x - w / 2), R = L + w, ph = 124, T = Math.round(y - ph / 2), B = T + ph, pw = 24;
   ctx.save(); ctx.globalAlpha = alpha;
   groundShadow(ctx, x, B + 8, w * 0.7, 13, 0.6);
   const post = (px, side) => {
-    const g = ctx.createLinearGradient(px, 0, px + pw, 0); g.addColorStop(0, '#1d376a'); g.addColorStop(0.5, '#244579'); g.addColorStop(1, '#162b53');
+    const g = ctx.createLinearGradient(px, 0, px + pw, 0); g.addColorStop(0, '#2a4c86'); g.addColorStop(0.45, C.panelHi); g.addColorStop(1, '#1a3260');
     roundRect(ctx, px, T + 12, pw, ph - 12, 5); ctx.fillStyle = g; ctx.fill();
     ctx.fillStyle = 'rgba(4,10,26,0.55)'; const sx = side < 0 ? px + pw - 9 : px + 5; ctx.fillRect(sx, T + 22, 4, ph - 40); // the slot the bar slides in
-    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2; roundRect(ctx, px + 1, T + 13, pw - 2, ph - 13, 5); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2; roundRect(ctx, px + 1, T + 13, pw - 2, ph - 13, 5); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px + 3.5, T + 20); ctx.lineTo(px + 3.5, B - 14); ctx.stroke();
     const base = ctx.createLinearGradient(0, B - 10, 0, B + 4); base.addColorStop(0, '#2a4a84'); base.addColorStop(1, '#16294d'); roundRect(ctx, px - 8, B - 10, pw + 16, 14, 4); ctx.fillStyle = base; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.5; roundRect(ctx, px - 7.25, B - 9.25, pw + 14.5, 12.5, 4); ctx.stroke();
     const cap = ctx.createLinearGradient(0, T, 0, T + 14); cap.addColorStop(0, '#34588f'); cap.addColorStop(1, '#223f72'); roundRect(ctx, px - 5, T, pw + 10, 14, 5); ctx.fillStyle = cap; ctx.fill(); ctx.strokeStyle = '#ffffff'; ctx.globalAlpha *= 0.9; ctx.lineWidth = 2; roundRect(ctx, px - 4, T + 1, pw + 8, 12, 5); ctx.stroke(); ctx.globalAlpha /= 0.9;
     ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px - 1, T + 3.5); ctx.lineTo(px + pw + 1, T + 3.5); ctx.stroke();
@@ -390,10 +413,9 @@ export function drawGate(ctx, o) {
   post(L, -1); post(R - pw, 1);
   // the bar: striped, lifting; two hinge pins ride in the slots
   const by = Math.round(T + ph * 0.58 - op * ph * 0.5), bx = L + pw - 6, bw = R - pw + 6 - bx, bh = 18;
-  ctx.save(); ctx.shadowColor = 'rgba(2,6,16,0.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3; roundRect(ctx, bx, by, bw, bh, 4); ctx.fillStyle = '#e9eef7'; ctx.fill(); ctx.restore();
-  ctx.save(); roundRect(ctx, bx, by, bw, bh, 4); ctx.clip(); ctx.fillStyle = C.panel;
-  for (let sx = bx - 30; sx < bx + bw + 20; sx += 26) { ctx.beginPath(); ctx.moveTo(sx, by + bh); ctx.lineTo(sx + 13, by + bh); ctx.lineTo(sx + 13 + bh, by); ctx.lineTo(sx + bh, by); ctx.closePath(); ctx.fill(); }
-  const sh = ctx.createLinearGradient(0, by, 0, by + bh); sh.addColorStop(0, 'rgba(255,255,255,0.3)'); sh.addColorStop(0.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(4,10,26,0.3)'); ctx.fillStyle = sh; ctx.fillRect(bx, by, bw, bh); ctx.restore();
+  const bg = ctx.createLinearGradient(0, by, 0, by + bh); bg.addColorStop(0, C.panelHi); bg.addColorStop(1, C.panel);
+  ctx.save(); ctx.shadowColor = 'rgba(2,6,16,0.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 3; roundRect(ctx, bx, by, bw, bh, 4); ctx.fillStyle = bg; ctx.fill(); ctx.restore();
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx + 5, by + 3.5); ctx.lineTo(bx + bw - 5, by + 3.5); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2; roundRect(ctx, bx + 1, by + 1, bw - 2, bh - 2, 4); ctx.stroke();
   for (const px of [bx + 4, bx + bw - 4]) { ctx.fillStyle = '#9aa7bd'; ctx.beginPath(); ctx.arc(px, by + bh / 2, 3, 0, 7); ctx.fill(); }
   if (approved) {
@@ -407,5 +429,6 @@ export function drawGate(ctx, o) {
     const lens = ctx.createRadialGradient(lx - 3, ly - 3, 1, lx, ly, 12); lens.addColorStop(0, '#ffe3a0'); lens.addColorStop(0.6, C.amber); lens.addColorStop(1, '#e0a733'); ctx.fillStyle = lens; ctx.beginPath(); ctx.arc(lx, ly, 11.5, 0, 7); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.beginPath(); ctx.arc(lx - 4, ly - 4, 2.6, 0, 7); ctx.fill();
   }
+  if (approved && who) { ctx.font = `500 24px ${MONO}`; const nw = Math.round(ctx.measureText(who).width + 32), nx = Math.round(x - nw / 2), ny = B + 30; roundRect(ctx, nx, ny, nw, 40, 20); ctx.fillStyle = 'rgba(8,16,36,0.94)'; ctx.fill(); ctx.strokeStyle = C.outline; ctx.lineWidth = 2; ctx.stroke(); text(ctx, who, nx + 16, ny + 21, 24, '#ffffff', { mono: 1, w: 500 }); }
   ctx.restore(); return { left: L, right: R, top: T, bottom: B };
 }

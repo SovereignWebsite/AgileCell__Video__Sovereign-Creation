@@ -60,7 +60,7 @@
    "component": "sc-open",
    "span": [
     0,
-    11
+    13.4
    ],
    "seconds": 13.41,
    "title": "No servers. No database. Yours to keep.",
@@ -85,7 +85,7 @@
    "component": "sc-cell",
    "span": [
     0,
-    17
+    8.5
    ],
    "seconds": 8.47,
    "title": "A cell is a repository",
@@ -110,7 +110,7 @@
    "component": "sc-agents",
    "span": [
     0,
-    16
+    12.4
    ],
    "seconds": 12.39,
    "title": "Agents with names and keys",
@@ -135,7 +135,7 @@
    "component": "sc-proof",
    "span": [
     0,
-    18
+    12.6
    ],
    "seconds": 12.63,
    "title": "A real cell's afternoon",
@@ -160,7 +160,7 @@
    "component": "sc-fork",
    "span": [
     0,
-    14
+    8.9
    ],
    "seconds": 8.92,
    "title": "Yours to keep",
@@ -184,8 +184,8 @@
    "kind": "component",
    "component": "sc-open",
    "span": [
-    20,
-    25
+    26.3,
+    30.3
    ],
    "seconds": 4.0,
    "title": "Made by AI agents, approved by people",
@@ -206,8 +206,8 @@
    "kind": "component",
    "component": "sc-open",
    "span": [
-    11,
-    19.9
+    13.4,
+    26.3
    ],
    "seconds": 12.88,
    "title": "Yours to keep.",

@@ -4,7 +4,7 @@
 // opens at 8 s). One layout each for portrait (720x1280) and landscape (1280x720). A lab scene component (see ../harness.js);
 // render(t) is a pure function of t. Apache-2.0. By c.productions.
 import { DATA } from '../sc-data/data.js';
-import { C, drawFolder, drawLight, drawKeyCard, drawPage, drawFilmFrame, drawCommitChip, drawGate, drawTrail } from './kit.js';
+import { C, drawFolder, drawLight, lightPitch, drawKeyCard, drawPage, drawFilmFrame, drawCommitChip, drawGate, drawTrail } from './kit.js';
 
 export const meta = {
   id: 'sc-kit',
@@ -37,18 +37,19 @@ export async function create({ canvas, THREE, reduced }) {
     const open = Math.pow(Math.sin(Math.PI * t / 12), 2), A = 1 - seg(t, 5.3, 6.3), Bb = seg(t, 5.7, 6.7);
     const sig = 0.4 + 0.6 * seg(t, 0.2, 1.0);
     const L = port
-      ? { f: [270, 240, 420, 260], th: [[586, 230], [586, 340]], cp: [524, 905, 280, 170], lx: 120, ly: 450, ls: 64, kx: 360, ky: [822, 972], cx: 360, cy: [1094, 1146, 1198], px: 360, py: 592, pw: 608, ph: 330, fx: 206, fy: 870, fw: 300, fh: 169, gx: 250, gy: 1130, gw: 130, trail: 0 }
-      : { f: [286, 222, 440, 270], th: [[580, 190], [580, 300]], cp: [300, 540, 300, 180], lx: 690, ly: 84, ls: 56, kx: 940, ky: [420, 580], cx: 300, cy: [470, 525, 580], px: 900, py: 230, pw: 560, ph: 330, fx: 700, fy: 545, fw: 300, fh: 169, gx: 1010, gy: 575, gw: 120, trail: 1 };
+      ? { f: [270, 240, 420, 260], th: [[586, 230], [586, 340]], cp: [524, 905, 280, 170], lx: 120, ly: 428, ls: lightPitch(10), kx: 360, ky: [848, 1000], cx: 360, cy: [1104, 1152, 1200], px: 360, py: 592, pw: 608, ph: 330, fx: 206, fy: 870, fw: 300, fh: 169, gx: 250, gy: 1078, gw: 130, trail: 0 }
+      : { f: [286, 222, 440, 270], th: [[580, 190], [580, 300]], cp: [300, 540, 300, 180], lx: 690, ly: 78, ls: lightPitch(10), kx: 930, ky: [466, 612], cx: 300, cy: [446, 496, 546], nb: 622, px: 920, py: 230, pw: 560, ph: 330, fx: 700, fy: 545, fw: 300, fh: 169, gx: 1010, gy: 575, gw: 120, trail: 1 };
     ctx.textBaseline = 'middle';
     const F = L.f; // the hero folder, and two small ones: the cover-thumbnail test (120 px wide) and a folder with no home
-    drawFolder(ctx, { x: F[0], y: F[1], w: F[2], h: F[3], label: 'Sovereign-Creation', sheets: FILES, open, signed: true, tone: 'main' });
+    drawFolder(ctx, { x: F[0], y: F[1], w: F[2], h: F[3], label: 'Sovereign-Creation', plate: `${cell.commits.length} commits`, sheets: FILES, lines: ['{', '  "cell": "AgileCell__Video__Sovereign-Creation",', '  "topic": "video",'], open, signed: true, tone: 'main' });
     drawFolder(ctx, { x: L.th[0][0], y: L.th[0][1], w: 120, h: 78, sheets: FILES, open: open * 0.5, signed: true, tone: 'main', detail: 'low' });
     drawFolder(ctx, { x: L.th[1][0], y: L.th[1][1], w: 120, h: 78, sheets: FILES, tone: 'nohome', detail: 'low' });
     // first half: lights, key cards, commit chips
     if (A > 0.001) {
       ctx.save(); ctx.globalAlpha = A;
-      KEYS.forEach((k, i) => drawLight(ctx, { x: L.lx, y: L.ly + i * L.ls, r: 12, color: COLS[i], name: short(k.agent), alpha: sig, pulse: 0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.3), phase: t * 0.5 + i }));
-      [1, 2].forEach((ki, i) => drawKeyCard(ctx, { x: L.kx, y: L.ky[i], w: 450, file: KEYS[ki].agent.split('@')[0] + '.json', fingerprint: fpOf(KEYS[ki]), color: C.mint, alpha: 1 }));
+      KEYS.forEach((k, i) => drawLight(ctx, { x: L.lx, y: L.ly + i * L.ls, r: 10, color: COLS[i], name: short(k.agent), alpha: sig, pulse: 0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.3), phase: t * 0.5 + i }));
+      [1, 4].forEach((ki, i) => drawKeyCard(ctx, { x: L.kx, y: L.ky[i], w: 540, file: KEYS[ki].agent.split('@')[0] + '.json', fingerprint: fpOf(KEYS[ki]), color: C.mint, alpha: 1 }));
+      if (L.nb) [0, 1, 2].forEach((i) => drawLight(ctx, { x: 150 + i * 150, y: L.nb, r: 10, color: COLS[i + 1], name: short(KEYS[i + 1].agent), nameBelow: true, pulse: 0.5, phase: t * 0.5 + i }));
       COMMITS.forEach((c, i) => drawCommitChip(ctx, { x: L.cx, y: L.cy[i], sha: c.sha, agent: c.agent, color: c.col, signed: true, alpha: 1 }));
       ctx.restore();
     }
@@ -59,7 +60,7 @@ export async function create({ canvas, THREE, reduced }) {
         drawFolder(ctx, { x: q[0], y: q[1], w: q[2], h: q[3], label: 'fork', sheets: FILES, open: open * 0.6, tone: 'copy' }); }
       drawPage(ctx, { x: L.px, y: L.py, w: L.pw, h: L.ph, address: cell.address, title: 'Sovereign creation', progress: seg(t, 6.2, 8.2), alpha: 1 });
       drawFilmFrame(ctx, { x: L.fx, y: L.fy, w: L.fw, h: L.fh, credit: 'kit demo frame', creditW: 300 });
-      drawGate(ctx, { x: L.gx, y: L.gy, w: L.gw, open: seg(t, 8, 9.2), approved: t >= 9.6, alpha: 1 });
+      drawGate(ctx, { x: L.gx, y: L.gy, w: L.gw, open: seg(t, 8, 9.2), approved: t >= 9.6, who: 'Dinis approves', alpha: 1 });
       ctx.restore();
     }
   }
