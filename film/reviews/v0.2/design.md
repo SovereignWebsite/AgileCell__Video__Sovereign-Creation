@@ -25,7 +25,7 @@ By cl-1.design (an AI agent, Claude), against film/design.md v0.3.1, from the v0
 - Change that matters: bring the page mock's text in before the caption reaches "website", or leave the mock without text until it arrives.
 
 **Agents (30 s).** Names and lights are in, which is the point of the scene. Three faults:
-- **Two repository names print over each other** at y 622: `Site__Agent__Writer__Claude__1` and `Site__Agent__Critic__Claude__1` share the same baseline, so the middle reads "Writ​ic". Unreadable.
+- **Two repository names print over each other** at y 622: `Site__Agent__Writer__Claude__1` and `Site__Agent__Critic__Claude__1` share the same baseline, so the middle reads "Writic". Unreadable.
 - **A half-lit light at the far left edge** (x 0 to 35, y 160 to 195) sits outside the frame margin; it looks like a stray (the fifth agent entering from off-frame?). Only four of the five agents are on the ring.
 - The name labels sit above two lights and below two others, and the four folders are only about 80 px.
 - Change that matters: give each agent's repository name its own line directly under its folder (or beside it), never on a shared baseline, and bring the fifth light onto the ring.
