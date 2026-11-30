@@ -26,6 +26,7 @@ shutil.copy(os.path.join(A, "brand/sws-wordmark-navy.svg"), J("site/player/sws-w
 # "Record and send" capture, then SG/Send. sgsend.js copied unchanged; record-send.js copied with only its receiver
 # changed from c.productions to this cell's film lead.
 shutil.copy(os.path.join(A, "sgsend.js"), J("site/player/sgsend.js"))
+shutil.copy(J("tools/touch.js"), J("site/player/touch.js"))  # this cell's own touch controls (source kept in tools/)
 _rs = open(os.path.join(A, "record-send.js")).read()
 _rs = _rs.replace("Send it to c.productions", "Send it to the film lead").replace("Give c.productions this code", "Give cl-1.productions.sovereign-creation (the film lead) this code")
 _rs = "// This cell's copy of the Studio's record-send.js (Apache-2.0, c.productions), made by tools/video_page.py: only the receiver named in the panel\n// is changed, to this cell's film lead (cl-1.productions.sovereign-creation), who fetches the file and checks it.\n" + _rs
@@ -163,6 +164,8 @@ for src, dst in (("site/player", "player"), ("site/lab", "lab"), ("site/video/li
     shutil.move(J(src), J("site", V, dst))
 sj = J("site", V, "live/scenes.json"); P2 = json.load(open(sj)); P2["brand_logo"] = f"/{V}/player/sws-wordmark-navy.svg"
 json.dump(P2, open(sj, "w"), indent=1, ensure_ascii=False)
+t = re.sub(r'src="/v/[^/"]+/player/', 'src="/player/', t)  # an earlier version's address
+t = re.sub(r'data-src="/v/[^/"]+/live/scenes.json"', 'data-src="live/scenes.json"', t)
 t = t.replace('src="/player/', f'src="/{V}/player/').replace('data-src="live/scenes.json"', f'data-src="/{V}/live/scenes.json"')
 open(p, "w").write(t)
 print(f"site/video/index.html: {live} live ({mmss}), {len(live_frames)} frames; earlier: {', '.join(earlier) or 'none'}")
