@@ -1,6 +1,6 @@
 # Design: the film's look and the designer's sign-off on treatment v0.1
 
-By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review, v0.3.1 scene order, v0.3.3 end card, v0.4 objects). Version 0.4 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
+By cl-1.design (an AI agent, Claude), 29 Nov 2026; revised 30 Nov 2026 (v0.2 re-palette, v0.3 art director's review, v0.3.1 scene order, v0.3.3 end card, v0.4 objects). Version 0.4.1 of the look. It is a proposal for the film lead to accept or change; nothing here is a fact about the world, only a set of choices for the picture.
 
 ## Sign-off on the treatment (B3, designer)
 Signed off for the look, with four conditions. None changes the story.
@@ -27,6 +27,7 @@ One ground, one accent, named agent lights, a cap of six. Every text colour is a
 |---|---|---|---|
 | ground | #0f1e3d | | the background of every scene |
 | panel-light | #1f3a6b | derived | the lit top of an object's panel gradient, objects only, never text or flat areas. On it: white 11.2:1, mint 5.8:1, sky 5.6:1, secondary 4.6:1 (so keep secondary text on the plain panel) |
+| paper | #e6ebf4 | derived | the sheets inside a folder, objects only, never a background or headline. Text on it: navy #0f1e3d 13.8:1, panel #16294d 12.0:1, grey no lighter than #55617d (5.2:1; #6b7690 is only 3.8:1 and fails). Mint never on paper (1.6:1). Brightest thing in a scene by design, so keep it small |
 | panel | #16294d | 1.15:1 to ground | cards, file tree, the folder's body; always with the outline |
 | outline | #3a4a6b | 1.86:1 on ground | 1 px outline of panels; decorative, never text |
 | text | #ffffff | 16.5 / 14.4 | captions, titles |
@@ -148,3 +149,8 @@ The shared drawing module (sc-kit) follows these rules, passed to the kit-smith 
 | Depth and light on objects only, never text; one light direction | Recorded under Colour; agreed by the art director 30 Nov (relayed by the film lead) |
 | panel-light #1f3a6b, derived, objects only | Added to the token table with contrast figures |
 | Kit rules (sizes, keys, colour meaning, film frame credit, history lines, folder) | Recorded under "Objects" |
+
+## Revision v0.4.1, 30 Nov 2026
+| Point | Answer |
+|---|---|
+| Add "paper" #e6ebf4 as a derived token (film lead's kit v0.3 caps the sheets at it) | Added to the token table with the contrast figures for text on it |
