@@ -81,7 +81,7 @@ export function drawFolder(ctx, o) {
   const copy = tone === 'copy', nohome = tone === 'nohome', low = detail === 'low', op = clamp(open), fa = copy ? 0.9 : nohome ? 0.94 : 1, ffa = copy ? 1 : fa;
   const L = Math.round(x - w / 2), R = L + w, T = Math.round(y - h / 2), B = T + h, fs = 24, tabH = low ? clamp(Math.round(h * 0.15), 9, 14) : 40, bw = low ? 4 : 8;
   const inkA = copy ? 0.6 : 0.85, ink = copy ? 'rgba(255,255,255,0.6)' : nohome ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.85)';
-  ctx.save(); ctx.globalAlpha = alpha * (copy ? 0.92 : 1);
+  ctx.save(); ctx.globalAlpha = alpha;
   groundShadow(ctx, (L + R) / 2 + w * 0.04, B + 10, w * 0.62, low ? 8 : 17, copy ? 0.4 : 0.6); if (!low) groundShadow(ctx, (L + R) / 2 + w * 0.03, B + 4, w * 0.5, 7, 0.5);
 
   // the tab: set in from the left, 45 degree shoulders, not centred
@@ -118,7 +118,7 @@ export function drawFolder(ctx, o) {
     ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(-sw / 2 + 3, 1, sw - 6, 1);
     let ty = low ? 4 : 6;
     if (name) { text(ctx, fit(ctx, name, sw - 24), -sw / 2 + 12, ty + 13, 24, '#16294d', { mono: 1, w: 600 }); ty += 32; ctx.font = `600 24px ${MONO}`;
-      if (nl) { ctx.save(); roundRect(ctx, -sw / 2, 0, sw, sh, 3); ctx.clip(); lines.slice(0, nl).forEach((ln, li) => text(ctx, ln, -sw / 2 + 12, ty + 10 + li * 24, 20, 'rgba(22,41,77,0.62)', { mono: 1 })); ctx.restore(); ty += nl * 24 + 4; } } // decorative: the file's first lines
+      if (nl) { ctx.save(); roundRect(ctx, -sw / 2, 0, sw, sh, 3); ctx.clip(); ctx.font = `400 20px ${MONO}`; lines.slice(0, nl).forEach((ln, li) => { while (ctx.measureText(ln).width > sw - 26 && ln.length) { const c = Math.max(ln.lastIndexOf(' '), ln.lastIndexOf('"'), ln.lastIndexOf(':'), ln.lastIndexOf(',')); ln = c > 0 ? ln.slice(0, c).trimEnd() : ''; } text(ctx, ln, -sw / 2 + 12, ty + 10 + li * 24, 20, 'rgba(22,41,77,0.62)', { mono: 1 }); }); /* cut on whole tokens, never mid-word */ ctx.restore(); ty += nl * 24 + 4; } } // decorative: the file's first lines
     else { ctx.fillStyle = 'rgba(22,41,77,0.5)'; roundRect(ctx, -sw / 2 + 11, ty + 1, sw * (0.2 + 0.16 * r()), low ? 3 : 5, 2); ctx.fill(); ty += low ? 8 : 15; } // decorative: stands for a file name
     if (!low) for (let i = 0; i < 9; i++) { const lw = (sw - 22) * (i % 4 === 3 ? 0.4 + 0.2 * r() : 0.62 + 0.38 * r()); ctx.fillStyle = 'rgba(22,41,77,0.3)'; roundRect(ctx, -sw / 2 + 11, ty + i * 9.5, lw, 3.4, 1.7); ctx.fill(); }
     else for (let i = 0; i < 3; i++) { ctx.fillStyle = 'rgba(22,41,77,0.32)'; ctx.fillRect(-sw / 2 + 6, ty + i * 6, (sw - 12) * (0.6 + 0.4 * r()), 2); }
@@ -396,28 +396,32 @@ export function drawCommitChip(ctx, o) {
 // ---------------------------------------------------------------------------------------------------------------- gate
 /** drawGate(ctx, {x, y, w, open, approved, who, alpha}): x, y = centre; w = outer width across both posts (about 110 to 240).
  *  The bar lifts as open rises; with approved, a 56 px tick circle (mint) and an amber light stand to the right
- *  (they need about 130 px more room). who (optional, 24 px mono pill under the gate, shown once approved), e.g. 'Dinis approves'. */
+ *  (they need about 130 px more room). who (optional, 24 px mono pill under the gate, shown closed and open), e.g. 'Dinis approves'. */
 export function drawGate(ctx, o) {
   const { x, y, w, open = 0, approved = false, who = '', alpha = 1 } = o, op = clamp(open), L = Math.round(x - w / 2), R = L + w, ph = 124, T = Math.round(y - ph / 2), B = T + ph, pw = 24;
   ctx.save(); ctx.globalAlpha = alpha;
   groundShadow(ctx, x, B + 8, w * 0.7, 13, 0.6);
   const post = (px, side) => {
-    const g = ctx.createLinearGradient(px, 0, px + pw, 0); g.addColorStop(0, '#2a4c86'); g.addColorStop(0.45, C.panelHi); g.addColorStop(1, '#1a3260');
+    const g = ctx.createLinearGradient(px, 0, px + pw, 0); g.addColorStop(0, '#3a62a0'); g.addColorStop(0.45, '#2c518c'); g.addColorStop(1, '#223f72'); // lifted so the posts never read navy on navy
     roundRect(ctx, px, T + 12, pw, ph - 12, 5); ctx.fillStyle = g; ctx.fill();
-    ctx.fillStyle = 'rgba(4,10,26,0.55)'; const sx = side < 0 ? px + pw - 9 : px + 5; ctx.fillRect(sx, T + 22, 4, ph - 40); // the slot the bar slides in
-    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2; roundRect(ctx, px + 1, T + 13, pw - 2, ph - 13, 5); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px + 3.5, T + 20); ctx.lineTo(px + 3.5, B - 14); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2; roundRect(ctx, px + 1, T + 13, pw - 2, ph - 13, 5); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px + 3.5, T + 20); ctx.lineTo(px + 3.5, B - 14); ctx.stroke();
     const base = ctx.createLinearGradient(0, B - 10, 0, B + 4); base.addColorStop(0, '#2a4a84'); base.addColorStop(1, '#16294d'); roundRect(ctx, px - 8, B - 10, pw + 16, 14, 4); ctx.fillStyle = base; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.5; roundRect(ctx, px - 7.25, B - 9.25, pw + 14.5, 12.5, 4); ctx.stroke();
     const cap = ctx.createLinearGradient(0, T, 0, T + 14); cap.addColorStop(0, '#34588f'); cap.addColorStop(1, '#223f72'); roundRect(ctx, px - 5, T, pw + 10, 14, 5); ctx.fillStyle = cap; ctx.fill(); ctx.strokeStyle = '#ffffff'; ctx.globalAlpha *= 0.9; ctx.lineWidth = 2; roundRect(ctx, px - 4, T + 1, pw + 8, 12, 5); ctx.stroke(); ctx.globalAlpha /= 0.9;
     ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px - 1, T + 3.5); ctx.lineTo(px + pw + 1, T + 3.5); ctx.stroke();
   };
   post(L, -1); post(R - pw, 1);
-  // the bar: striped, lifting; two hinge pins ride in the slots
-  const by = Math.round(T + ph * 0.58 - op * ph * 0.5), bx = L + pw - 6, bw = R - pw + 6 - bx, bh = 18;
-  const bg = ctx.createLinearGradient(0, by, 0, by + bh); bg.addColorStop(0, C.panelHi); bg.addColorStop(1, C.panel);
-  ctx.save(); ctx.shadowColor = 'rgba(2,6,16,0.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 3; roundRect(ctx, bx, by, bw, bh, 4); ctx.fillStyle = bg; ctx.fill(); ctx.restore();
-  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx + 5, by + 3.5); ctx.lineTo(bx + bw - 5, by + 3.5); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2; roundRect(ctx, bx + 1, by + 1, bw - 2, bh - 2, 4); ctx.stroke();
-  for (const px of [bx + 4, bx + bw - 4]) { ctx.fillStyle = '#9aa7bd'; ctx.beginPath(); ctx.arc(px, by + bh / 2, 3, 0, 7); ctx.fill(); }
+  // the barrier arm: pivots from the left post at two thirds of the post height and lifts on `open`; a latch on the right post and a padlock on the arm while closed
+  const hubX = L + pw / 2, hubY = Math.round(B - ph * 0.66), armLen = R - pw / 2 - hubX - 2, ah = 18, ang = -op * 0.95;
+  const latchX = R - pw - 8; roundRect(ctx, latchX, hubY - 15, 14, 30, 4); ctx.fillStyle = C.panel; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2; roundRect(ctx, latchX + 1, hubY - 14, 12, 28, 4); ctx.stroke();
+  ctx.save(); ctx.translate(hubX, hubY); ctx.rotate(ang);
+  const bg = ctx.createLinearGradient(0, -ah / 2, 0, ah / 2); bg.addColorStop(0, C.panelHi); bg.addColorStop(1, C.panel);
+  ctx.save(); ctx.shadowColor = 'rgba(2,6,16,0.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 3; roundRect(ctx, -22, -ah / 2, armLen + 22, ah, 5); ctx.fillStyle = bg; ctx.fill(); ctx.restore();
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-14, -ah / 2 + 3.5); ctx.lineTo(armLen - 6, -ah / 2 + 3.5); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2; roundRect(ctx, -21, -ah / 2 + 1, armLen + 20, ah - 2, 5); ctx.stroke();
+  const la = 1 - clamp(op * 6); // the padlock, only while closed
+  if (la > 0.01) { ctx.globalAlpha *= la; const lx = armLen * 0.58; ctx.fillStyle = C.panel; roundRect(ctx, lx - 13, -13, 26, 26, 6); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2; roundRect(ctx, lx - 12, -12, 24, 24, 6); ctx.stroke(); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(lx, -2.5, 4.6, Math.PI, 0); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.9)'; roundRect(ctx, lx - 6.5, -1, 13, 9.5, 2); ctx.fill(); }
+  ctx.restore();
+  ctx.fillStyle = '#2a4c86'; ctx.beginPath(); ctx.arc(hubX, hubY, 10, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(hubX, hubY, 9, 0, 7); ctx.stroke(); ctx.fillStyle = '#9aa7bd'; ctx.beginPath(); ctx.arc(hubX, hubY, 3, 0, 7); ctx.fill();
   if (approved) {
     const cx = R + 50, cy = Math.round(y), r = 28;
     ctx.fillStyle = C.panel; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(134,201,166,0.16)'; ctx.fill();
@@ -429,6 +433,6 @@ export function drawGate(ctx, o) {
     const lens = ctx.createRadialGradient(lx - 3, ly - 3, 1, lx, ly, 12); lens.addColorStop(0, '#ffe3a0'); lens.addColorStop(0.6, C.amber); lens.addColorStop(1, '#e0a733'); ctx.fillStyle = lens; ctx.beginPath(); ctx.arc(lx, ly, 11.5, 0, 7); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.beginPath(); ctx.arc(lx - 4, ly - 4, 2.6, 0, 7); ctx.fill();
   }
-  if (approved && who) { ctx.font = `500 24px ${MONO}`; const nw = Math.round(ctx.measureText(who).width + 32), nx = Math.round(x - nw / 2), ny = B + 30; roundRect(ctx, nx, ny, nw, 40, 20); ctx.fillStyle = 'rgba(8,16,36,0.94)'; ctx.fill(); ctx.strokeStyle = C.outline; ctx.lineWidth = 2; ctx.stroke(); text(ctx, who, nx + 16, ny + 21, 24, '#ffffff', { mono: 1, w: 500 }); }
+  if (who) { ctx.font = `500 24px ${MONO}`; const nw = Math.round(ctx.measureText(who).width + 32), nx = Math.round(x - nw / 2), ny = B + 30; roundRect(ctx, nx, ny, nw, 40, 20); ctx.fillStyle = 'rgba(8,16,36,0.94)'; ctx.fill(); ctx.strokeStyle = C.outline; ctx.lineWidth = 2; ctx.stroke(); text(ctx, who, nx + 16, ny + 21, 24, '#ffffff', { mono: 1, w: 500 }); }
   ctx.restore(); return { left: L, right: R, top: T, bottom: B };
 }

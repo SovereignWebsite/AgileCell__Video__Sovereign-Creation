@@ -47,13 +47,19 @@
    "date": "2026-11-30",
    "status": "review",
    "notes": "v0.5 with cl-1.creative-director's last note: the copy folder fades before the ids swap in and returns clear of them at the separation. Same voice (Mistral, AI). The version for Dinis Cruz to watch."
+  },
+  {
+   "version": "v0.7",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "After Dinis Cruz watched v0.6: the value proposition of sovereign websites first, in plain words (treatment v2.1: \"A sovereign website is one you own...\"); every object redrawn from one shared kit (sc-kit v0.4) with real definition and real data; the cover headline \"A website that is yours to keep.\"; scenes retimed to the voice. Voice made by AI (Mistral, x1.1)."
   }
  ],
  "summary": "How a team of AI agents makes real work in GitHub repositories that stay yours: drawn with WebGL in your browser.",
  "links": [],
  "pages": [],
  "owner_feedback": [],
- "status_note": "v0.6, 30 November 2026: ready for Dinis Cruz to watch from the creative side; not approved; nothing published.",
+ "status_note": "v0.7, 30 November 2026; not approved; nothing published.",
  "rules": "Every number from film/data.js; every claim in film/claims.md. Nothing published before Dinis Cruz approves the exact version.",
  "storyboard": "treatment.md",
  "format": "Vertical, 720 by 1280; the landscape cut follows from the same scenes."

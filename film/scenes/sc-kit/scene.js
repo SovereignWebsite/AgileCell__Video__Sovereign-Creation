@@ -37,7 +37,7 @@ export async function create({ canvas, THREE, reduced }) {
     const open = Math.pow(Math.sin(Math.PI * t / 12), 2), A = 1 - seg(t, 5.3, 6.3), Bb = seg(t, 5.7, 6.7);
     const sig = 0.4 + 0.6 * seg(t, 0.2, 1.0);
     const L = port
-      ? { f: [270, 240, 420, 260], th: [[586, 230], [586, 340]], cp: [524, 905, 280, 170], lx: 120, ly: 428, ls: lightPitch(10), kx: 360, ky: [848, 1000], cx: 360, cy: [1104, 1152, 1200], px: 360, py: 592, pw: 608, ph: 330, fx: 206, fy: 870, fw: 300, fh: 169, gx: 250, gy: 1078, gw: 130, trail: 0 }
+      ? { f: [270, 240, 420, 260], th: [[586, 230], [586, 340]], cp: [524, 905, 280, 170], lx: 120, ly: 428, ls: lightPitch(10), kx: 360, ky: [848, 1000], cx: 360, cy: [1104, 1152, 1200], px: 360, py: 592, pw: 608, ph: 330, fx: 206, fy: 852, fw: 300, fh: 169, gx: 250, gy: 1090, gw: 130, trail: 0 }
       : { f: [286, 222, 440, 270], th: [[580, 190], [580, 300]], cp: [300, 540, 300, 180], lx: 690, ly: 78, ls: lightPitch(10), kx: 930, ky: [466, 612], cx: 300, cy: [446, 496, 546], nb: 622, px: 920, py: 230, pw: 560, ph: 330, fx: 700, fy: 545, fw: 300, fh: 169, gx: 1010, gy: 575, gw: 120, trail: 1 };
     ctx.textBaseline = 'middle';
     const F = L.f; // the hero folder, and two small ones: the cover-thumbnail test (120 px wide) and a folder with no home
@@ -57,10 +57,10 @@ export async function create({ canvas, THREE, reduced }) {
     if (Bb > 0.001) {
       ctx.save(); ctx.globalAlpha = Bb;
       { const q = L.cp; if (L.trail) drawTrail(ctx, { x1: F[0] + 90, y1: F[1] + F[3] / 2 + 6, x2: q[0] + 40, y2: q[1] - q[3] / 2 - 46, color: C.cool, alpha: 0.9, phase: t * 0.8 });
-        drawFolder(ctx, { x: q[0], y: q[1], w: q[2], h: q[3], label: 'fork', sheets: FILES, open: open * 0.6, tone: 'copy' }); }
+        drawFolder(ctx, { x: q[0], y: q[1], w: q[2], h: q[3], label: 'fork', plate: `${cell.commits.length} commits`, sheets: FILES, lines: ['{', '  "cell": "AgileCell__Video__Sovereign-Creation",', '  "topic": "video",'], open: open * 0.6, tone: 'copy' }); }
       drawPage(ctx, { x: L.px, y: L.py, w: L.pw, h: L.ph, address: cell.address, title: 'Sovereign creation', progress: seg(t, 6.2, 8.2), alpha: 1 });
       drawFilmFrame(ctx, { x: L.fx, y: L.fy, w: L.fw, h: L.fh, credit: 'kit demo frame', creditW: 300 });
-      drawGate(ctx, { x: L.gx, y: L.gy, w: L.gw, open: seg(t, 8, 9.2), approved: t >= 9.6, who: 'Dinis approves', alpha: 1 });
+      drawGate(ctx, { x: L.gx, y: L.gy, w: L.gw, open: seg(t, 8, 9.2), approved: t >= 9.6, who: 'a person approves', alpha: 1 });
       ctx.restore();
     }
   }
