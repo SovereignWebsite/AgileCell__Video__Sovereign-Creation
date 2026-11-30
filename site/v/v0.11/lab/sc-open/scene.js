@@ -1,6 +1,6 @@
 // The frame of the film: the cover and hook, the end card and the credits, in one scene of 30.3 s (the film plays it as
 // three slices: 0 to 13.4, 13.4 to 26.3, 26.3 to 30.3). The cell's folder is the hero, drawn with the shared object kit (../sc-kit/kit.js).
-// Cover: "A website that is yours to keep." over the cell's folder (signed, tab "Sovereign-Creation"), which holds the heading
+// Cover: the title "Sovereign Website" and "A website that is yours to keep." over the cell's folder (signed, tab "Sovereign-Creation"), which holds the heading
 // "AI agent team" and three agent lights (roles, then the real ids); a smaller cooler copy of it sits beside it with a dotted
 // trail (the fork). At "a folder you control" the folder opens on its real sheets; at "move anywhere" the copy leaves again.
 // The end card holds the folder small and signed; the credits follow. Everything is drawn on one 2D canvas in design pixels
@@ -21,6 +21,8 @@ export const meta = {
 
 // The cover's headline: the value proposition, two lines, the word "yours" in amber (the one amber word).
 const HEADLINE = ['A website that is', 'yours to keep.'];
+// The cover's title above it, the largest text on the frame (the owner: "we should have sovereign website quite big there").
+const TITLE = 'Sovereign Website';
 // HEADLINE_OLD = ['No servers.', 'No database.', 'Yours to keep.']  (the earlier three-line cover, for a comparison frame)
 
 const FONT = K.FONT, MONO = K.MONO, C = K.C, SEC = C.sec;
@@ -36,13 +38,13 @@ const seg = (t, a, b) => sstep((t - a) / (b - a));
 // design pixels. cov: main folder at frame 0 (c0), eased (c1, portrait only), middle (mid); copy offsets; end/cred poses and text.
 const LAY = {
   port: { DW: 720, DH: 1280, line: 896,
-    head: { x: 360, y: [345, 427], size: 80, al: 'c', maxW: 608 },
-    c0: [279, 734.5, 430, 295], c1: [279, 734.5, 430, 295], mid: [285, 545, 430, 295], cw: 140, ch: 96, off: [302, 72], rest2: [300, 115],
+    title: { x: 360, y: [330, 412], lines: ['Sovereign', 'Website'], size: 86, maxW: 608 }, head: { x: 360, y: [471, 510], size: 36, al: 'c', maxW: 608 },
+    c0: [279, 733, 430, 280], c1: [279, 733, 430, 280], mid: [285, 545, 430, 295], cw: 140, ch: 96, off: [302, 72], rest2: [300, 115],
     rent: [['dashboard', 230, 190, 200, 11.3], ['server', 230, 470, 246, 11.6], ['database', 130, 585, 652, 11.8]],
     end: { f: [360, 233, 240, 110], head: [360, 347], sub: [360, 430, 36], addr: [[360, 535], [360, 577]], llms: [360, 645], src: [360, 705], split: true },
     cred: { f: [360, 225, 180, 100], title: [[360, 330], [360, 374]], ids: [90, 440, 54], voice: [360, 720], src: [[360, 770], [360, 806]], al: 'c', srcSplit: true } },
   land: { DW: 1280, DH: 720, line: 504,
-    head: { x: 64, y: [185, 280], size: 76, al: 'l', maxW: 600 },
+    title: { x: 64, y: [150, 250], lines: ['Sovereign', 'Website'], size: 100, maxW: 600 }, head: { x: 64, y: [352, 410], size: 48, al: 'l', maxW: 600 },
     c0: [880, 325, 410, 310], c1: [880, 325, 410, 310], mid: [640, 255, 410, 310], cw: 128, ch: 90, off: [270, 120], rest2: [290, 120],
     rent: [['dashboard', 230, 245, 185, 11.3], ['server', 230, 1035, 430, 11.6], ['database', 130, 245, 430, 11.8]],
     end: { f: [640, 130, 200, 100], head: [640, 300], sub: [640, 362, 36], addr: [[640, 414]], llms: [640, 452], src: [640, 488], split: false },
@@ -135,12 +137,14 @@ export async function create({ canvas, THREE, reduced }) {
       });
     }
 
-    // ---- cover headline: complete at 0, holds to 2.5 s, gone by 3.0 s (the folder glides up on "Its files", 3.15 s)
+    // ---- cover title and headline: complete at 0, hold to 2.5 s, gone together by 3.0 s (the folder glides up on "Its files", 3.15 s)
     const hA = 1 - seg(t, 2.5, 3.0), hy = -seg(t, 2.5, 3.0) * 16;
     if (hA > 0.001) {
       const H = L.head; ctx.save(); ctx.globalAlpha = hA; ctx.translate(0, hy);
       ctx.font = `700 ${H.size}px ${FONT}`; const fit = Math.min(1, H.maxW / Math.max(...HEADLINE.map((s) => ctx.measureText(s).width))), size = Math.round(H.size * fit);
       HEADLINE.forEach((s, i) => headLine(ctx, s, H.x, H.y[i], size, H.al));
+      const T = L.title; ctx.font = `700 ${T.size}px ${FONT}`; const tSize = Math.round(T.size * Math.min(1, T.maxW / Math.max(...T.lines.map((s) => ctx.measureText(s).width))));
+      T.lines.forEach((s, i) => txt(ctx, s, T.x, T.y[i], tSize, C.text, { w: 800, al: H.al === 'c' ? 'center' : 'left' }));
       ctx.restore();
     }
 

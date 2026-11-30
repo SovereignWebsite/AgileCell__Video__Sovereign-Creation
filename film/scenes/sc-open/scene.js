@@ -38,8 +38,8 @@ const seg = (t, a, b) => sstep((t - a) / (b - a));
 // design pixels. cov: main folder at frame 0 (c0), eased (c1, portrait only), middle (mid); copy offsets; end/cred poses and text.
 const LAY = {
   port: { DW: 720, DH: 1280, line: 896,
-    title: { x: 360, y: [336, 428], lines: ['Sovereign', 'Website'], size: 96, maxW: 608 }, head: { x: 360, y: [498, 542], size: 40, al: 'c', maxW: 608 },
-    c0: [279, 786, 430, 295], c1: [279, 786, 430, 295], mid: [285, 545, 430, 295], cw: 140, ch: 96, off: [302, 72], rest2: [300, 115],
+    title: { x: 360, y: [330, 412], lines: ['Sovereign', 'Website'], size: 86, maxW: 608 }, head: { x: 360, y: [471, 510], size: 36, al: 'c', maxW: 608 },
+    c0: [279, 733, 430, 280], c1: [279, 733, 430, 280], mid: [285, 545, 430, 295], cw: 140, ch: 96, off: [302, 72], rest2: [300, 115],
     rent: [['dashboard', 230, 190, 200, 11.3], ['server', 230, 470, 246, 11.6], ['database', 130, 585, 652, 11.8]],
     end: { f: [360, 233, 240, 110], head: [360, 347], sub: [360, 430, 36], addr: [[360, 535], [360, 577]], llms: [360, 645], src: [360, 705], split: true },
     cred: { f: [360, 225, 180, 100], title: [[360, 330], [360, 374]], ids: [90, 440, 54], voice: [360, 720], src: [[360, 770], [360, 806]], al: 'c', srcSplit: true } },
