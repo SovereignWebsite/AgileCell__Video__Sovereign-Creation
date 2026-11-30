@@ -20,6 +20,9 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const seg = (t, a, b) => sstep((t - a) / (b - a));
 const CELL_LINES = ['{', '  "cell": "' + REPO + '",', '  "title": "Sovereign creation",'];
 const SIDX = FILES.indexOf('site/');
+// v0.10: when each file lifts out (0.3 s each), on its measured word: holds@1.15 (cell.json), plan@1.56 (now.md), to-do@2.26
+// (backlog.json), list@2.56 (board.json), diary@3.26 (chronicle.md), website@4.37 (site/). Unknown names follow the stagger.
+const LIFT = { 'cell.json': 0.95, 'now.md': 1.35, 'backlog.json': 2.05, 'board.json': 2.35, 'chronicle.md': 3.05, 'film/': 3.4, 'site/': 4.15 };
 
 const LAY = {
   port: { W: 720, H: 1280, big: [360, 440, 540, 340], small: [360, 232, 380, 240], end: [360, 420, 440, 280], endLabel: 640,
@@ -59,29 +62,29 @@ function draw(c, t, L) {
   bg.addColorStop(0, '#142750'); bg.addColorStop(1, '#0c1932'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
 
   const port = L.line === 'v';
-  const move = seg(t, 0.5, 1.2), fin = seg(t, 5.6, 6.4);
+  const move = seg(t, 0.35, 1.05), fin = seg(t, 5.85, 6.65); // move on "folder" 0.55; the page folds back on "plain files" 5.87
   let F = L.big.map((v, i) => lerp(v, L.small[i], move));
   F = F.map((v, i) => lerp(v, L.end[i], fin));
   // the open sheet-gap: opens at the start, stays open, closes with the camera at the end
-  const open = seg(t, 0.0, 0.8) * (1 - seg(t, 6.3, 7.1));
+  const open = seg(t, 0.0, 0.8) * (1 - seg(t, 6.55, 7.35));
   const folderOut = K.drawFolder(c, { x: F[0], y: F[1], w: F[2], h: F[3], label: REPO.split('__').pop(), sheets: SHEETS, open, signed: true, tone: 'main', lines: CELL_LINES });
 
   const rowPos = (i) => port ? [L.strip[0], L.y0 + i * L.dy] : [L.strip[0], L.y0 + i * L.dy];
   const fade = 1 - fin;
   // sheets lift out of the folder into the list
   if (t > 0.8 && fin < 1) FILES.map((f, i) => [f, i]).reverse().forEach(([f, i]) => {
-    const t0 = 0.9 + i * 0.32, u = seg(t, t0, t0 + 0.3); if (u <= 0) return;
+    const t0 = LIFT[f] ?? 0.95 + i * 0.32, u = seg(t, t0, t0 + 0.3); if (u <= 0) return;
     const [rx, ry] = rowPos(i), sx = F[0], sy = F[1] + F[3] * 0.1, e = 1 - Math.pow(1 - u, 3);
-    const isSite = i === SIDX, fa = isSite ? 1 - seg(t, 4.3, 4.7) : 1 - seg(t, 3.3, 3.7);
+    const isSite = i === SIDX, fa = isSite ? 1 - seg(t, 5.05, 5.45) : 1 - seg(t, 4.3, 4.7);
     sheet(c, f, lerp(sx, rx, e), lerp(sy, ry, e), lerp(F[2] * 0.6, L.strip[3] > 0 ? (port ? L.strip[2] : L.strip[2]) : 400, e), 38, Math.min(1, u * 2.5) * fa * fade, isSite && u >= 1);
   });
 
   // the page, grown from the site/ row, joined to the folder by a line
-  const [sx, sy] = rowPos(SIDX), P = L.page, g = seg(t, 3.9, 4.5), prog = seg(t, 4.3, 5.5);
+  const [sx, sy] = rowPos(SIDX), P = L.page, g = seg(t, 4.6, 5.2), prog = seg(t, 5.0, 6.2); // the page grows on "itself" 4.77
   if (g > 0 && fade > 0) {
     // line from the folder to the page
     const x0 = port ? F[0] : F[0] + F[2] / 2 + 6, y0 = port ? F[1] + F[3] / 2 + 14 : F[1] + 20;
-    const x1 = port ? P[0] : P[0] - P[2] / 2, y1 = port ? P[1] - P[3] / 2 : F[1] + 20, lk = seg(t, 3.9, 4.5);
+    const x1 = port ? P[0] : P[0] - P[2] / 2, y1 = port ? P[1] - P[3] / 2 : F[1] + 20, lk = seg(t, 4.6, 5.2);
     c.save(); c.globalAlpha = fade; c.strokeStyle = K.C.cool; c.lineWidth = 3; c.setLineDash([]); c.beginPath(); c.moveTo(x0, y0); c.lineTo(lerp(x0, x1, lk), lerp(y0, y1, lk)); c.stroke(); c.restore();
     c.save(); c.globalAlpha = g * fade;
     const k = lerp(0.3, 1, g), ox = lerp(sx, P[0], g), oy = lerp(sy, P[1], g);
@@ -89,14 +92,14 @@ function draw(c, t, L) {
     K.drawPage(c, { x: P[0], y: P[1], w: P[2], h: P[3], address: ADDR, title: 'Sovereign creation', progress: prog });
     c.restore();
     // one amber light travels the line from the folder to the page, over and over
-    if (t > 4.6 && t < 5.7 && lk >= 1) {
-      const u = ((t - 4.6) / 1.3) % 1, a = Math.sin(Math.PI * u), lx = lerp(x0, x1, u), ly = lerp(y0, y1, u);
+    if (t > 5.25 && t < 6.35 && lk >= 1) {
+      const u = ((t - 5.25) / 1.3) % 1, a = Math.sin(Math.PI * u), lx = lerp(x0, x1, u), ly = lerp(y0, y1, u);
       c.save(); c.globalAlpha = a * fade; const rg = c.createRadialGradient(lx, ly, 0, lx, ly, 18); rg.addColorStop(0, 'rgba(255,200,87,0.9)'); rg.addColorStop(1, 'rgba(255,200,87,0)');
       c.fillStyle = rg; c.beginPath(); c.arc(lx, ly, 18, 0, 7); c.fill(); c.fillStyle = K.C.amber; c.beginPath(); c.arc(lx, ly, 6, 0, 7); c.fill(); c.restore();
     }
   }
   // the name, once the folder has closed
-  const la = seg(t, 6.7, 7.2);
+  const la = seg(t, 7.25, 7.75); // on "cell" 7.48
   if (la > 0) { c.save(); c.globalAlpha = la; c.font = `bold 40px ${K.FONT}`; c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('a cell', F[0], L.endLabel + (1 - la) * 10); c.restore(); }
 }
 

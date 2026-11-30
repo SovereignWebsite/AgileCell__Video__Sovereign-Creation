@@ -34,8 +34,10 @@ const VERS = S.film.versions;
 const idOf = (a) => a.split('@')[0];
 const AG = ['ssc.conductor@SSC-May27.mondweep', 'maestro.b@account-b.dinis'].map((id) => S.keys.find((k) => k.agent === id));
 
-// the voice-length scene (12.6 s) plays the 18 s story through this map: [real t, story t]
-const MAP = [[0, 0], [4.6, 4.9], [6.4, 10.0], [7.0, 11.0], [9.0, 11.0], [9.4, 12.2], [10.6, 14.4], [12.6, 15.5]];
+// the voice-length scene (12.6 s) plays the timeline story (phases B and C, from story 4.9 s) through this map: [real t, story t].
+// v0.10, on the measured words: timeline on 'Its' 6.93, 'draft ready' on 'ready' 8.13, 'about an hour' on 'about' 8.53, the first
+// light on 'agents' 9.83, the first key card on 'two' 10.43, the account labels on 'accounts' 10.92. Phase A runs on real time.
+const MAP = [[0, 0], [6.7, 4.9], [7.1, 5.6], [7.95, 9.6], [8.3, 10.0], [9.0, 11.0], [9.4, 11.0], [9.65, 11.8], [10.75, 12.9], [12.6, 15.5]];
 const warp = (t) => { if (t <= 0) return 0; for (let i = 1; i < MAP.length; i++) if (t <= MAP[i][0]) { const [a, b] = MAP[i - 1], [c, d] = MAP[i]; return b + (d - b) * (t - a) / (c - a); } return MAP[MAP.length - 1][1]; };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -74,7 +76,7 @@ export async function create({ canvas, THREE, reduced }) {
 
   // the first film, drawn as abstract shapes: dark frame, fields as soft bands, one bowed string in amber
   function drawReal(x, y, w, h, t, alpha) {
-    const cf = sstep(ramp(t, 2.4, 3.0)); g.save(); g.globalAlpha = alpha; g.beginPath(); g.roundRect(x, y, w, h, 6); g.clip();
+    const cf = sstep(ramp(t, 5.0, 5.6)); g.save(); g.globalAlpha = alpha; g.beginPath(); g.roundRect(x, y, w, h, 6); g.clip();
     g.fillStyle = '#0a1226'; g.fillRect(x, y, w, h);
     if (IMG[0]) { g.globalAlpha = alpha * (1 - cf); g.drawImage(IMG[0], x, y, w, h); }
     if (IMG[1]) { g.globalAlpha = alpha * cf; g.drawImage(IMG[1], x, y, w, h); }
@@ -109,11 +111,11 @@ export async function create({ canvas, THREE, reduced }) {
 
   const blend = document.createElement('canvas'); blend.width = 480; blend.height = 560; const bg2 = blend.getContext('2d');
   function drawA(t, lay, k) {
-    const a = 1 - sstep(ramp(t, 3.8, 4.8)); if (a <= 0) return;
+    const a = 1 - sstep(ramp(t, 6.0, 6.65)); if (a <= 0) return; // v0.10: phase A in real time; holds through 'of Assam' 5.84
     const f = lay.folder, fl = lay.film;
-    const ep = eo(ramp(t, 0.0, 0.35)), fp = ramp(t, 0.0, 0.25);
+    const ep = eo(ramp(t, 2.45, 2.8)), fp = ramp(t, 0.0, 0.25); // the film leaves the folder on 'made' 2.64
     g.save(); g.globalAlpha = a;
-    const cf = sstep(ramp(t, 2.4, 3.0)); bg2.clearRect(0, 0, 480, 560);
+    const cf = sstep(ramp(t, 5.0, 5.6)); bg2.clearRect(0, 0, 480, 560);
     if (IMG[0]) { bg2.globalAlpha = 1 - cf; bg2.drawImage(IMG[0], 0, 0, 480, 560); }
     if (IMG[1]) { bg2.globalAlpha = cf; bg2.drawImage(IMG[1], 0, 0, 480, 560); } bg2.globalAlpha = 1;
     if (ep > 0) { const sc = lerp(0.35, 1, ep), cx = fl.x, cy = lerp(f.y, fl.y, ep);
@@ -121,10 +123,10 @@ export async function create({ canvas, THREE, reduced }) {
     K.drawFolder(g, { x: f.x, y: f.y, w: f.w, h: f.h, label: 'SSC-Folk-Heritage', sheets: ['', ''], open: ep * 0.55, signed: true, tone: 'main', alpha: fp });
     const lp = ramp(t, 0.15, 0.5);
     if (lp > 0) { g.save(); g.globalAlpha *= lp; txt(REPO, lay.flabel.x, lay.flabel.y, 26, WHITE, { mono: true, align: 'center' }); g.restore(); }
-    const cp = ramp(t, 2.6, 3.4);
+    const cp = ramp(t, 2.85, 3.65); // on '83-second' 3.04
     if (cp > 0) { g.save(); g.globalAlpha *= cp; const cy = fl.y + fl.h / 2 + 36;
       txt('frame from the SSC folk heritage film', lay.credit.x, cy, 24, SOFT, { align: 'center' }); g.restore(); }
-    const sp = ramp(t, 2.6, 3.4);
+    const sp = ramp(t, 2.85, 3.65);
     if (sp > 0) { g.save(); g.globalAlpha *= clamp(sp * 6); txt(`${SECS} s`, lay.secs.x, lay.secs.y, 36, WHITE, { w: 700 }); g.restore(); }
     g.restore();
   }
@@ -227,16 +229,16 @@ export async function create({ canvas, THREE, reduced }) {
     // ground: navy, deeper at the edges
     const bgG = g.createRadialGradient(lay.W / 2, lay.H * 0.4, 60, lay.W / 2, lay.H * 0.45, Math.max(lay.W, lay.H) * 0.75);
     bgG.addColorStop(0, '#142750'); bgG.addColorStop(0.55, NAVY); bgG.addColorStop(1, '#0a1630'); g.fillStyle = bgG; g.fillRect(0, 0, lay.W, lay.H);
-    drawA(t, lay, k);
-    const T = drawB(t, lay);
-    if (T) drawC(t, lay, T);
-    AG.forEach((_, i) => agentLight(i, t, lay));
+    drawA(t, lay, k); // real time
+    const st = warp(t), T = drawB(st, lay); // story time
+    if (T) drawC(st, lay, T);
+    AG.forEach((_, i) => agentLight(i, st, lay));
     g.setTransform(1, 0, 0, 1, 0, 0);
     tex.needsUpdate = true; renderer.setSize(w, h, false); renderer.render(scene, cam);
   }
 
   return {
-    render(t, w, h) { frame(warp(reduced ? 11.8 : t), w, h); },
+    render(t, w, h) { frame(reduced ? 11.8 : clamp(t, 0, meta.seconds), w, h); },
     dispose() { geo.dispose(); mat.dispose(); tex.dispose(); renderer.dispose(); },
   };
 }
