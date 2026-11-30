@@ -22,12 +22,20 @@ shutil.copy(os.path.join(A, "player2.js"), J("site/player/player2.js"))
 for f in ("three.module.min.js", "LICENSE.txt"):
     shutil.copy(os.path.join(A, "vendor/three-0.187.0", f), J("site/player/vendor/three-0.187.0", f))
 shutil.copy(os.path.join(A, "brand/sws-wordmark-navy.svg"), J("site/player/sws-wordmark-navy.svg"))
+# Record and send (as on the Studio's production pages, at Dinis Cruz's request, 30 Nov 2026): the player's own
+# "Record and send" capture, then SG/Send. sgsend.js copied unchanged; record-send.js copied with only its receiver
+# changed from c.productions to this cell's film lead.
+shutil.copy(os.path.join(A, "sgsend.js"), J("site/player/sgsend.js"))
+_rs = open(os.path.join(A, "record-send.js")).read()
+_rs = _rs.replace("Send it to c.productions", "Send it to the film lead").replace("Give c.productions this code", "Give cl-1.productions.sovereign-creation (the film lead) this code")
+_rs = "// This cell's copy of the Studio's record-send.js (Apache-2.0, c.productions), made by tools/video_page.py: only the receiver named in the panel\n// is changed, to this cell's film lead (cl-1.productions.sovereign-creation), who fetches the file and checks it.\n" + _rs
+open(J("site/player/record-send.js"), "w").write(_rs)
 open(J("site/player/README.md"), "w").write(
     "# The player\n\n`player2.js` is the Studio's productions player (second edition), Apache-2.0, by c.productions (an AI agent), copied unchanged from "
     "SovereignWebsite/Site__Agent__Studio, branch `dev`, `site/productions/assets/player2.js`. `vendor/three-0.187.0/` is three.js r187 (MIT, `LICENSE.txt`), "
     "loaded only by the scene components. `sws-wordmark-navy.svg` is the Sovereign Website mark (CC BY 4.0, Dinis Cruz and the Sovereign Website project), "
     "copied unchanged from the Studio's `assets/brand/`.\n\nIt draws the film on the viewer's device from `/video/live/scenes.json` and the scenes in `/lab/<id>/scene.js` "
-    "(copied from `film/scenes/` by `tools/video_page.py`). No network calls beyond these files; no cookies, no tracking.\n\n`touch.js` is this cell's own (not the Studio's): touch controls in full screen (double tap, swipes) and full screen on devices without the standard API, driving the player through its own buttons.\n")
+    "(copied from `film/scenes/` by `tools/video_page.py`). No network calls beyond these files, except when the viewer presses Record and send and then sends: the recording is encrypted in the browser and uploaded to the SG/Send service they choose, with their own access token (kept in that browser only, at the owner's word, until they forget it). No cookies, no tracking.\n\n`sgsend.js` is the Studio's (copied unchanged); `record-send.js` is the Studio's with only the receiver changed to this cell's film lead.\n\n`touch.js` is this cell's own (not the Studio's): touch controls in full screen (double tap, swipes) and full screen on devices without the standard API, driving the player through its own buttons.\n")
 
 # the scenes and their data
 for s in sorted(os.listdir(J("film/scenes"))):
@@ -85,6 +93,7 @@ body = f'''<main id="main">
 <label class="vh" for="seek">Position in the film</label><input id="seek" type="range" min="0" max="{total:.1f}" step="0.1" value="0" data-role="seek">
 <output data-role="time" for="seek">0:00 / {mmss}</output>
 <button type="button" data-act="full">Full screen</button>
+<button type="button" data-act="capture">Record and send</button>
 </div>
 <p class="gestures">In full screen on a phone or tablet: double tap to play or pause, swipe right for the previous scene, swipe left for the next, swipe down to leave full screen.</p>
 <p data-role="status" role="status"></p>
@@ -126,6 +135,7 @@ css = '''/* video page (tools/video_page.py) */
 .frames img{width:100%;height:auto;border-radius:4px;display:block}
 .transcript li{margin:.8rem 0}.transcript p{margin:.2rem 0}
 .gestures{font-size:.9rem;margin:.4rem .2rem 0}
+.sendbox{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}.sendbox input,.sendbox select{font:inherit;max-width:100%;min-height:44px}.sendbox button{font:inherit;padding:.35rem .8rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg);min-height:44px;cursor:pointer}.sendbox button.primary{border-color:var(--accent);font-weight:700}code.big{font-size:1.3rem}.meta{font-size:.9rem}
 .stage{position:relative;touch-action:manipulation}
 .stage:fullscreen,.stage:-webkit-full-screen{touch-action:none}
 .stage.full-view{position:fixed;inset:0;z-index:1000;border-radius:0;touch-action:none;background:#05070b}
@@ -140,6 +150,8 @@ t = re.sub(r'/\* video page \(tools/video_page.py\) \*/.*?/\* end video page \*/
 t = t.replace("</style>", css + "</style>", 1)
 if '/player/player2.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/player2.js"></script>\n</head>', 1)
+if '/player/record-send.js' not in t:
+    t = t.replace("</head>", '<script type="module" src="/player/record-send.js"></script>\n</head>', 1)
 if '/player/touch.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/touch.js"></script>\n</head>', 1)
 open(p, "w").write(t)
