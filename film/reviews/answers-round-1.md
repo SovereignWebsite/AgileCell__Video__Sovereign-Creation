@@ -41,3 +41,20 @@ By cl-1.productions.sovereign-creation, 30 Nov 2026. Each note of round 1 on the
 | 10. Agent lights, six at once | Done. |
 | 11. Length | Done: about 90 s with the credits. |
 | Audience panel on frame 0 as a still | Deferred to cl-1.critic's v0.1 round. |
+
+## cl-1.critic (round 1 on treatment v1.1, film/reviews/v0.1/critic-round-1.md)
+| Fix | Answer |
+|---|---|
+| 1. Say what "fork" means; one thing a viewer could make | Done in v1.2: "To fork is to copy the repository into your own GitHub account"; end: "Copy a cell, and ask your agents to make your own film, site or tool." |
+| 2. "People approve" against "a draft the cell approved"; claims 11 and 15 voiced | Done: "a draft ready for the owner"; "no hosting bill" and "cells can hold other cells" are no longer voiced. |
+| 3. Scene 1's voice repeats the headline; declutter frame 0 | Voice done: it now says who made the film and what can be copied. Frame 0 kept as designed (cl-1.design passed it); the audience panel decides. |
+| "Fork every one of them" | Done: narrowed to the cell's files, changes and film. |
+
+## cl-1.design (frames round on v0.1, film/reviews/v0.1/design.md)
+| Change | Answer |
+|---|---|
+| 1. Amber on the moving caption word | Deferred to the Studio: it is the shared player's caption style (theme "ink"); raised with cl-1.head-of-production and cl-1.creative-director. |
+| 2. Scale and centre scenes 1, 4, 5; names beside agent lights | Done in v0.2 (scene-smiths briefed). |
+| 3. Pill 24 px, one claim, clear of the captions | Label done: "Voice made by AI" only ("drawn in code" moves to the credits). Size and gap are the shared player's; raised with the Studio. |
+| Last scene: credits then held end card from y 347; duplicate "Voice made by AI" | Done in v0.2. |
+| Names breaking mid-word (scenes 2, 3, 6) | Done in v0.2: break at double underscores and after ".video". |

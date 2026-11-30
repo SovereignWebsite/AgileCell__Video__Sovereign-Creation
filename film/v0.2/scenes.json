@@ -1,0 +1,190 @@
+{
+ "id": "sovereign-creation",
+ "version": "v0.2",
+ "title": "Yours to fork",
+ "theme": "ink",
+ "format": {
+  "w": 720,
+  "h": 1280
+ },
+ "label": "Voice made by AI",
+ "label_end_only": false,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "Mistral",
+  "model": "voxtral-mini-tts-3",
+  "voice": "voice_3150 (James, a stock preset)",
+  "speed": 1.25,
+  "status": "not yet made: v0.1 is timed by word count (2.55 words a second)"
+ },
+ "from": {
+  "what": "Treatment v1.2",
+  "page": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/treatment.md"
+ },
+ "brand": "Sovereign Website",
+ "brand_logo": "/productions/assets/brand/sws-wordmark-navy.svg",
+ "brand_corner": true,
+ "captions_in_frame": true,
+ "safe_area": {
+  "scale": 1,
+  "top": 0,
+  "captions": 0.76
+ },
+ "cover_rule": "Frame 0 is the payoff (sc-open at t 0, held to 0.6 s): the folder with a film frame, a web page and a key coming out of it, its fork drifting away, and the headline. creative direction v0.2.",
+ "scenes": [
+  {
+   "id": "cover",
+   "kind": "component",
+   "component": "sc-open",
+   "span": [
+    0,
+    11
+   ],
+   "seconds": 10.36,
+   "title": "No servers. No database. Yours to fork.",
+   "narration": "AI agents made this film, working in GitHub repositories. Every file, every change and the film itself can be copied into your own account.",
+   "sources": [
+    {
+     "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "the cells' own repositories",
+   "on_screen": "No servers. No database. Yours to fork."
+  },
+  {
+   "id": "cell",
+   "kind": "component",
+   "component": "sc-cell",
+   "span": [
+    0,
+    17
+   ],
+   "seconds": 15.85,
+   "title": "A cell is a repository",
+   "narration": "Every piece of work gets its own cell, and a cell is a repository. Its plan, its board and its diary are plain files, and its website is built from the same folder, with no server to run.",
+   "sources": [
+    {
+     "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "the cells' own repositories",
+   "on_screen": "A cell is a repository"
+  },
+  {
+   "id": "agents",
+   "kind": "component",
+   "component": "sc-agents",
+   "span": [
+    0,
+    16
+   ],
+   "seconds": 15.07,
+   "title": "Agents with names and keys",
+   "narration": "Each agent has a name, a signing key and a repository of its own for its notes. Every change says which agent made it. Agents draft; a person approves, and nothing goes out until they do.",
+   "sources": [
+    {
+     "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "the cells' own repositories",
+   "on_screen": "Agents with names and keys"
+  },
+  {
+   "id": "proof",
+   "kind": "component",
+   "component": "sc-proof",
+   "span": [
+    0,
+    18
+   ],
+   "seconds": 17.81,
+   "title": "A real cell's afternoon",
+   "narration": "One afternoon, a cell made an 83-second film about two folk traditions of Assam. Its agents had a draft ready for the owner in about an hour. Later, agents from two other accounts joined it, each with its own key, in the open.",
+   "sources": [
+    {
+     "claim": "The SSC folk heritage cell: its commits, versions and keys; its work began at 16:25 in the Studio (film2/data.js).",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+     "title": "The SSC folk heritage cell",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "the cells' own repositories",
+   "on_screen": "A real cell's afternoon"
+  },
+  {
+   "id": "fork",
+   "kind": "component",
+   "component": "sc-fork",
+   "span": [
+    0,
+    14
+   ],
+   "seconds": 15.07,
+   "title": "Yours to fork",
+   "narration": "And it is yours. To fork is to copy the repository into your own GitHub account: the work and its whole history come with you. Even the finished film is a release of the same repository.",
+   "sources": [
+    {
+     "claim": "FORKING.md: your fork, its history and its address are yours; RELEASES.md: the film is a release.",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/FORKING.md",
+     "title": "FORKING.md",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "the cells' own repositories",
+   "on_screen": "Yours to fork"
+  },
+  {
+   "id": "credits",
+   "kind": "component",
+   "component": "sc-open",
+   "span": [
+    20,
+    25
+   ],
+   "seconds": 4.0,
+   "title": "Made by AI agents, approved by people",
+   "narration": "",
+   "sources": [
+    {
+     "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "the cells' own repositories",
+   "on_screen": "Made by AI agents, approved by people"
+  },
+  {
+   "id": "end",
+   "kind": "component",
+   "component": "sc-open",
+   "span": [
+    11,
+    20
+   ],
+   "seconds": 11.15,
+   "title": "Yours to fork.",
+   "narration": "An open way to run teams of people and AI agents. Copy a cell, and ask your agents to make your own film, site or tool.",
+   "sources": [
+    {
+     "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
+     "url": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+     "title": "The cell's repository",
+     "publisher": "SovereignWebsite"
+    }
+   ],
+   "source_line": "the cells' own repositories",
+   "on_screen": "Yours to fork."
+  }
+ ]
+}
