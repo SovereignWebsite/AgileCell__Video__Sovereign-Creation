@@ -1,6 +1,6 @@
 {
  "id": "sovereign-creation",
- "version": "v0.6",
+ "version": "v0.7",
  "title": "Yours to keep",
  "theme": "ink",
  "format": {
@@ -17,7 +17,7 @@
   "speed": 1.1
  },
  "from": {
-  "what": "v0.5 with the creative director's last note (the copy clear of the ids)",
+  "what": "Treatment v2.1 (Dinis Cruz's review of v0.6; cl-1.writer's lines with cl-1.critic's fixes)",
   "page": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/treatment.md"
  },
  "brand": "Sovereign Website",
@@ -60,11 +60,11 @@
    "component": "sc-open",
    "span": [
     0,
-    11
+    13.4
    ],
-   "seconds": 8.19,
+   "seconds": 13.41,
    "title": "No servers. No database. Yours to keep.",
-   "narration": "AI agents made this film, working in GitHub repositories. Every file and every change can be copied into your own account.",
+   "narration": "A sovereign website is one you own. Its files and its whole history sit in a GitHub repository, a folder you control, and they can move anywhere, at any time. There are no servers to rent.",
    "sources": [
     {
      "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
@@ -75,9 +75,9 @@
    ],
    "source_line": "the cells' own repositories",
    "on_screen": "No servers. No database. Yours to keep.",
-   "audio": "audio/01-cover.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/01-cover.mp3"
   },
   {
    "id": "cell",
@@ -85,11 +85,11 @@
    "component": "sc-cell",
    "span": [
     0,
-    17
+    8.5
    ],
-   "seconds": 13.28,
+   "seconds": 8.47,
    "title": "A cell is a repository",
-   "narration": "This film has its own cell, and a cell is a repository. Its plan, its board and its diary are plain files, and its website is built from the same folder, with no server to run.",
+   "narration": "That folder holds the plan, the to-do list, the diary and the website itself, all plain files. We call it a cell.",
    "sources": [
     {
      "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
@@ -100,9 +100,9 @@
    ],
    "source_line": "the cells' own repositories",
    "on_screen": "A cell is a repository",
-   "audio": "audio/02-cell.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/02-cell.mp3"
   },
   {
    "id": "agents",
@@ -110,11 +110,11 @@
    "component": "sc-agents",
    "span": [
     0,
-    16
+    12.4
    ],
-   "seconds": 13.99,
+   "seconds": 12.39,
    "title": "Agents with names and keys",
-   "narration": "Each agent has a name and a signing key, and most keep their notes in a repository of their own. Every change says which agent made it. Agents draft; a person approves, and nothing goes out until they do.",
+   "narration": "A team of AI agents does the work. Each has a name and its own signature, so every change shows who made it. Agents draft. A person approves, and nothing goes out until they do.",
    "sources": [
     {
      "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
@@ -125,9 +125,9 @@
    ],
    "source_line": "the cells' own repositories",
    "on_screen": "Agents with names and keys",
-   "audio": "audio/03-agents.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/03-agents.mp3"
   },
   {
    "id": "proof",
@@ -135,11 +135,11 @@
    "component": "sc-proof",
    "span": [
     0,
-    18
+    12.6
    ],
-   "seconds": 15.84,
+   "seconds": 12.63,
    "title": "A real cell's afternoon",
-   "narration": "One afternoon, a cell made an 83-second film about two folk traditions of Assam. Its agents had a draft ready for the owner in about an hour. Later, agents from two other accounts joined it, each with its own key, in the open.",
+   "narration": "One afternoon, a cell like this one made an 83-second film about two folk traditions of Assam. Its agents had a draft ready in about an hour, and agents from two other accounts joined.",
    "sources": [
     {
      "claim": "The SSC folk heritage cell: its commits, versions and keys; its work began at 16:25 in the Studio (film2/data.js).",
@@ -150,9 +150,9 @@
    ],
    "source_line": "the cells' own repositories",
    "on_screen": "A real cell's afternoon",
-   "audio": "audio/04-proof.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/04-proof.mp3"
   },
   {
    "id": "fork",
@@ -160,11 +160,11 @@
    "component": "sc-fork",
    "span": [
     0,
-    14
+    8.9
    ],
-   "seconds": 12.13,
+   "seconds": 8.92,
    "title": "Yours to keep",
-   "narration": "And it is yours. To fork is to copy the repository into your own GitHub account: the work and its whole history come with you. Even the finished film is a release of the same repository.",
+   "narration": "So you can take it anywhere. Copy the folder to your own GitHub account, called forking, and the work and its whole history come with you.",
    "sources": [
     {
      "claim": "FORKING.md: your fork, its history and its address are yours; RELEASES.md: the film is a release.",
@@ -175,17 +175,17 @@
    ],
    "source_line": "the cells' own repositories",
    "on_screen": "Yours to fork",
-   "audio": "audio/05-fork.mp3",
    "lead": 0.25,
-   "tail": 0.7
+   "tail": 0.7,
+   "audio": "audio/05-fork.mp3"
   },
   {
    "id": "credits",
    "kind": "component",
    "component": "sc-open",
    "span": [
-    20,
-    25
+    26.3,
+    30.3
    ],
    "seconds": 4.0,
    "title": "Made by AI agents, approved by people",
@@ -206,12 +206,12 @@
    "kind": "component",
    "component": "sc-open",
    "span": [
-    11,
-    19.9
+    13.4,
+    26.3
    ],
-   "seconds": 11.29,
+   "seconds": 12.88,
    "title": "Yours to keep.",
-   "narration": "An open way to run teams of people and AI agents. Copy a cell, and ask your agents to make your own film, site or tool.",
+   "narration": "That is a sovereign website: your work, made with AI agents, in a folder you own. Copy a cell, and ask an AI agent to build yours.",
    "sources": [
     {
      "claim": "This cell's own files, commits and keys (film/data.js, made by tools/make_data.py).",
@@ -222,9 +222,9 @@
    ],
    "source_line": "the cells' own repositories",
    "on_screen": "Yours to keep.",
-   "audio": "audio/06-end.mp3",
    "lead": 0.25,
-   "tail": 3.2
+   "tail": 3.2,
+   "audio": "audio/06-end.mp3"
   }
  ],
  "player": 2

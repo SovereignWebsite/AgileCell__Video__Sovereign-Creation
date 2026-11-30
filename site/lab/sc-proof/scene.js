@@ -4,18 +4,19 @@
 // Every time, id and fingerprint comes from DATA. Drawn on a 2D canvas under an orthographic WebGL quad, one layout per
 // orientation (720x1280 and 1280x720). A lab scene component (see ../harness.js). render(t) is a pure function of t.
 import { DATA } from '../sc-data/data.js';
+import * as K from '../sc-kit/kit.js';
 
 export const meta = {
   id: 'sc-proof',
   title: 'A real cell\'s afternoon',
   beat: 'The SSC cell\'s real commit timeline, credited; keys from two other accounts arrive',
-  seconds: 18,
+  seconds: 12.6,
   sources: [{ title: 'The SSC folk heritage cell', url: 'https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage' }],
 };
 
 const NAVY = '#0f1e3d', PANEL = '#16294d', LINE = '#3a4a6b', WHITE = '#ffffff', SOFT = '#9aa7bd', MINT = '#86c9a6', AMBER = '#ffc857';
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif', MONO = 'ui-monospace, Menlo, Consolas, monospace';
-const AGENT_COL = ['#f2a0c0', '#5fd0c5'], AGENT_LAB = ["the requester's account", 'account B'];
+const AGENT_COL = [K.C.rose, K.C.teal], AGENT_LAB = ["the requester's account", 'account B'];
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -32,6 +33,10 @@ const SECS = Math.round(S.film.seconds);
 const VERS = S.film.versions;
 const idOf = (a) => a.split('@')[0];
 const AG = ['ssc.conductor@SSC-May27.mondweep', 'maestro.b@account-b.dinis'].map((id) => S.keys.find((k) => k.agent === id));
+
+// the voice-length scene (12.6 s) plays the 18 s story through this map: [real t, story t]
+const MAP = [[0, 0], [4.6, 4.9], [6.7, 10.0], [7.6, 11.0], [8.2, 11.0], [10.6, 14.4], [12.6, 15.5]];
+const warp = (t) => { if (t <= 0) return 0; for (let i = 1; i < MAP.length; i++) if (t <= MAP[i][0]) { const [a, b] = MAP[i - 1], [c, d] = MAP[i]; return b + (d - b) * (t - a) / (c - a); } return MAP[MAP.length - 1][1]; };
 
 export async function create({ canvas, THREE, reduced }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -95,46 +100,39 @@ export async function create({ canvas, THREE, reduced }) {
   // one layout per orientation, in design pixels
   const L = {
     port: { W: 720, H: 1280, lcx: 360,
-      folder: { x: 150, y: 450, w: 420, h: 300 }, film: { x: 195, y: 64, w: 330, h: 385 }, secs: { x: 548, y: 270 }, flabel: { x: 360, y: 796 }, credit: { x: 360, y: 842 },
+      folder: { x: 360, y: 650, w: 400, h: 240 }, film: { x: 360, y: 238, w: 340, h: 326 }, secs: { x: 556, y: 238 }, flabel: { x: 360, y: 808 }, credit: { x: 360, y: 430 },
       axis: { x0: 360, y0: 360, x1: 360, y1: 740, vert: true } },
     land: { W: 1280, H: 720, lcx: 400,
-      folder: { x: 200, y: 80, w: 400, h: 300 }, film: { x: 700, y: 50, w: 330, h: 385 }, secs: { x: 1056, y: 250 }, flabel: { x: 400, y: 430 }, credit: { x: 400, y: 474 },
+      folder: { x: 330, y: 270, w: 400, h: 240 }, film: { x: 880, y: 220, w: 340, h: 326 }, secs: { x: 1070, y: 220 }, flabel: { x: 330, y: 440 }, credit: { x: 880, y: 412 },
       axis: { x0: 118, y0: 270, x1: 1162, y1: 270, vert: false } },
   };
 
+  const blend = document.createElement('canvas'); blend.width = 480; blend.height = 560; const bg2 = blend.getContext('2d');
   function drawA(t, lay, k) {
     const a = 1 - sstep(ramp(t, 3.8, 4.8)); if (a <= 0) return;
-    const f = lay.folder, fp = ramp(t, 0.15, 1.3), pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
-    g.save(); g.globalAlpha = a * (1 - 0.2 * ramp(t, 3.8, 4.8));
-    glow(f.x + f.w / 2, f.y + f.h / 2, f.w * 0.9, '#ffffff', 0.06 * fp);
-    // the film rises out of the folder
-    const ep = eo(ramp(t, 1.0, 2.2)), fl = lay.film, cx0 = f.x + f.w * 0.5, cy0 = f.y + f.h * 0.5;
-    if (ep > 0) { const sc = lerp(0.3, 1, ep), w = fl.w * sc, h = fl.h * sc, cx = lerp(cx0, fl.x + fl.w / 2, ep), cy = lerp(cy0 + 20, fl.y + fl.h / 2, ep);
-      drawReal(cx - w / 2, cy - h / 2, w, h, t, clamp(ep * 2)); }
-    drawFolder(f.x, f.y, f.w, f.h, fp, pulse);
-    // the folder's front shelf hides the foot of the film as it leaves
+    const f = lay.folder, fl = lay.film;
+    const ep = eo(ramp(t, 0.9, 2.2)), fp = ramp(t, 0.1, 1.0);
+    g.save(); g.globalAlpha = a;
+    const cf = sstep(ramp(t, 2.4, 3.0)); bg2.clearRect(0, 0, 480, 560);
+    if (IMG[0]) { bg2.globalAlpha = 1 - cf; bg2.drawImage(IMG[0], 0, 0, 480, 560); }
+    if (IMG[1]) { bg2.globalAlpha = cf; bg2.drawImage(IMG[1], 0, 0, 480, 560); } bg2.globalAlpha = 1;
+    if (ep > 0) { const sc = lerp(0.35, 1, ep), cx = fl.x, cy = lerp(f.y, fl.y, ep);
+      K.drawFilmFrame(g, { x: cx, y: cy, w: fl.w * sc, h: fl.h * sc, image: blend, alpha: clamp(ep * 2) }); }
+    K.drawFolder(g, { x: f.x, y: f.y, w: f.w, h: f.h, label: 'SSC-Folk-Heritage', sheets: ['', ''], open: ep * 0.55, signed: true, tone: 'main', alpha: fp });
     const lp = ramp(t, 0.7, 1.7);
-    if (lp > 0) {
-      g.save(); g.globalAlpha *= lp; const nm = REPO, two = k < 1;
-      txt(nm, lay.flabel.x, lay.flabel.y, 26, WHITE, { mono: true, align: 'center' });
-      g.restore();
-      const cp = ramp(t, 2.9, 3.8);
-      if (cp > 0) { g.save(); g.globalAlpha *= cp; const pre = 'Film: ';
-        g.font = `400 26px ${FONT}`; const pw = g.measureText(pre).width; g.font = `400 26px ${MONO}`; const nw = g.measureText(REPO).width;
-        const cx0 = lay.credit.x - (pw + nw) / 2; txt(pre, cx0, lay.credit.y, 26, SOFT); txt(REPO, cx0 + pw, lay.credit.y, 26, SOFT, { mono: true });
-        g.restore(); }
-    }
-    // film length, counted up to the real figure
-    const sp = ramp(t, 2.6, 3.9);
-    if (sp > 0) { const n = SECS; g.save(); g.globalAlpha *= clamp(sp * 6);
-      txt(`${n} s`, lay.secs.x, lay.secs.y, 36, WHITE, { w: 700 }); g.restore(); }
+    if (lp > 0) { g.save(); g.globalAlpha *= lp; txt(REPO, lay.flabel.x, lay.flabel.y, 26, WHITE, { mono: true, align: 'center' }); g.restore(); }
+    const cp = ramp(t, 2.6, 3.4);
+    if (cp > 0) { g.save(); g.globalAlpha *= cp; const cy = fl.y + fl.h / 2 + 36;
+      txt('Frame from', lay.credit.x, cy, 26, SOFT, { align: 'center' }); txt(REPO, lay.credit.x, cy + 34, 24, SOFT, { mono: true, align: 'center' }); g.restore(); }
+    const sp = ramp(t, 2.6, 3.4);
+    if (sp > 0) { g.save(); g.globalAlpha *= clamp(sp * 6); txt(`${SECS} s`, lay.secs.x, lay.secs.y, 36, WHITE, { w: 700 }); g.restore(); }
     g.restore();
   }
 
   // timeline geometry, interpolated between the full layout (phase B) and the compact one (phase C)
   function tl(lay, c) {
     const a = lay.axis, p = lay.W < lay.H;
-    if (p) { const y0 = lerp(a.y0, 150, c), y1 = lerp(a.y1, 336, c), ax = lerp(a.x0, 150, c); return { p, x0: ax, y0, x1: ax, y1, pos: (u) => ({ x: ax, y: lerp(y0, y1, u) }) }; }
+    if (p) { const y0 = lerp(a.y0, 120, c), y1 = lerp(a.y1, 245, c), ax = lerp(a.x0, 110, c); return { p, x0: ax, y0, x1: ax, y1, pos: (u) => ({ x: ax, y: lerp(y0, y1, u) }) }; }
     const x0 = lerp(a.x0, 96, c), x1 = lerp(a.x1, 252, c), y = lerp(a.y0, 118, c); return { p, x0, y0: y, x1, y1: y, pos: (u) => ({ x: lerp(x0, x1, u), y }) };
   }
 
@@ -165,7 +163,7 @@ export async function create({ canvas, THREE, reduced }) {
       g.fillStyle = WHITE; g.beginPath(); g.arc(en.x, en.y, 9 * ea2, 0, 7); g.fill(); g.restore(); }
     g.save();
     if (pp) {
-      const W1 = 'first commit', W2 = 'draft ready for the owner'; g.font = `400 28px ${MONO}`; const tw = g.measureText(T0).width + 16;
+      const W1 = 'first commit', W2 = 'draft ready'; g.font = `400 28px ${MONO}`; const tw = g.measureText(T0).width + 16;
       g.font = `400 28px ${FONT}`; const w1 = g.measureText(W1).width, w2 = g.measureText(W2).width;
       const ax = s.x, sx0 = lerp(ax - (tw + w1) / 2, ax - 50, comp), ex0 = lerp(ax - (tw + w2) / 2, ax - 50, comp);
       g.globalAlpha = sa; txt(T0, sx0, s.y - 44, 28, WHITE, { mono: true }); g.globalAlpha = sa * wordsA; txt(W1, sx0 + tw, s.y - 44, 28, SOFT);
@@ -173,7 +171,7 @@ export async function create({ canvas, THREE, reduced }) {
     } else {
       g.globalAlpha = sa; txt(T0, s.x, s.y - 78, 28, WHITE, { mono: true }); g.globalAlpha = sa * wordsA; txt('first commit', s.x, s.y - 40, 28, SOFT);
       g.globalAlpha = ea2; txt(T1, en.x - 14 > 1100 ? 1216 : en.x, en.y - 78, 28, WHITE, { mono: true, align: comp < 0.5 ? 'right' : 'left' });
-      g.globalAlpha = ea2 * wordsA; txt('draft ready for the owner', comp < 0.5 ? 1216 : en.x, en.y - 40, 28, WHITE, { align: comp < 0.5 ? 'right' : 'left' });
+      g.globalAlpha = ea2 * wordsA; txt('draft ready', comp < 0.5 ? 1216 : en.x, en.y - 40, 28, WHITE, { align: comp < 0.5 ? 'right' : 'left' });
     }
     g.restore();
     // bracket and the one accent
@@ -190,45 +188,29 @@ export async function create({ canvas, THREE, reduced }) {
 
   function agentLight(i, t, lay) {
     const col = AGENT_COL[i], k0 = 11.8 + i * 0.4, k1 = k0 + 0.8, pp = lay.W < lay.H;
-    // card geometry
-    const C = pp ? { x: 200, y: 400 + i * 220, w: 464, h: 128 } : { x: i ? 800 : 340, y: 214, w: 416, h: 128 };
-    const lt = pp ? { x: 150, y: C.y + 40 } : { x: C.x + 32 - 0, y: 118 };
-    if (!pp) lt.x = C.x + 60;
+    const lt = pp ? { x: 110, y: [440, 650][i] } : { x: [360, 800][i], y: 118 };
+    const cd = pp ? { x: 390, y: [440, 650][i], w: 460 } : { x: [560, 1000][i], y: 240, w: 430 };
     const ap = ramp(t, k0, k1), cp = ramp(t, k1 - 0.1, k1 + 0.6);
     if (ap <= 0) return;
-    // the light arrives from outside the frame along a curve and settles on the line
     const from = pp ? { x: -90, y: lt.y - 130 } : { x: lt.x + 90, y: -70 }, e = eo(ap);
     const mid = pp ? { x: 30, y: lt.y + 10 } : { x: lt.x + 20, y: 20 };
-    const x = (1 - e) * (1 - e) * from.x + 2 * (1 - e) * e * mid.x + e * e * lt.x, y = (1 - e) * (1 - e) * from.y + 2 * (1 - e) * e * mid.y + e * e * lt.y;
-    // trail
-    g.save(); for (let j = 1; j <= 14; j++) { const ee = eo(clamp(ap - j * 0.022)), tx = (1 - ee) * (1 - ee) * from.x + 2 * (1 - ee) * ee * mid.x + ee * ee * lt.x, ty = (1 - ee) * (1 - ee) * from.y + 2 * (1 - ee) * ee * mid.y + ee * ee * lt.y;
-      glow(tx, ty, 16 - j, col, 0.28 * (1 - j / 15)); } g.restore();
-    dot(x, y, 9, col, 1);
-    if (cp <= 0) return;
-    const pulse = 1 + 0.6 * Math.exp(-cp * 4);
-    glow(lt.x, lt.y, 70 * pulse, col, 0.3 * cp);
-    // the key card: mint outline, the id in the agent's colour, the signing fingerprint
-    const cx = pp ? C.x : C.x, cy = pp ? C.y : C.y;
-    g.save(); g.globalAlpha = sstep(cp); const sl = pp ? (1 - sstep(cp)) * -24 : 0;
-    g.translate(sl, pp ? 0 : (1 - sstep(cp)) * 20);
-    g.beginPath(); g.roundRect(cx, cy, C.w, C.h, 18); g.fillStyle = PANEL; g.fill();
-    g.strokeStyle = MINT; g.lineWidth = 3; g.shadowColor = rgba(MINT, 0.6); g.shadowBlur = 14; g.stroke(); g.shadowBlur = 0;
-    g.fillStyle = col; g.beginPath(); g.arc(cx + 30, cy + 42, 8, 0, 7); g.fill();
-    txt(idOf(AG[i].agent), cx + 54, cy + 42, 28, col, { mono: true, w: 700 });
-    const at = hhmm(AG[i].added); g.font = `400 26px ${MONO}`; const tw = g.measureText(at).width; txt(at, cx + C.w - 22 - tw, cy + 42, 26, SOFT, { mono: true });
-    txt(AG[i].signing, cx + 26, cy + 92, 26, WHITE, { mono: true });
-    g.restore();
-    const lp = ramp(t, k1 + 0.3, k1 + 0.8);
-    if (lp > 0) { g.save(); g.globalAlpha = sstep(lp); txt(AGENT_LAB[i], C.x + 4, C.y + C.h + 34, 26, SOFT); g.restore(); }
-    // thread from the light to its card
-    g.save(); g.globalAlpha = sstep(cp) * 0.9; g.strokeStyle = rgba(col, 0.8); g.lineWidth = 2.5; g.beginPath();
-    if (pp) { g.moveTo(lt.x + 12, lt.y); g.lineTo(C.x - 4, lt.y); } else { g.moveTo(lt.x, lt.y + 12); g.lineTo(lt.x, C.y - 4); } g.stroke(); g.restore();
+    const bez = (u) => ({ x: (1 - u) * (1 - u) * from.x + 2 * (1 - u) * u * mid.x + u * u * lt.x, y: (1 - u) * (1 - u) * from.y + 2 * (1 - u) * u * mid.y + u * u * lt.y });
+    g.save(); for (let j = 1; j <= 14; j++) { const q = bez(eo(clamp(ap - j * 0.022))); glow(q.x, q.y, 16 - j, col, 0.28 * (1 - j / 15)); } g.restore();
+    const q = bez(e), settled = ap >= 0.999;
+    if (cp > 0) {
+      g.save(); g.translate(0, (1 - sstep(cp)) * 18);
+      K.drawKeyCard(g, { x: cd.x, y: cd.y, w: cd.w, file: idOf(AG[i].agent), fingerprint: AG[i].signing, color: K.C.mint, alpha: sstep(cp) });
+      g.restore();
+      const lp = ramp(t, k1 + 0.3, k1 + 0.8);
+      if (lp > 0) { g.save(); g.globalAlpha = sstep(lp); txt(AGENT_LAB[i], cd.x, cd.y + cd.w * 0.155 + 36, 26, SOFT, { align: 'center' }); g.restore(); }
+    }
+    K.drawLight(g, { x: q.x, y: q.y, r: 12, color: col, name: settled && !pp ? idOf(AG[i].agent) : '', alpha: 1, pulse: settled ? 0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.3) : 0.6, phase: t * 0.5 + i });
   }
 
   function drawC(t, lay, T) {
     const pp = lay.W < lay.H, comp = sstep(ramp(t, 11.0, 12.2)); if (comp <= 0) return;
     // the line carries on, a gap for the time between, then the later stretch
-    const a0 = T.pos(1), yEnd = pp ? 860 : 0, xEnd = pp ? 0 : 1216;
+    const a0 = T.pos(1), yEnd = pp ? 800 : 0, xEnd = pp ? 0 : 1216;
     g.save(); g.globalAlpha = comp; g.lineCap = 'round';
     const run = ramp(t, 12.0, 14.0), run2 = ramp(t, 12.0, 16.4);
     g.strokeStyle = LINE; g.lineWidth = 3; g.setLineDash([2, 14]); g.beginPath();
@@ -254,7 +236,7 @@ export async function create({ canvas, THREE, reduced }) {
   }
 
   return {
-    render(t, w, h) { frame(reduced ? Math.min(t, 17.2) : t, w, h); },
+    render(t, w, h) { frame(warp(reduced ? 11.8 : t), w, h); },
     dispose() { geo.dispose(); mat.dispose(); tex.dispose(); renderer.dispose(); },
   };
 }

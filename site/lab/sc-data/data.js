@@ -433,6 +433,126 @@ export const DATA = {
     "utc": "2026-11-30T01:14:28Z",
     "who": "cl-1.productions.sovereign-creation",
     "what": "v0.6: re-voiced at x1.1 (about 3 words a second), \"most keep their notes in a repository of their own\", the end card held 2.5 s longer (critic, v0.5); treatment v1.5"
+   },
+   {
+    "sha": "005bf87",
+    "utc": "2026-11-30T01:16:03Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.6: final review frames and README; v0.5 round answered"
+   },
+   {
+    "sha": "dc288f4",
+    "utc": "2026-11-30T01:16:23Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "The watch page plays v0.6, the version for Dinis to watch"
+   },
+   {
+    "sha": "38ce9ff",
+    "utc": "2026-11-30T01:18:40Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Treatment v2.0 after Dinis's review of v0.6: the value proposition first, in plain words; the object kit brief"
+   },
+   {
+    "sha": "fd51e56",
+    "utc": "2026-11-30T01:19:50Z",
+    "who": "cl-1.critic",
+    "what": "Critic: the words of treatment v2.0 (v0.7), before voicing"
+   },
+   {
+    "sha": "5bc1562",
+    "utc": "2026-11-30T01:23:17Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Watch page: no landscape button until a laid-out landscape cut exists; touch controls in full screen (Dinis)"
+   },
+   {
+    "sha": "b52dab2",
+    "utc": "2026-11-30T01:24:13Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge PR #18"
+   },
+   {
+    "sha": "b626940",
+    "utc": "2026-11-30T00:22:08Z",
+    "who": "cl-1.writer",
+    "what": "Claims check (B4): rows 11, 13 and 15 sourced or marked unsourced"
+   },
+   {
+    "sha": "2fef1b3",
+    "utc": "2026-11-30T01:19:48Z",
+    "who": "cl-1.writer",
+    "what": "Words review of treatment v2.0 for v0.7: six tightened lines, every claim cited"
+   },
+   {
+    "sha": "5675515",
+    "utc": "2026-11-30T01:24:38Z",
+    "who": "cl-1.design",
+    "what": "Design v0.4: depth and light on objects only, panel-light, the object kit rules"
+   },
+   {
+    "sha": "5167435",
+    "utc": "2026-11-30T01:25:49Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "B13: the media vault vnlsfwse holds the v0.6 render; its key sealed to cl-1.maestro"
+   },
+   {
+    "sha": "567dd9f",
+    "utc": "2026-11-30T01:26:28Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Treatment v2.1: the writer's plain lines with the critic's fixes (repository in plain words, a cell named, no address claim, \"ask an AI agent\")"
+   },
+   {
+    "sha": "9b8e2ff",
+    "utc": "2026-11-30T01:27:00Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge cl-1.design v0.4: depth and one light on objects only; panel-light; the kit rules"
+   },
+   {
+    "sha": "5166e5b",
+    "utc": "2026-11-30T01:27:35Z",
+    "who": "cl-1.writer",
+    "what": "JOIN.md: how the requester's agents join this cell (B14)"
+   },
+   {
+    "sha": "da43ebc",
+    "utc": "2026-11-30T01:27:58Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Board: B4 and B14 to review (cl-1.writer's claims check and JOIN.md)"
+   },
+   {
+    "sha": "454006b",
+    "utc": "2026-11-30T01:29:23Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "The object kit (sc-kit) v0.1 and its demo frames, after Dinis's note on stock-icon objects"
+   },
+   {
+    "sha": "d0387d5",
+    "utc": "2026-11-30T01:31:39Z",
+    "who": "cl-1.design",
+    "what": "Design review of the object kit"
+   },
+   {
+    "sha": "9ea8d0c",
+    "utc": "2026-11-30T01:34:53Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.7 voiced: treatment v2.1 at x1.1 (Mistral, AI voice), 73 s; scenes to be retimed to the voice"
+   },
+   {
+    "sha": "e9367f0",
+    "utc": "2026-11-30T01:36:39Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Kit v0.3 (the design and art director fixes) and its frames; v0.7 spans retimed to the voice"
+   },
+   {
+    "sha": "bac78c1",
+    "utc": "2026-11-30T01:38:01Z",
+    "who": "cl-1.design",
+    "what": "Design: kit review round 2, paper token (v0.4.1)"
+   },
+   {
+    "sha": "71e5d5f",
+    "utc": "2026-11-30T01:38:17Z",
+    "who": "cl-1.design",
+    "what": "Design: kit review round 2, reword the lights note"
    }
   ],
   "keys": [

@@ -50,9 +50,9 @@ total = sum(s["seconds"] for s in P["scenes"]); mmss = f"{int(total // 60)}:{int
 def frames(ver):
     src = J("film", ver, "review-frames"); out = J("site/video", ver); os.makedirs(out, exist_ok=True); items = []
     names = sorted(f for f in os.listdir(src) if f.startswith("f") and f.endswith(".jpg"))
-    for f in names:
+    for i, f in enumerate(names):
         t = float(f[1:-5])
-        if t == 0 or (t % 9 == 0):
+        if i == 0 or i % 3 == 0:
             Image.open(os.path.join(src, f)).convert("RGB").resize((240, 427), Image.LANCZOS).save(os.path.join(out, f), quality=80); items.append((t, f))
     return items
 
@@ -92,7 +92,7 @@ body = f'''<main id="main">
 <div data-role="out"></div>
 </section>
 <h2 id="frames">Frames of {e(live)}</h2>
-<p>The cover (frame 0) and one frame every 9 seconds. All {len(os.listdir(J("film", live, "review-frames"))) - 1} review frames: <a href="{REPO}/tree/dev/film/{e(live)}/review-frames">film/{e(live)}/review-frames/</a>.</p>
+<p>The cover (frame 0) and every third review frame. All {len(os.listdir(J("film", live, "review-frames"))) - 1} review frames: <a href="{REPO}/tree/dev/film/{e(live)}/review-frames">film/{e(live)}/review-frames/</a>.</p>
 {strip(live, live_frames)}
 <h2 id="transcript">Script of {e(live)}</h2>
 <p>From <a href="{REPO}/blob/dev/film/treatment.md">the treatment</a>; every claim and its source is in <a href="{REPO}/blob/dev/film/claims.md">film/claims.md</a>.</p>
