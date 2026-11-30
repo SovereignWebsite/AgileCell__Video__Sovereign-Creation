@@ -24,7 +24,7 @@ const eOut = (x) => 1 - Math.pow(1 - clamp(x), 3), eIn = (x) => Math.pow(clamp(x
 const cell = DATA.this_cell, FILES = cell.files.filter((f) => !f.endsWith('/')).slice(0, 4), HERO = cell.repo.split('/')[1].split('__').pop();
 const repos = DATA.agent_homes.repos.map((r) => r.split('/')[1]);
 // the lights carry roles, as the cover does; the full real ids stay on key cards, commit chips and credits
-const ROLE = { productions: 'film lead', design: 'designer', writer: 'writer', critic: 'critic', maestro: 'maestro' };
+const ROLE = { productions: 'film lead', design: 'designer', writer: 'writer', critic: 'critic', maestro: 'maestro', 'creative-director': 'creative director' };
 const agents = cell.keys.slice(0, 5).map((k, i) => { const id = k.agent.split('@')[0], seg2 = id.replace(/^cl-1\./, '').toLowerCase(), part = id.split('.')[1];
   return { id, name: ROLE[part] || part, fp: k.signing.replace('sha256:', ''), col: COLS[i], repo: repos.find((r) => r.toLowerCase().includes(seg2)) || null }; });
 // one chip per agent: its newest commit that is not a merge, oldest first
@@ -33,20 +33,20 @@ const commits = agents.map((a) => { const c = cell.commits.filter((c) => c.who =
 
 const AT = (i) => 0.2 + 0.4 * i; // an agent comes out of the folder
 const KT = (i) => 2.9 + 0.46 * i; // its key card takes the card slot
-const CT = (j) => 4.9 + 0.3 * j; // commit chip j arrives
+const CT = (j) => 5.5 + 0.18 * j; // commit chip j arrives, once the last key card has gone
 const SLOT = [3, 1, 4, 0, 2]; // strip slot of agent i: productions, design, critic, writer, creative-director (long name in the middle)
 
 const PORT = {
   W: 720, port: true, hero: { x: 360, y: 195, w: 380, h: 190 }, rows: { lx: 96, y0: 370, pitch: 90, fx: 616 }, r: 10,
   strip: (i) => { const s = SLOT[i]; return [[110, 235, 360, 485, 600][s], s % 2 ? 462 : 340]; },
   card: { x: 360, y: 640, w: 608 }, chips: { x: 360, y0: 590, pitch: 50 },
-  gate: { x: 390, y: 683, w: 260 }, frame: { w: 180, h: 101, x: 390, y0: 590, y1: 612, y2: 790 },
+  gate: { x: 340, y: 683, w: 240 }, frame: { w: 180, h: 101, x: 340, y0: 590, y1: 612, y2: 790 },
 };
 const LAND = {
   W: 1280, port: false, hero: { x: 165, y: 250, w: 250, h: 140 }, rows: { lx: 470, y0: 84, pitch: 82, fx: 1130 }, r: 11,
   strip: (i) => [470, 84 + 82 * i],
-  card: { x: 985, y: 170, w: 470 }, chips: { x: 1000, y0: 280, pitch: 50 },
-  gate: { x: 900, y: 360, w: 260 }, frame: { w: 150, h: 84, x: 900, y0: 150, y1: 285, y2: 440 },
+  card: { x: 985, y: 170, w: 470 }, chips: { x: 940, y0: 212, pitch: 50 },
+  gate: { x: 945, y: 360, w: 260 }, frame: { w: 150, h: 84, x: 945, y0: 150, y1: 285, y2: 440 },
 };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -71,7 +71,7 @@ export async function create({ canvas, THREE, reduced }) {
     const H = O.hero, R = O.rows, r = O.r;
     S.font = `500 24px ${MONO}`; avoid = agents.map((a, i) => { const st = O.strip(i), w = S.measureText(a.name).width; return O.port ? [st[0] - w / 2, st[1] + 40, st[0] + w / 2, st[1] + 68] : [st[0] + 36, st[1] - 25, st[0] + 36 + w + 60, st[1] + 25]; });
     // the cell's folder: open while the agents come out, and again as the draft leaves
-    const open = 0.8 * seg(t, 0.05, 0.4) * (1 - seg(t, 2.2, 2.8)) + 0.6 * seg(t, 6.4, 7.0) * (1 - seg(t, 7.6, 8.2));
+    const open = 0.8 * seg(t, 0.05, 0.4) * (1 - seg(t, 2.2, 2.8)) + 0.6 * seg(t, 7.9, 8.5) * (1 - seg(t, 9.0, 9.6));
     drawFolder(S, { x: H.x, y: H.y, w: H.w, h: H.h, label: HERO, sheets: FILES, open, signed: true, tone: 'main', seal: 'front', plate: false });
 
     // agents: lights with names and small home folders; in portrait the row then gathers into a zig-zag strip
@@ -80,7 +80,7 @@ export async function create({ canvas, THREE, reduced }) {
       const p = clamp((t - AT(i)) / 0.6); if (p <= 0) return;
       const ry = R.y0 + R.pitch * i, row = [R.lx, ry], st = O.strip(i), m = mv(i), e = eOut(p);
       const rp = [lerp(H.x, row[0], e), lerp(H.y, row[1], e)], pos = [lerp(rp[0], st[0], m), lerp(rp[1], st[1], m)];
-      const pulse = Math.max(0.15, clamp(1 - Math.abs(t - KT(i) - 0.2) / 0.4), clamp(1 - Math.abs(t - (6.4 + 0.1 * i) - 0.2) / 0.4)), ph = t * 0.5 + i;
+      const pulse = Math.max(0.15, clamp(1 - Math.abs(t - KT(i) - 0.2) / 0.4), clamp(1 - Math.abs(t - (7.9 + 0.1 * i) - 0.2) / 0.4)), ph = t * 0.5 + i;
       const rowA = 1 - seg(m, 0, 0.2), al = sstep(p * 2.5);
       if (rowA > 0.01) {
         // the name pill shows only once the light is home in its row, so no pill crosses another row in flight
@@ -112,18 +112,18 @@ export async function create({ canvas, THREE, reduced }) {
       if ((t - KT(i)) < 0.4) spark(S, O.strip(i), [K.x - K.w / 2 + 20, K.y], clamp((t - KT(i)) / 0.4), a.col);
     });
 
-    // 4.9 to 6.5 s: one chip per agent, its newest real commit, signed
-    const Q = O.chips, nC = commits.length, sh = seg(t, CT(nC - 1), CT(nC - 1) + 0.3), cOut = 1 - seg(t, 6.3, 6.7);
+    // 5.5 to 8.1 s: one chip per agent, its newest real commit, signed
+    const Q = O.chips, nC = commits.length, sh = seg(t, CT(nC - 1), CT(nC - 1) + 0.3), cOut = 1 - seg(t, 7.8, 8.1); // full from about 6.5 s, held to 7.8 s
     commits.forEach((c, j) => {
       let al = seg(t, CT(j), CT(j) + 0.25) * cOut; if (j === 0 && nC > 4) al *= 1 - sh; if (al <= 0.01) return;
       const y = Q.y0 + Q.pitch * (j - (nC > 4 ? sh : 0)), dx = (1 - eOut((t - CT(j)) / 0.3)) * 40;
       drawCommitChip(S, { x: Q.x + dx, y, sha: c.sha, agent: c.who, color: c.a.col, signed: true, alpha: al });
     });
 
-    // 6.4 to 12.4 s: the agents draft; the frame drops to the gate; it passes once the person has approved
-    const G = O.gate, F = O.frame, ga = seg(t, 7.0, 7.5), fa = seg(t, 6.7, 7.1) * (1 - seg(t, 10.8, 11.3));
-    let fy = F.y0; if (t > 7.5) fy = lerp(F.y0, F.y1, eOut((t - 7.5) / 1.0)); if (t > 10.0) fy = lerp(F.y1, F.y2, eIn((t - 10.0) / 1.0));
-    agents.forEach((a, i) => { const q = (t - (6.4 + 0.08 * i)) / 0.5; if (q > 0 && q < 1) spark(S, O.strip(i), [F.x, F.y0], q, a.col); });
+    // 7.9 to 12.4 s: the agents draft; the frame drops to the gate; it passes once the person has approved
+    const G = O.gate, F = O.frame, ga = seg(t, 8.0, 8.5), fa = seg(t, 8.1, 8.5) * (1 - seg(t, 10.8, 11.3));
+    let fy = F.y0; if (t > 8.5) fy = lerp(F.y0, F.y1, eOut((t - 8.5) / 0.9)); if (t > 10.0) fy = lerp(F.y1, F.y2, eIn((t - 10.0) / 1.0));
+    agents.forEach((a, i) => { const q = (t - (7.9 + 0.08 * i)) / 0.5; if (q > 0 && q < 1) spark(S, O.strip(i), [F.x, F.y0], q, a.col); });
     if (ga > 0) drawGate(S, { x: G.x, y: G.y, w: G.w, open: seg(t, 9.6, 10.2), approved: t >= 9.0, who: 'a person approves', alpha: ga });
     if (fa > 0.01) drawFilmFrame(S, { x: F.x, y: fy, w: F.w, h: F.h, alpha: fa });
   }

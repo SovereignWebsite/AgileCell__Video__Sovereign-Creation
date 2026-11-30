@@ -83,8 +83,9 @@ export async function create({ canvas, THREE, reduced }) {
     // trail from original to copy
     const lin = sstep((t - 3.4) / 0.8) * (1 - 0.4 * dim);
     if (lin > 0) {
-      const x1 = port ? oLeft + L.fw - 24 : oLeft + L.fw, y1 = port ? oC[1] + L.bh / 2 - 10 : oC[1] - L.bh / 2 - 20;
-      const x2 = port ? cC[0] - 60 : cC[0] - L.fw / 2, y2 = port ? cC[1] - L.bh / 2 - 60 : cC[1] - L.bh / 2 - 20;
+      // portrait: from beside the original's history down to just above the copy's address, never through its words
+      const x1 = port ? oLeft + L.fw + 8 : oLeft + L.fw, y1 = port ? oC[1] + L.bh / 2 + 36 : oC[1] - L.bh / 2 - 20;
+      const x2 = port ? cC[0] - 20 : cC[0] - L.fw / 2, y2 = port ? cC[1] - L.bh / 2 - 102 : cC[1] - L.bh / 2 - 20;
       drawTrail(g, { x1, y1, x2, y2, color: C.cool, alpha: 0.9 * lin, phase: t * 0.6 });
     }
 
@@ -113,10 +114,10 @@ export async function create({ canvas, THREE, reduced }) {
       if (cg > 0.001) { g.save(); g.beginPath(); g.rect(cH[0] - L.fw / 2 - 2, cHy - 2, L.fw + 4, L.hh * cg + 2); g.clip();
         drawHistory(g, { x: cH[0] - L.fw / 2, y: cHy, w: L.fw, h: L.hh, n: N, colors: COLORS, alpha: born }); g.restore(); }
       const la = sstep((t - 4.6) / 0.5), ly = cC[1] - L.bh / 2 - 40 - 10 - 17;
-      const parts = [['github.com/', '#ffffff'], ['your-name', C.amber]];
-      g.save(); g.font = `400 28px ${MONO}`; const ws = parts.map((p) => g.measureText(p[0]).width), tot = ws[0] + ws[1]; g.restore();
+      const parts = [['github.com/', '#ffffff'], ['your-name', C.amber]], AS = port ? 26 : 28; // 26 px in portrait keeps it clear of the original's history
+      g.save(); g.font = `400 ${AS}px ${MONO}`; const ws = parts.map((p) => g.measureText(p[0]).width), tot = ws[0] + ws[1]; g.restore();
       let x = L.copyLabel === 'right' ? 664 - tot : cLeft;
-      parts.forEach((p, i) => { text(g, p[0], x, ly, 28, p[1], 'left', true, la); x += ws[i]; }); // full opacity from 5.1 s and held: the address is the copy's own
+      parts.forEach((p, i) => { text(g, p[0], x, ly, AS, p[1], 'left', true, la); x += ws[i]; }); // full opacity from 5.1 s and held: the address is the copy's own
       const ca = sstep((t - 8.3) / 0.6);
       if (L.cntLeft) text(g, cnt, cH[0] - L.fw / 2 - 16, cHy + L.hh / 2, 28, C.sec, 'right', false, ca);
       else text(g, cnt, cH[0] + L.fw / 2 + 16, cHy + L.hh / 2, 28, C.sec, 'left', false, ca);

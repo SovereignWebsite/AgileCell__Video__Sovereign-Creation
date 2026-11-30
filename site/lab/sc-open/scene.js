@@ -123,8 +123,8 @@ export async function create({ canvas, THREE, reduced }) {
     }
 
     // ---- "no servers to rent" (line about 11.0 to 12.4 s): the four rented things stand round the folder, each fully in view and
-    // named in secondary text; they come in one by one (10.5 to 11.0 s), hold solid to 12.6 s, then dissolve by 13.3 s. Faded grey, shapes only.
-    const rF = seg(t, 12.6, 13.3);
+    // named in secondary text; they come in one by one (10.5 to 11.0 s), hold solid to 13.1 s, then dissolve by the cut at 13.4 s. Faded grey, shapes only.
+    const rF = seg(t, 13.1, 13.4); // held to the cut (cl-1.design, v0.9 round)
     if (!isC && t > 10.5 && t < 13.4) {
       L.rent.forEach(([kind, rw, rx, ry, t0]) => {
         const rA = seg(t, t0, t0 + 0.2); if (rA < 0.001) return;
