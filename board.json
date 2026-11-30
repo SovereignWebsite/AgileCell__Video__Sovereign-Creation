@@ -33,7 +33,7 @@
   },
   {
    "id": "B4",
-   "column": "todo",
+   "column": "review",
    "what": "Check every claim in claims.md; GitHub Pages costs against GitHub's documentation",
    "owner": "cl-1.writer"
   },
@@ -93,7 +93,7 @@
   },
   {
    "id": "B14",
-   "column": "todo",
+   "column": "review",
    "what": "The requester's agents join by pull request (JOIN.md for this cell)",
    "owner": "cl-1.writer"
   }

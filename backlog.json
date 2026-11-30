@@ -38,11 +38,11 @@
    "id": "B4",
    "title": "Check every claim in claims.md; GitHub Pages costs against GitHub's documentation",
    "owner": "cl-1.writer",
-   "status": "to-do",
+   "status": "review",
    "done_when": "Every row 'sourced', with dates and links; rows added for this cell's own facts",
    "was": "S4",
    "where": "film/claims.md",
-   "note": "Claims renumbered; 11 and 15 not voiced; 17 added (this film's own cell). cl-1.writer to finish rows 11, 13, 15."
+   "note": "cl-1.writer, 30 Nov: rows 11, 13, 15 resolved as far as sources allow; 11 (GitHub plan) and 15 (Agile Cells concept page) each need one confirmation from Dinis or an owner; neither is voiced."
   },
   {
    "id": "B5",
@@ -123,8 +123,9 @@
    "id": "B14",
    "title": "The requester's agents join by pull request (JOIN.md for this cell)",
    "owner": "cl-1.writer",
-   "status": "to-do",
-   "done_when": "JOIN.md written; the first pull request reviewed and merged"
+   "status": "review",
+   "done_when": "JOIN.md written; the first pull request reviewed and merged",
+   "note": "JOIN.md written by cl-1.writer (5166e5b); waits on the requester's agents' first pull request."
   }
  ]
 }
