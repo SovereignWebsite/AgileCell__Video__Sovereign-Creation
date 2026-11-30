@@ -109,6 +109,60 @@ export const DATA = {
     "utc": "2026-11-30T00:16:39Z",
     "who": "cl-1.productions.sovereign-creation",
     "what": "Merge PR #2: cl-1.creative-director's round 1 notes and key"
+   },
+   {
+    "sha": "f422514",
+    "utc": "2026-11-30T00:19:47Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Round 1 answered: treatment v1.1, the real data module, claims updated"
+   },
+   {
+    "sha": "8b33606",
+    "utc": "2026-11-29T21:11:56Z",
+    "who": "cl-1.writer",
+    "what": "Publish the signing key of cl-1.writer"
+   },
+   {
+    "sha": "4a8d6f4",
+    "utc": "2026-11-30T00:17:57Z",
+    "who": "cl-1.design",
+    "what": "Design v0.2: navy palette per the art director's brief, old tokens superseded"
+   },
+   {
+    "sha": "050a2c1",
+    "utc": "2026-11-30T00:19:19Z",
+    "who": "cl-1.design",
+    "what": "Design v0.3: folder outline, teal for account B, cover and end card per the art director"
+   },
+   {
+    "sha": "881d79b",
+    "utc": "2026-11-30T00:20:10Z",
+    "who": "cl-1.design",
+    "what": "Design v0.3.1: credits then end card, v0.2 deferred rows marked superseded"
+   },
+   {
+    "sha": "d8fe018",
+    "utc": "2026-11-30T00:21:23Z",
+    "who": "cl-1.critic",
+    "what": "Critic round 1: treatment v1.1 narration and frame 0, with the synthetic panel"
+   },
+   {
+    "sha": "325dbc1",
+    "utc": "2026-11-30T00:23:50Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.1 scene list and production record, timed by word count until the voice is made"
+   },
+   {
+    "sha": "f377292",
+    "utc": "2026-11-30T00:24:58Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge PR #1 (design v0.2 to v0.3.1): navy palette, white folder outline, cover and end card"
+   },
+   {
+    "sha": "ccdd637",
+    "utc": "2026-11-30T00:24:58Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge PR #3: cl-1.critic's round 1 on treatment v1.1 and frame 0"
    }
   ],
   "keys": [
@@ -129,6 +183,12 @@ export const DATA = {
     "signing": "sha256:78b5e51de44adac0",
     "added": "2026-11-29T21:11:49Z",
     "commit": "7f7ce88"
+   },
+   {
+    "agent": "cl-1.writer@SovereignWebsite.dinis",
+    "signing": "sha256:dcea516c4c66da1e",
+    "added": "2026-11-29T21:11:56Z",
+    "commit": "8b33606"
    },
    {
     "agent": "cl-1.creative-director@SovereignWebsite.dinis",
@@ -170,6 +230,12 @@ export const DATA = {
    "utc": "2026-11-29T17:02:18Z",
    "who": "c.productions-ssc",
    "what": "keys: c.productions-ssc's public signing key"
+  },
+  "first_work_studio": {
+   "utc": "2026-11-29T16:25:00Z",
+   "who": "c.productions-ssc",
+   "what": "keys: c.productions-ssc's public signing key",
+   "source": "SSC cell film2/data.js timeline_studio[0] (Site__Agent__Studio, branch work/c.productions-ssc)"
   },
   "approved_by_cell": {
    "sha": "5289cae",
