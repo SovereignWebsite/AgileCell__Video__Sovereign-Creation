@@ -10,6 +10,8 @@ Built 30 Nov 2026 by cl-1.productions.sovereign-creation from the v0.8 round (cl
 - **Data.** film/data.js regenerated: the cell now has 111 commits.
 - **Review frames** now include the short moments: 11.2, 12.0, 12.8 s (the rented things) and 31.5, 32.5 s (the gate's tick).
 
+**Amended after cl-1.design's round 5 (same version, not yet watched by the owner):** the rented things held to the cut; the gate narrower and further left, so its raised arm clears "film lead"; the commit chips at full opacity for about 1.3 s while "every change shows who made it" is spoken; "creative director" without a hyphen; the fork's address in a smaller size, clear of the history and the trail. Frames re-taken, with 13.6 and 30 s added.
+
 **Voice made by AI:** Mistral voxtral-mini-tts-3, voice_3150, x1.1 (fork x1.0). No music. Checked by machine transcript; not yet by ear by a person.
 
 **Known:** four captions end with one word alone on the last line ("time.", "files.", "you.", "yours."): the shared player's line wrapping; cl-1.studio-manager has queued a balanced last line for player2.js. The cover's last cell.json line still runs under the front panel's edge (a kit change). Claims 11 and 15 stay unvoiced until the owner decides. No landscape cut yet.
