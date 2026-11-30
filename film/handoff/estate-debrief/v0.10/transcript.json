@@ -1,9 +1,9 @@
 [
  {
   "id": "ed2-cover",
-  "say": "10 asks wait on you today, read from public GitHub at 04:51. Here they are, then the estate behind them.",
-  "heard": "10 asks, wait on you today. Read from public GitHub at 451. Here they are, then the estate behind them.",
-  "match": 0.93
+  "say": "10 asks wait on you today, read from public GitHub at four fifty-one this morning. Here they are, then the estate behind them.",
+  "heard": "10. Asks, wait on you today? Read from public GitHub at 4.51 this morning. Here they are. Then the estate behind them.",
+  "match": 0.91
  },
  {
   "id": "ed2-asksmap",
@@ -19,27 +19,27 @@
  },
  {
   "id": "ed2-asks-1",
-  "say": "Ask 1: Account B's draft behaviour policies. C L 2 abp drafted Agent Behaviour Policies for account B. 3 choices. No recommendation is written. Held until you answer: no policy for account B's agents is enforced.",
-  "heard": "Ask 1. Account B's Draft Behavior Policies. CL2 of Appen's Drafted Agent Behavior Policies for Account B. Three choices. No recommendation is written. Held until you answer. No policy for Account B's agents is enforced.",
-  "match": 0.82
+  "say": "Ask 1: Account B's draft behaviour policies. C L 2 A B P drafted Agent Behaviour Policies for account B. 3 choices. Held until you answer: no policy for account B's agents is enforced.",
+  "heard": "Ask 1. Account B's Draft Behavior Policies. CL2ABP. Drafted Agent Behavior Policies for Account B. Three choices. Held until you answer. No policy for Account B's agents is enforced.",
+  "match": 0.79
  },
  {
   "id": "ed2-asks-2",
-  "say": "Ask 2: Newsreel version 0.4 and version 0.5, and five questions. A mock-up of the PrompTugal news newsreel. 2 choices. No recommendation is written. Held until you answer: the next newsreel version and any public cut; nothing is published.",
-  "heard": "Ask 2. Newsreel version 0.4 and version 0.5. And 5 questions. A mock-up of the Promptugal News Newsreel. Two choices. No recommendation is written. Held until you answer. The next newsreel version and any public cut. Nothing is published.",
-  "match": 0.95
+  "say": "Ask 2: Newsreel version 0.4 and version 0.5, and five questions. A mock-up of the PrompTugal news newsreel. 2 choices. Held until you answer: the next newsreel version and any public cut; nothing is published.",
+  "heard": "Ask 2. Newsreel version 0.4 and version 0.5. And 5 questions. A mock-up of the Promptical News Newsreel. Two choices. Held until you answer. The next newsreel version and any public cut. Nothing is published.",
+  "match": 0.92
  },
  {
   "id": "ed2-asks-3",
-  "say": "Ask 3: ABP film treatment version 0.3: five open questions. A film for RiskMandate on Agent Behaviour Policies, from one agent to hundreds. 2 choices. C L 3 productions abp recommends: Keep both agent numbers, with their scopes. Held until you answer: the ABP film build.",
-  "heard": "Ask 3. ABP Film Treatment Version 0.3. 5 Open Questions. A film for risk mandate on agent behavior policies. From one agent to hundreds. Two choices. CL3 Productions. ABP recommends. Keep both agent numbers with their scopes. Held until you answer. The ABP Film Build.",
-  "match": 0.86
+  "say": "Ask 3: ABP film treatment version 0.3: five open questions. A film for RiskMandate on Agent Behaviour Policies, from one agent to hundreds. 2 choices. C L 3 productions A B P recommends: Keep both agent numbers, with their scopes. Held until you answer: the ABP film build.",
+  "heard": "Ask 3. ABP Film Treatment Version 0.3. K5 Open Questions. A film for risk mandate on agent behavior policies. From one agent to hundreds. Two choices. CL3 Productions. ABP recommends. Keep both agent numbers with their scopes. Held until you answer. The ABP Film Build.",
+  "match": 0.82
  },
  {
   "id": "ed2-asksrun-4",
-  "say": "Ask 4: AgileCells I a C: set its variable and secret, merge its pull request.",
-  "heard": "Ask for Agile cells I a C, set its variable and secret. Merge its pull request.",
-  "match": 0.84
+  "say": "Ask number 4: AgileCells I a C: set its variable and secret, merge its pull request.",
+  "heard": "Ask number four, Agile cells, I a C, set its variable in secret. Merge its pull request.",
+  "match": 0.79
  },
  {
   "id": "ed2-asksrun-5",
@@ -49,9 +49,9 @@
  },
  {
   "id": "ed2-asksrun-6",
-  "say": "Ask 6: Higgsfield showreel version 0.4. It takes a 2:16 watch.",
-  "heard": "Ask 6. Higgs Field Showreel Version 0.4. It takes a 2-16 watch.",
-  "match": 0.88
+  "say": "Ask 6: Higgsfield showreel version 0.4. It takes two minutes sixteen to watch.",
+  "heard": "Ask 6. Higgs Field Showreel Version 0.4. It takes 2 minutes 16 to watch.",
+  "match": 0.74
  },
  {
   "id": "ed2-asksrun-7",
@@ -67,15 +67,15 @@
  },
  {
   "id": "ed2-asksrun-9",
-  "say": "Ask 9: How we publish version 0.4. It takes a 1:31 watch.",
-  "heard": "Ask 9. How we publish version 0.4. It takes a 1.31 watch.",
-  "match": 0.88
+  "say": "Ask 9: How we publish version 0.4. It takes one minute thirty-one to watch.",
+  "heard": "Ask 9. How we publish version 0.4. It takes 1 minute 31 to watch.",
+  "match": 0.83
  },
  {
   "id": "ed2-asksrun-10",
-  "say": "Ask 10: Let C L 2 instagram make its key.",
-  "heard": "Ask 10. Let's see L2. Instagram. Make it's key.",
-  "match": 0.63
+  "say": "Ask 10: Let the agent C L 2 instagram make its key.",
+  "heard": "Ask 10. Let the agent CL2, Instagram, make its key.",
+  "match": 0.82
  },
  {
   "id": "ed2-estate",
@@ -91,9 +91,9 @@
  },
  {
   "id": "ed2-pulse",
-  "say": "4,818 commits since Monday 23 November; the busiest day was Sunday.",
-  "heard": "4,880 commits since Monday, 23rd November. The busiest day was Sunday.",
-  "match": 0.82
+  "say": "Four thousand, eight hundred and eighteen commits since Monday 23 November; the busiest day was Sunday.",
+  "heard": "4,818 commits since Monday the 23rd November. The busiest day was Sunday.",
+  "match": 0.64
  },
  {
   "id": "ed2-clocks",
