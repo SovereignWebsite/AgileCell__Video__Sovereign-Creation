@@ -1,6 +1,6 @@
 {
  "id": "sovereign-creation",
- "version": "v0.7",
+ "version": "v0.8",
  "title": "Yours to keep",
  "theme": "ink",
  "format": {
@@ -17,7 +17,7 @@
   "speed": 1.1
  },
  "from": {
-  "what": "Treatment v2.1 (Dinis Cruz's review of v0.6; cl-1.writer's lines with cl-1.critic's fixes)",
+  "what": "v0.7 and its round (cl-1.creative-director's note; treatment v2.2)",
   "page": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/treatment.md"
  },
  "brand": "Sovereign Website",
@@ -160,11 +160,11 @@
    "component": "sc-fork",
    "span": [
     0,
-    8.9
+    11.5
    ],
-   "seconds": 8.92,
+   "seconds": 11.57,
    "title": "Yours to keep",
-   "narration": "So you can take it anywhere. Copy the folder to your own GitHub account, called forking, and the work and its whole history come with you.",
+   "narration": "So you can take it anywhere. Copy the folder to your own GitHub account; that is called forking, and the work and its whole history come with you.",
    "sources": [
     {
      "claim": "FORKING.md: your fork, its history and its address are yours; RELEASES.md: the film is a release.",
@@ -176,7 +176,7 @@
    "source_line": "the cells' own repositories",
    "on_screen": "Yours to fork",
    "lead": 0.25,
-   "tail": 0.7,
+   "tail": 2.7,
    "audio": "audio/05-fork.mp3"
   },
   {

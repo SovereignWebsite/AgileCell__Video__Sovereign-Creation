@@ -553,6 +553,60 @@ export const DATA = {
     "utc": "2026-11-30T01:38:17Z",
     "who": "cl-1.design",
     "what": "Design: kit review round 2, reword the lights note"
+   },
+   {
+    "sha": "0ec36ae",
+    "utc": "2026-11-30T01:40:42Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.7: the value proposition first; every object from the shared kit (v0.4); retimed to the voice"
+   },
+   {
+    "sha": "05818e9",
+    "utc": "2026-11-30T01:41:22Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "The watch page plays v0.7; frames every third review frame"
+   },
+   {
+    "sha": "5de90fb",
+    "utc": "2026-11-30T01:43:21Z",
+    "who": "cl-1.design",
+    "what": "Design round 4 on the v0.7 frames"
+   },
+   {
+    "sha": "417e2ac",
+    "utc": "2026-11-30T01:43:31Z",
+    "who": "cl-1.critic",
+    "what": "Critic round on v0.7: stills, motion and sound, picture against words"
+   },
+   {
+    "sha": "3616f04",
+    "utc": "2026-11-30T01:44:06Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.8 in build: treatment v2.2 (\"that is called forking\"), the fork line re-voiced; the v0.7 round under way"
+   },
+   {
+    "sha": "11c38cc",
+    "utc": "2026-11-30T01:44:48Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge pr/22: v0.7 review"
+   },
+   {
+    "sha": "d22db46",
+    "utc": "2026-11-30T01:44:49Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge pr/23: v0.7 review"
+   },
+   {
+    "sha": "4dbd1ca",
+    "utc": "2026-11-30T01:45:37Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.8: the fork scene gets 2 s of hold (11.5 s; the critic: the fastest, busiest scene)"
+   },
+   {
+    "sha": "178e340",
+    "utc": "2026-11-30T01:48:06Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.8 scenes and kit v0.5: the cover fixes (one verified mark, no stray box, cell.json readable, headline lower), the rented stack at \"no servers to rent\", calmer fork with \"your copy\", named lights, one credit line"
    }
   ],
   "keys": [

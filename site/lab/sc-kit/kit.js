@@ -69,15 +69,16 @@ function groundShadow(ctx, cx, cy, rx, ry, a) { // soft shape on the ground unde
 }
 
 // ---------------------------------------------------------------------------------------------------------------- folder
-/** drawFolder(ctx, {x, y, w, h, label, sheets, open, signed, tone, alpha, detail, note, plate, lines}): x, y = centre of the body; the
+/** drawFolder(ctx, {x, y, w, h, label, sheets, open, signed, tone, alpha, detail, note, plate, lines, seal}): x, y = centre of the body; the
  *  lines (optional array of strings) are the first lines of the file, drawn 20 px mono on the front sheet (decorative texture).
- *  plate (optional, 24 px mono) is text on the front's label plate, e.g. '61 commits'. The tab (40 px) sits above it, so the whole object is w by h + 40. Use w >= 320 when it is the subject.
+ *  seal 'front' | 'tab' | 'both' ('front'): where the one circled mint tick goes when signed (the thin seam on the tab stays; 'tab' is the rosette).
+ *  plate (optional, 24 px mono; no plate is drawn unless a string is given) is text on the front's label plate, e.g. '61 commits'. The tab (40 px) sits above it, so the whole object is w by h + 40. Use w >= 320 when it is the subject.
  *  tone: 'main' | 'copy' (cooler, translucent, outline white 60%, dashed along the tab only, same sheets and names)
  *  | 'nohome' (dashed outline throughout; `note` is an optional pill below). detail 'low' for small sizes (about 120 px):
  *  two sheets, no grain, no text. Light comes from the top left in every object: highlights on the top and left edges,
  *  shadows fall to the bottom right. Returns the bounds {left, right, top, bottom, tabRight}. */
 export function drawFolder(ctx, o) {
-  const { x, y, w, h, label = '', sheets = [], open = 0, signed = false, tone = 'main', alpha = 1, detail = 'full', note = '', plate = '', lines = [] } = o;
+  const { x, y, w, h, label = '', sheets = [], open = 0, signed = false, tone = 'main', alpha = 1, detail = 'full', note = '', plate = '', lines = [], seal = 'front' } = o, noPlate = !o.plate; // a plate appears only when a string is given
   const copy = tone === 'copy', nohome = tone === 'nohome', low = detail === 'low', op = clamp(open), fa = copy ? 0.9 : nohome ? 0.94 : 1, ffa = copy ? 1 : fa;
   const L = Math.round(x - w / 2), R = L + w, T = Math.round(y - h / 2), B = T + h, fs = 24, tabH = low ? clamp(Math.round(h * 0.15), 9, 14) : 40, bw = low ? 4 : 8;
   const inkA = copy ? 0.6 : 0.85, ink = copy ? 'rgba(255,255,255,0.6)' : nohome ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.85)';
@@ -144,6 +145,7 @@ export function drawFolder(ctx, o) {
   const sideR = ctx.createLinearGradient(fR, 0, fR - 26, 0); sideR.addColorStop(0, 'rgba(4,10,26,0.3)'); sideR.addColorStop(1, 'rgba(4,10,26,0)'); ctx.fillStyle = sideR; ctx.fillRect(fR - 26, frontTop, 26 + fx, B - frontTop);
   const sideL = ctx.createLinearGradient(fL, 0, fL + 14, 0); sideL.addColorStop(0, 'rgba(255,255,255,0.07)'); sideL.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = sideL; ctx.fillRect(fL - fx, frontTop, 14 + fx, B - frontTop);
   const fh = B - frontTop;
+  if (low && signed && seal !== 'tab') { const sr = clamp(Math.round(w * 0.06), 6, 9), sx = fR - sr - 6, sy = B - sr - 6; ctx.fillStyle = 'rgba(134,201,166,0.2)'; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 7); ctx.fill(); ctx.strokeStyle = C.mint; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, sr - 0.5, 0, 7); ctx.stroke(); ctx.lineWidth = 1.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sx - sr * 0.4, sy + 0.5); ctx.lineTo(sx - sr * 0.1, sy + sr * 0.35); ctx.lineTo(sx + sr * 0.45, sy - sr * 0.3); ctx.stroke(); }
   if (!low && fh > 60) { // quiet front detail: a second highlight band, a stitched seam, a plate (text if `plate` is given)
     const band = ctx.createLinearGradient(0, frontTop + 14, 0, frontTop + 44); band.addColorStop(0, 'rgba(255,255,255,0)'); band.addColorStop(0.45, 'rgba(255,255,255,0.055)'); band.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = band; ctx.fillRect(fL - fx, frontTop + 14, fR - fL + 2 * fx, 30);
@@ -151,12 +153,13 @@ export function drawFolder(ctx, o) {
     ctx.strokeStyle = 'rgba(255,255,255,0.24)'; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(fL + 16, frontTop + 13.5); ctx.lineTo(fR - 16, frontTop + 13.5); ctx.stroke(); ctx.setLineDash([]);
     const cr = frontTop + Math.round(fh * 0.34); const cg = ctx.createLinearGradient(0, cr - 6, 0, cr + 14); cg.addColorStop(0, 'rgba(255,255,255,0)'); cg.addColorStop(0.3, 'rgba(255,255,255,0.1)'); cg.addColorStop(0.36, 'rgba(4,10,26,0.2)'); cg.addColorStop(1, 'rgba(4,10,26,0)'); ctx.fillStyle = cg; ctx.fillRect(fL - fx, cr - 6, fR - fL + 2 * fx, 20); // crease across the top third
     const has = !!plate; ctx.font = `500 24px ${MONO}`;
-    const ph = has ? 46 : clamp(Math.round(fh * 0.12), 16, 22), pw = has ? Math.round(ctx.measureText(plate).width + 40) : Math.round(w * 0.15), px = fL + 22, py = B - ph - 22;
+    if (!noPlate) { const ph = has ? 46 : clamp(Math.round(fh * 0.12), 16, 22), pw = has ? Math.round(ctx.measureText(plate).width + 40) : Math.round(w * 0.15), px = fL + 22, py = B - ph - 22;
     ctx.fillStyle = 'rgba(4,10,26,0.3)'; roundRect(ctx, px, py, pw, ph, has ? 7 : 4); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 1; roundRect(ctx, px + 0.5, py + 0.5, pw - 1, ph - 1, has ? 7 : 4); ctx.stroke();
     if (has) text(ctx, plate, px + 20, py + ph / 2 + 1, 24, 'rgba(255,255,255,0.85)', { mono: 1, w: 500 });
     else for (let i = 0; i < 3; i++) { ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fillRect(px + 8, py + 4 + i * Math.max(4, (ph - 8) / 3), pw * (i === 2 ? 0.4 : 0.7), 2); ctx.fillStyle = 'rgba(4,10,26,0.3)'; ctx.fillRect(px + 8, py + 6 + i * Math.max(4, (ph - 8) / 3), pw * (i === 2 ? 0.4 : 0.7), 1); } // decorative texture
-    if (signed) { const sx = fR - 40, sy = B - 42; ctx.fillStyle = 'rgba(134,201,166,0.16)'; ctx.beginPath(); ctx.arc(sx, sy, 14, 0, 7); ctx.fill(); ctx.strokeStyle = C.mint; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, 13, 0, 7); ctx.stroke(); ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(sx - 5, sy + 0.5); ctx.lineTo(sx - 1.5, sy + 4.5); ctx.lineTo(sx + 5.5, sy - 4); ctx.stroke(); }
+    }
+    if (signed && seal !== 'tab') { const sx = fR - 40, sy = B - 42; ctx.fillStyle = 'rgba(134,201,166,0.16)'; ctx.beginPath(); ctx.arc(sx, sy, 14, 0, 7); ctx.fill(); ctx.strokeStyle = C.mint; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, 13, 0, 7); ctx.stroke(); ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(sx - 5, sy + 0.5); ctx.lineTo(sx - 1.5, sy + 4.5); ctx.lineTo(sx + 5.5, sy - 4); ctx.stroke(); }
     ctx.strokeStyle = 'rgba(4,10,26,0.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(fL + 14, B - 9.5); ctx.lineTo(fR - 14, B - 9.5); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.moveTo(fL + 14, B - 8.5); ctx.lineTo(fR - 14, B - 8.5); ctx.stroke();
   }
@@ -179,11 +182,13 @@ export function drawFolder(ctx, o) {
   // ---- signed: a thin mint seam along the tab and a mint seal hanging on the tab corner
   if (signed) {
     ctx.strokeStyle = C.mint; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tx0 + tabH + 4, T - tabH + 6); ctx.lineTo(tabR - 4, T - tabH + 6); ctx.stroke();
+    if (seal !== 'front') {
     const r = low ? clamp(Math.round(w * 0.075), 7, 15) : 15, cx = tabR + (low ? 2 : 6), cy = T - tabH + (low ? 2 : 6);
     if (!low) { ctx.fillStyle = C.mint; ctx.beginPath(); ctx.moveTo(cx - 9, cy + 8); ctx.lineTo(cx - 12, cy + 27); ctx.lineTo(cx - 6, cy + 22); ctx.lineTo(cx - 1, cy + 27); ctx.lineTo(cx + 1, cy + 10); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(15,30,61,0.6)'; ctx.lineWidth = 1; ctx.stroke(); }
     ctx.fillStyle = '#12304a'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(134,201,166,0.28)'; ctx.fill();
     ctx.strokeStyle = C.mint; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, r - 1, 0, 7); ctx.stroke();
     ctx.lineWidth = low ? 1.5 : 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(cx - r * 0.42, cy + 0.5); ctx.lineTo(cx - r * 0.1, cy + r * 0.36); ctx.lineTo(cx + r * 0.48, cy - r * 0.34); ctx.stroke();
+    }
   }
   ctx.restore();
   return { left: L, right: R, top: T - tabH, bottom: B, tabRight: tabR + tabH };
@@ -434,5 +439,52 @@ export function drawGate(ctx, o) {
     ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.beginPath(); ctx.arc(lx - 4, ly - 4, 2.6, 0, 7); ctx.fill();
   }
   if (who) { ctx.font = `500 24px ${MONO}`; const nw = Math.round(ctx.measureText(who).width + 32), nx = Math.round(x - nw / 2), ny = B + 30; roundRect(ctx, nx, ny, nw, 40, 20); ctx.fillStyle = 'rgba(8,16,36,0.94)'; ctx.fill(); ctx.strokeStyle = C.outline; ctx.lineWidth = 2; ctx.stroke(); text(ctx, who, nx + 16, ny + 21, 24, '#ffffff', { mono: 1, w: 500 }); }
+  ctx.restore(); return { left: L, right: R, top: T, bottom: B };
+}
+
+// ---------------------------------------------------------------------------------------------------------------- rented things
+/** drawRented(ctx, {x, y, w, kind, fade, alpha}): the things a sovereign website does NOT need, in the 'fade' tone (#6f7c99,
+ *  shapes only: no words, no logos). x, y = centre, w = width; kind 'server' (rack unit, h = 0.34 w), 'database' (cylinder,
+ *  h = 1.05 w), 'invoice' (paper bill, h = 1.3 w) or 'dashboard' (admin window with a chart, h = 0.72 w). fade 0..1 dissolves it:
+ *  alpha down, a slight drift downward and the shape sinking towards the ground. Same material and top-left light as the rest. */
+export function drawRented(ctx, o) {
+  const { x, y: y0, w, kind = 'server', fade = 0, alpha = 1 } = o, f = clamp(fade), y = y0 + f * 0.12 * w, FD = '#6f7c99', FD2 = '#4a5775', FD3 = '#343f5a', EDGE = 'rgba(160,172,196,0.9)';
+  const h = { server: w * 0.34, database: w * 1.05, invoice: w * 1.3, dashboard: w * 0.72 }[kind] || w * 0.5, L = Math.round(x - w / 2), T = Math.round(y - h / 2), R = L + w, B = T + h;
+  ctx.save(); ctx.globalAlpha = alpha * (1 - f) * (1 - f * 0.3);
+  groundShadow(ctx, x + w * 0.05, B + 6, w * 0.6, Math.max(6, w * 0.07), 0.5);
+  const body = (a, b) => { const g = ctx.createLinearGradient(0, a, 0, b); g.addColorStop(0, '#62708f'); g.addColorStop(0.5, FD2); g.addColorStop(1, FD3); return g; };
+  const edge = (lw = 2) => { ctx.strokeStyle = EDGE; ctx.lineWidth = lw; };
+  if (kind === 'server') {
+    roundRect(ctx, L + 8, T, w - 16, h, 6); ctx.fillStyle = body(T, B); ctx.fill();
+    for (const ex of [L, R - 9]) { roundRect(ctx, ex, T - 1, 9, h + 2, 3); ctx.fillStyle = FD2; ctx.fill(); edge(1.5); ctx.stroke(); ctx.fillStyle = FD3; ctx.beginPath(); ctx.arc(ex + 4.5, T + h * 0.3, 1.8, 0, 7); ctx.arc(ex + 4.5, T + h * 0.7, 1.8, 0, 7); ctx.fill(); }
+    const bw = (w - 16) * 0.5 / 4;
+    for (let i = 0; i < 4; i++) { const bx = L + 16 + i * (bw + 3), by = T + h * 0.2; roundRect(ctx, bx, by, bw, h * 0.6, 2); ctx.fillStyle = FD3; ctx.fill(); ctx.strokeStyle = 'rgba(160,172,196,0.55)'; ctx.lineWidth = 1; ctx.stroke(); ctx.fillStyle = 'rgba(160,172,196,0.5)'; ctx.fillRect(bx + bw * 0.25, by + h * 0.6 - 5, bw * 0.5, 2); }
+    for (let i = 0; i < 3; i++) { const lx = R - 20 - i * 12, ly = T + h * 0.3; ctx.fillStyle = FD3; ctx.beginPath(); ctx.arc(lx, ly, 3.2, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(160,172,196,0.6)'; ctx.lineWidth = 1; ctx.stroke(); } // unlit
+    for (let i = 0; i < 5; i++) { ctx.fillStyle = 'rgba(4,10,26,0.35)'; ctx.fillRect(L + 16 + (w - 16) * 0.56 + i * 4, T + h * 0.5, 2, h * 0.3); }
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L + 12, T + 3.5); ctx.lineTo(R - 12, T + 3.5); ctx.stroke(); edge(); roundRect(ctx, L + 9, T + 1, w - 18, h - 2, 6); ctx.stroke();
+  } else if (kind === 'database') {
+    const rx = w / 2 - 2, ry = Math.max(6, w * 0.14), cx = x;
+    const path = () => { ctx.beginPath(); ctx.moveTo(cx - rx, T + ry); ctx.lineTo(cx - rx, B - ry); ctx.ellipse(cx, B - ry, rx, ry, 0, Math.PI, 0, true); ctx.lineTo(cx + rx, T + ry); ctx.ellipse(cx, T + ry, rx, ry, 0, 0, Math.PI, true); ctx.closePath(); };
+    const g = ctx.createLinearGradient(cx - rx, 0, cx + rx, 0); g.addColorStop(0, '#6d7b9a'); g.addColorStop(0.35, FD2); g.addColorStop(1, FD3); path(); ctx.fillStyle = g; ctx.fill();
+    for (const k of [0.36, 0.68]) { ctx.strokeStyle = 'rgba(4,10,26,0.45)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, T + ry + (h - 2 * ry) * k, rx, ry, 0, 0, Math.PI); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(cx, T + ry + (h - 2 * ry) * k + 2, rx, ry, 0, 0.1, Math.PI - 0.1); ctx.stroke(); }
+    const lid = ctx.createLinearGradient(0, T, 0, T + 2 * ry); lid.addColorStop(0, '#7c8aa9'); lid.addColorStop(1, '#5a6786'); ctx.fillStyle = lid; ctx.beginPath(); ctx.ellipse(cx, T + ry, rx, ry, 0, 0, 7); ctx.fill();
+    edge(); path(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(cx, T + ry, rx, ry, 0, 0, 7); ctx.stroke();
+  } else if (kind === 'invoice') {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-0.035); const pl = -w / 2, pt = -h / 2;
+    ctx.shadowColor = 'rgba(4,10,26,0.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2;
+    const g = ctx.createLinearGradient(0, pt, 0, pt + h); g.addColorStop(0, '#9ba5bb'); g.addColorStop(1, '#78839c'); roundRect(ctx, pl, pt, w, h, 3); ctx.fillStyle = g; ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.fillStyle = 'rgba(52,63,90,0.75)'; roundRect(ctx, pl + w * 0.1, pt + h * 0.08, w * 0.36, h * 0.045, 2); ctx.fill(); ctx.fillStyle = 'rgba(52,63,90,0.4)'; ctx.fillRect(pl + w * 0.1, pt + h * 0.17, w * 0.8, 1);
+    for (let i = 0; i < 5; i++) { ctx.fillStyle = 'rgba(52,63,90,0.45)'; roundRect(ctx, pl + w * 0.1, pt + h * (0.22 + i * 0.085), w * (i % 2 ? 0.55 : 0.7), h * 0.03, 1.5); ctx.fill(); ctx.fillRect(pl + w * 0.78, pt + h * (0.22 + i * 0.085), w * 0.12, h * 0.03); }
+    ctx.strokeStyle = 'rgba(52,63,90,0.8)'; ctx.lineWidth = 2; roundRect(ctx, pl + w * 0.5, pt + h * 0.7, w * 0.4, h * 0.14, 3); ctx.stroke(); ctx.fillStyle = 'rgba(52,63,90,0.6)'; ctx.fillRect(pl + w * 0.56, pt + h * 0.765, w * 0.28, h * 0.03);
+    ctx.fillStyle = FD3; ctx.beginPath(); ctx.moveTo(pl + w, pt + h - w * 0.18); ctx.lineTo(pl + w - w * 0.18, pt + h); ctx.lineTo(pl + w, pt + h); ctx.fill();
+    ctx.strokeStyle = EDGE; ctx.lineWidth = 2; roundRect(ctx, pl + 1, pt + 1, w - 2, h - 2, 3); ctx.stroke(); ctx.restore();
+  } else if (kind === 'dashboard') {
+    roundRect(ctx, L, T, w, h, 7); ctx.fillStyle = body(T, B); ctx.fill();
+    ctx.fillStyle = 'rgba(4,10,26,0.3)'; ctx.fillRect(L + 2, T + 2, w - 4, h * 0.14); ctx.fillStyle = 'rgba(160,172,196,0.55)'; roundRect(ctx, L + 10, T + h * 0.055, w * 0.25, h * 0.04, 2); ctx.fill();
+    const nx = L + 8, ny = T + h * 0.2; for (let i = 0; i < 4; i++) { ctx.fillStyle = 'rgba(160,172,196,0.4)'; roundRect(ctx, nx, ny + i * h * 0.17, w * 0.18, h * 0.07, 2); ctx.fill(); }
+    const cx0 = L + w * 0.3, cy0 = T + h * 0.22, cw = w * 0.62, ch = h * 0.62; ctx.strokeStyle = 'rgba(160,172,196,0.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx0, cy0); ctx.lineTo(cx0, cy0 + ch); ctx.lineTo(cx0 + cw, cy0 + ch); ctx.stroke();
+    [0.35, 0.55, 0.45, 0.8, 0.65].forEach((v, i) => { ctx.fillStyle = 'rgba(160,172,196,0.55)'; ctx.fillRect(Math.round(cx0 + 6 + i * cw * 0.18), Math.round(cy0 + ch - ch * v), Math.round(cw * 0.1), Math.round(ch * v)); });
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L + 10, T + 3.5); ctx.lineTo(R - 10, T + 3.5); ctx.stroke(); edge(); roundRect(ctx, L + 1, T + 1, w - 2, h - 2, 7); ctx.stroke();
+  }
   ctx.restore(); return { left: L, right: R, top: T, bottom: B };
 }

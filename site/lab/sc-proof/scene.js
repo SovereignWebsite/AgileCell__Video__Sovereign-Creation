@@ -35,7 +35,7 @@ const idOf = (a) => a.split('@')[0];
 const AG = ['ssc.conductor@SSC-May27.mondweep', 'maestro.b@account-b.dinis'].map((id) => S.keys.find((k) => k.agent === id));
 
 // the voice-length scene (12.6 s) plays the 18 s story through this map: [real t, story t]
-const MAP = [[0, 0], [4.6, 4.9], [6.7, 10.0], [7.6, 11.0], [8.2, 11.0], [10.6, 14.4], [12.6, 15.5]];
+const MAP = [[0, 0], [4.6, 4.9], [6.4, 10.0], [7.0, 11.0], [9.0, 11.0], [9.4, 12.2], [10.6, 14.4], [12.6, 15.5]];
 const warp = (t) => { if (t <= 0) return 0; for (let i = 1; i < MAP.length; i++) if (t <= MAP[i][0]) { const [a, b] = MAP[i - 1], [c, d] = MAP[i]; return b + (d - b) * (t - a) / (c - a); } return MAP[MAP.length - 1][1]; };
 
 export async function create({ canvas, THREE, reduced }) {
@@ -111,7 +111,7 @@ export async function create({ canvas, THREE, reduced }) {
   function drawA(t, lay, k) {
     const a = 1 - sstep(ramp(t, 3.8, 4.8)); if (a <= 0) return;
     const f = lay.folder, fl = lay.film;
-    const ep = eo(ramp(t, 0.9, 2.2)), fp = ramp(t, 0.1, 1.0);
+    const ep = eo(ramp(t, 0.0, 0.35)), fp = ramp(t, 0.0, 0.25);
     g.save(); g.globalAlpha = a;
     const cf = sstep(ramp(t, 2.4, 3.0)); bg2.clearRect(0, 0, 480, 560);
     if (IMG[0]) { bg2.globalAlpha = 1 - cf; bg2.drawImage(IMG[0], 0, 0, 480, 560); }
@@ -119,11 +119,11 @@ export async function create({ canvas, THREE, reduced }) {
     if (ep > 0) { const sc = lerp(0.35, 1, ep), cx = fl.x, cy = lerp(f.y, fl.y, ep);
       K.drawFilmFrame(g, { x: cx, y: cy, w: fl.w * sc, h: fl.h * sc, image: blend, alpha: clamp(ep * 2) }); }
     K.drawFolder(g, { x: f.x, y: f.y, w: f.w, h: f.h, label: 'SSC-Folk-Heritage', sheets: ['', ''], open: ep * 0.55, signed: true, tone: 'main', alpha: fp });
-    const lp = ramp(t, 0.7, 1.7);
+    const lp = ramp(t, 0.15, 0.5);
     if (lp > 0) { g.save(); g.globalAlpha *= lp; txt(REPO, lay.flabel.x, lay.flabel.y, 26, WHITE, { mono: true, align: 'center' }); g.restore(); }
     const cp = ramp(t, 2.6, 3.4);
     if (cp > 0) { g.save(); g.globalAlpha *= cp; const cy = fl.y + fl.h / 2 + 36;
-      txt('Frame from', lay.credit.x, cy, 26, SOFT, { align: 'center' }); txt(REPO, lay.credit.x, cy + 34, 24, SOFT, { mono: true, align: 'center' }); g.restore(); }
+      txt('frame from the SSC folk heritage film', lay.credit.x, cy, 24, SOFT, { align: 'center' }); g.restore(); }
     const sp = ramp(t, 2.6, 3.4);
     if (sp > 0) { g.save(); g.globalAlpha *= clamp(sp * 6); txt(`${SECS} s`, lay.secs.x, lay.secs.y, 36, WHITE, { w: 700 }); g.restore(); }
     g.restore();
