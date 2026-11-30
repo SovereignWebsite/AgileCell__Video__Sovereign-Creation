@@ -1,8 +1,8 @@
 [
  {
   "id": "ed2-cover",
-  "say": "Here is what waits on you today, read from public GitHub at four fifty-one this morning, then the estate behind it.",
-  "heard": "Here is what waits on you today. Read from public GitHub at 4.51 this morning. Then the estate behind it."
+  "say": "Here is what waits on you today, read from public GitHub at fourteen nineteen, then the estate behind it.",
+  "heard": "Here is what waits on you today. Read from public GitHub at 1419. Then the estate behind it?"
  },
  {
   "id": "ed2-asks-1",
@@ -28,5 +28,15 @@
   "id": "ed2-estate",
   "say": "Behind them: 11 accounts, 75 agents, 73 sessions, 16 cells, 159 repositories and 8 written schedules.",
   "heard": "Behind them, 11 accounts, 75 agents, 73 sessions, 16 cells, 159 repositories, and 8 written schedules."
+ },
+ {
+  "id": "ed2-films",
+  "say": "The cells list 11 films in 60 versions.",
+  "heard": "The cells list 11 films in 60 versions."
+ },
+ {
+  "id": "ed2-pulse",
+  "say": "Four thousand, nine hundred and eight commits since Monday 23 November; the busiest day was Sunday.",
+  "heard": "4,908 commits since Monday, 23rd November. The busiest day was Sunday."
  }
 ]

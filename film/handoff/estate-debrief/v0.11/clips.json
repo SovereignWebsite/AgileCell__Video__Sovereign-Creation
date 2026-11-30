@@ -4,7 +4,7 @@
   "audio": "audio/01-ed2-cover.mp3",
   "lead": 0.25,
   "tail": 0.7,
-  "seconds": 7.53
+  "seconds": 8.11
  },
  {
   "id": "ed2-asks-1",
@@ -40,5 +40,19 @@
   "lead": 0.25,
   "tail": 0.7,
   "seconds": 10.67
+ },
+ {
+  "id": "ed2-films",
+  "audio": "audio/14-ed2-films.mp3",
+  "lead": 0.25,
+  "tail": 0.7,
+  "seconds": 4.27
+ },
+ {
+  "id": "ed2-pulse",
+  "audio": "audio/15-ed2-pulse.mp3",
+  "lead": 0.25,
+  "tail": 0.7,
+  "seconds": 8.03
  }
 ]
