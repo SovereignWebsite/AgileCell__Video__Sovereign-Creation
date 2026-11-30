@@ -1,7 +1,22 @@
 [
  {
+  "id": "ed2-asks-1",
+  "say": "Ask 1: Account B's draft behaviour policies. 3 choices. Held until you answer: no policy for account B's agents is enforced.",
+  "heard": "Ask 1. Account B's Draft Behavior Policies. Three choices. Held until you answer? No policy for Account B's agents is enforced."
+ },
+ {
+  "id": "ed2-asks-2",
+  "say": "Ask 2: Newsreel version 0.4 and version 0.5, and five questions. 2 choices. Held until you answer: the next newsreel version and any public cut; nothing is published.",
+  "heard": "Ask 2. Newsreel version 0.4 and version 0.5. And 5 questions. Two choices. Held until you answer. The next newsreel version and any public cut. Nothing is published."
+ },
+ {
+  "id": "ed2-asks-3",
+  "say": "Ask 3: ABP film treatment version 0.3: five open questions. 2 choices. C L 3 productions A B P recommends: Keep both agent numbers, with their scopes. Held until you answer: the ABP film build.",
+  "heard": "Ask 3. ABP Film Treatment, version 0.3. 5 open questions. 2 choices. CL3 Productions. ABP recommends. Keep both agent numbers with their scopes. Held until you answer the ABP Film Build."
+ },
+ {
   "id": "ed2-estate",
-  "say": "Every ask has its detail on the debrief page. Behind them: 11 accounts, 75 agents, 16 cells and 159 repositories. Agents name 73 sessions; 44 say they are active. 8 schedules are written down.",
-  "heard": "Every ask has its detail on the debrief page. Behind them, 11 accounts, 75 agents, 16 cells, and 159 repositories. Agents named 73 sessions. 44 say they are active. Eight schedules are written down."
+  "say": "Behind them: 11 accounts, 75 agents, 73 sessions, 16 cells, 159 repositories and 8 written schedules.",
+  "heard": "Behind them, 11 accounts, 75 agents, 73 sessions, 16 cells, 159 repositories, and 8 written schedules."
  }
 ]
