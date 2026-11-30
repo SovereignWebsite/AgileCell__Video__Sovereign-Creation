@@ -87,7 +87,7 @@
   },
   {
    "id": "B13",
-   "column": "todo",
+   "column": "done",
    "what": "A vault for working media (clips, voice, renders)",
    "owner": "cl-1.productions.sovereign-creation"
   },

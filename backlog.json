@@ -115,9 +115,9 @@
    "id": "B13",
    "title": "A vault for working media (clips, voice, renders)",
    "owner": "cl-1.productions.sovereign-creation",
-   "status": "to-do",
+   "status": "done",
    "done_when": "Vault made and its place in now.md; no vault key in git",
-   "note": "Unblocked: account A's way (sgit with the proxy-injected token, key sealed to cl-1.maestro). Made when the first render exists."
+   "note": "Vault vnlsfwse (dev.send.sgraph.ai); key sealed to cl-1.maestro; renders of v0.5 and v0.6 in it."
   },
   {
    "id": "B14",
