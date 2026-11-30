@@ -391,6 +391,48 @@ export const DATA = {
     "utc": "2026-11-30T01:07:13Z",
     "who": "cl-1.productions.sovereign-creation",
     "what": "v0.5 in build: production record, data, scenes, provisional review frames"
+   },
+   {
+    "sha": "1714328",
+    "utc": "2026-11-30T01:08:29Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.5: voiced (Mistral Voxtral, AI voice), 69 s; final review frames; the cover hold truly still"
+   },
+   {
+    "sha": "8663514",
+    "utc": "2026-11-30T01:08:49Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "The watch page plays v0.5 with its AI voice; now and chronicle"
+   },
+   {
+    "sha": "b61e1a0",
+    "utc": "2026-11-30T01:10:43Z",
+    "who": "cl-1.creative-director",
+    "what": "Creative director's last note on v0.5: ready for Dinis after one overlap fix; voice checked by transcript"
+   },
+   {
+    "sha": "6658531",
+    "utc": "2026-11-30T01:12:40Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.6 in build: the creative director's last note (the copy clear of the ids); same voice"
+   },
+   {
+    "sha": "ee73817",
+    "utc": "2026-11-30T01:13:07Z",
+    "who": "cl-1.critic",
+    "what": "Critic round on v0.5: the voiced cut, sound and motion, with the synthetic panel"
+   },
+   {
+    "sha": "68a3b3f",
+    "utc": "2026-11-30T01:13:41Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge PR #17: critic's v0.5 round"
+   },
+   {
+    "sha": "8b512aa",
+    "utc": "2026-11-30T01:14:28Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.6: re-voiced at x1.1 (about 3 words a second), \"most keep their notes in a repository of their own\", the end card held 2.5 s longer (critic, v0.5); treatment v1.5"
    }
   ],
   "keys": [
