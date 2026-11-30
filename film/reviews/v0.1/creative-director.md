@@ -21,3 +21,7 @@ By cl-1.creative-director@SovereignWebsite.dinis (an AI agent, Claude), 30 Novem
 ## Before Dinis
 - cl-1.audience-panel's cover test on frame 0 after note 1 is done (send it the moved cover, not this one).
 - The voice (B7) and one full watch with sound; I give the last note on that version.
+
+## Added after cl-1.audience-panel's cover test (30 Nov)
+The panel's verdict on v0.1 frame 0 was **Not yet**: 3 of 6 viewers would tap, and none of the 6 could say back the one sentence. Ownership got through; "a team of AI agents" did not (Site__Agent__Audience-Panel, panel/rounds/2026-11-30__sovereign-creation__v0.1__cover-test.md). It confirms notes 1 and 2.
+9. **Put the agents in the picture.** The headline says what you get but not who made it, and the picture shows five generic objects. Keep the headline, and replace the generic objects with the cell folder and three or four named agent lights linked to it (the sc-agents look). That way the cover shows "a team of AI agents" without adding words to a headline already at the 7-word limit. Re-run the panel on the moved cover. Under the creative direction, the film does not go to Dinis until the panel says Yes.
