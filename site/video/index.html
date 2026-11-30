@@ -78,9 +78,19 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 .frames{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.5rem}
 .frames img{width:100%;height:auto;border-radius:4px;display:block}
 .transcript li{margin:.8rem 0}.transcript p{margin:.2rem 0}
+.gestures{font-size:.9rem;margin:.4rem .2rem 0}
+.stage{position:relative;touch-action:manipulation}
+.stage:fullscreen,.stage:-webkit-full-screen{touch-action:none}
+.stage.full-view{position:fixed;inset:0;z-index:1000;border-radius:0;touch-action:none;background:#05070b}
+.stage.full-view canvas{max-height:100vh;max-height:100dvh;width:auto;max-width:100vw}
+html.film-full,html.film-full body{overflow:hidden}
+.touch-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);min-width:88px;height:88px;padding:0 18px;border-radius:44px;background:rgba(5,7,11,.66);color:#fff;font:600 40px/88px system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.touch-hint.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (prefers-reduced-motion:reduce){.touch-hint{transition:none}}
 /* end video page */
 </style>
 <script type="module" src="/player/player2.js"></script>
+<script type="module" src="/player/touch.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -124,9 +134,9 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 <button type="button" data-act="next">Next scene</button>
 <label class="vh" for="seek">Position in the film</label><input id="seek" type="range" min="0" max="79.3" step="0.1" value="0" data-role="seek">
 <output data-role="time" for="seek">0:00 / 1:19</output>
-<button type="button" data-act="format">Landscape 16:9</button>
 <button type="button" data-act="full">Full screen</button>
 </div>
+<p class="gestures">In full screen on a phone or tablet: double tap to play or pause, swipe right for the previous scene, swipe left for the next, swipe down to leave full screen.</p>
 <p data-role="status" role="status"></p>
 <div class="script" data-role="script" hidden></div>
 <div data-role="out"></div>

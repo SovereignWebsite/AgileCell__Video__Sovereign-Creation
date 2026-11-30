@@ -27,7 +27,7 @@ open(J("site/player/README.md"), "w").write(
     "SovereignWebsite/Site__Agent__Studio, branch `dev`, `site/productions/assets/player2.js`. `vendor/three-0.187.0/` is three.js r187 (MIT, `LICENSE.txt`), "
     "loaded only by the scene components. `sws-wordmark-navy.svg` is the Sovereign Website mark (CC BY 4.0, Dinis Cruz and the Sovereign Website project), "
     "copied unchanged from the Studio's `assets/brand/`.\n\nIt draws the film on the viewer's device from `/video/live/scenes.json` and the scenes in `/lab/<id>/scene.js` "
-    "(copied from `film/scenes/` by `tools/video_page.py`). No network calls beyond these files; no cookies, no tracking.\n")
+    "(copied from `film/scenes/` by `tools/video_page.py`). No network calls beyond these files; no cookies, no tracking.\n\n`touch.js` is this cell's own (not the Studio's): touch controls in full screen (double tap, swipes) and full screen on devices without the standard API, driving the player through its own buttons.\n")
 
 # the scenes and their data
 for s in sorted(os.listdir(J("film/scenes"))):
@@ -84,9 +84,9 @@ body = f'''<main id="main">
 <button type="button" data-act="next">Next scene</button>
 <label class="vh" for="seek">Position in the film</label><input id="seek" type="range" min="0" max="{total:.1f}" step="0.1" value="0" data-role="seek">
 <output data-role="time" for="seek">0:00 / {mmss}</output>
-<button type="button" data-act="format">Landscape 16:9</button>
 <button type="button" data-act="full">Full screen</button>
 </div>
+<p class="gestures">In full screen on a phone or tablet: double tap to play or pause, swipe right for the previous scene, swipe left for the next, swipe down to leave full screen.</p>
 <p data-role="status" role="status"></p>
 <div class="script" data-role="script" hidden></div>
 <div data-role="out"></div>
@@ -125,11 +125,22 @@ css = '''/* video page (tools/video_page.py) */
 .frames{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.5rem}
 .frames img{width:100%;height:auto;border-radius:4px;display:block}
 .transcript li{margin:.8rem 0}.transcript p{margin:.2rem 0}
+.gestures{font-size:.9rem;margin:.4rem .2rem 0}
+.stage{position:relative;touch-action:manipulation}
+.stage:fullscreen,.stage:-webkit-full-screen{touch-action:none}
+.stage.full-view{position:fixed;inset:0;z-index:1000;border-radius:0;touch-action:none;background:#05070b}
+.stage.full-view canvas{max-height:100vh;max-height:100dvh;width:auto;max-width:100vw}
+html.film-full,html.film-full body{overflow:hidden}
+.touch-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);min-width:88px;height:88px;padding:0 18px;border-radius:44px;background:rgba(5,7,11,.66);color:#fff;font:600 40px/88px system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.touch-hint.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (prefers-reduced-motion:reduce){.touch-hint{transition:none}}
 /* end video page */
 '''
 t = re.sub(r'/\* video page \(tools/video_page.py\) \*/.*?/\* end video page \*/\n', '', t, flags=re.S)
 t = t.replace("</style>", css + "</style>", 1)
 if '/player/player2.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/player2.js"></script>\n</head>', 1)
+if '/player/touch.js' not in t:
+    t = t.replace("</head>", '<script type="module" src="/player/touch.js"></script>\n</head>', 1)
 open(p, "w").write(t)
 print(f"site/video/index.html: {live} live ({mmss}), {len(live_frames)} frames; earlier: {', '.join(earlier) or 'none'}")
