@@ -59,13 +59,19 @@
    "date": "2026-11-30",
    "status": "review",
    "notes": "From the v0.7 round (panel Yes on the cover; creative director, critic, design): the cover with one verified mark, no stray box, cell.json readable, headline lower; the rented stack fading at \"There are no servers to rent\"; \"that is called forking\" and a calmer, longer fork scene with \"your copy\"; every light named; one credit line on the SSC frame; the strips in their own rows."
+  },
+  {
+   "version": "v0.9",
+   "date": "2026-11-30",
+   "status": "review",
+   "notes": "From the v0.8 round (design round 4, critic, panel, creative director): the rented things fully in view and labelled, held for the whole line; the cover picture balanced between headline and pill; the fork laid out lower with the address at full opacity; roles on the agent lights; no label overlaps in the agents scene; the fork voice slowed to x1.0; the commit count regenerated."
   }
  ],
  "summary": "How a team of AI agents makes real work in GitHub repositories that stay yours: drawn with WebGL in your browser.",
  "links": [],
  "pages": [],
  "owner_feedback": [],
- "status_note": "v0.8, 30 November 2026; not approved; nothing published.",
+ "status_note": "v0.9, 30 November 2026; not approved; nothing published.",
  "rules": "Every number from film/data.js; every claim in film/claims.md. Nothing published before Dinis Cruz approves the exact version.",
  "storyboard": "treatment.md",
  "format": "Vertical, 720 by 1280; the landscape cut follows from the same scenes."

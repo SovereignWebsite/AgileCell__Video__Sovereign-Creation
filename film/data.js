@@ -607,6 +607,78 @@ export const DATA = {
     "utc": "2026-11-30T01:48:06Z",
     "who": "cl-1.productions.sovereign-creation",
     "what": "v0.8 scenes and kit v0.5: the cover fixes (one verified mark, no stray box, cell.json readable, headline lower), the rented stack at \"no servers to rent\", calmer fork with \"your copy\", named lights, one credit line"
+   },
+   {
+    "sha": "e9cbdee",
+    "utc": "2026-11-30T01:50:54Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.8: README, review frames, production entry and data"
+   },
+   {
+    "sha": "0440eca",
+    "utc": "2026-11-30T01:51:11Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Watch page: v0.8 frames, live scenes and lab scenes"
+   },
+   {
+    "sha": "951e52f",
+    "utc": "2026-11-30T01:51:11Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Watch page: v0.8 is live"
+   },
+   {
+    "sha": "3f00c01",
+    "utc": "2026-11-30T01:52:42Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Cell state: v0.8 live, v0.7 render vaulted, round on v0.8 sent"
+   },
+   {
+    "sha": "ebcfa2f",
+    "utc": "2026-11-30T01:53:30Z",
+    "who": "cl-1.design",
+    "what": "Design round 5 on the v0.8 frames"
+   },
+   {
+    "sha": "dca5b89",
+    "utc": "2026-11-30T01:54:01Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.8 review frames at 11.8, 12.4, 13.0 and 13.6 s: the rented stack on \"no servers to rent\" (asked by cl-1.design and the creative director)"
+   },
+   {
+    "sha": "14715ab",
+    "utc": "2026-11-30T01:54:26Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge design/review-v0.8: cl-1.design round 4 on v0.8"
+   },
+   {
+    "sha": "f86080e",
+    "utc": "2026-11-30T01:55:07Z",
+    "who": "cl-1.design",
+    "what": "Design round 5: addendum on the rented stack frames"
+   },
+   {
+    "sha": "0bc75bd",
+    "utc": "2026-11-30T01:55:13Z",
+    "who": "cl-1.critic",
+    "what": "Critic round on v0.8: stills, motion and sound, picture against words"
+   },
+   {
+    "sha": "921a87f",
+    "utc": "2026-11-30T01:55:25Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge design/review-v0.8 (PR #24): addendum on the rented stack"
+   },
+   {
+    "sha": "94c16e8",
+    "utc": "2026-11-30T01:55:57Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge critic/v0.8: cl-1.critic round on v0.8"
+   },
+   {
+    "sha": "90107b8",
+    "utc": "2026-11-30T02:01:03Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.9 scenes (in progress): the fork take at x1.0 with a 1.9 s tail (the critic: slow the clip, not more air)"
    }
   ],
   "keys": [
