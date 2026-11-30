@@ -35,12 +35,14 @@ const seg = (t, a, b) => sstep((t - a) / (b - a));
 const LAY = {
   port: { DW: 720, DH: 1280, line: 896,
     head: { x: 360, y: [345, 427], size: 80, al: 'c', maxW: 608 },
-    c0: [279, 667.5, 430, 295], c1: [279, 667.5, 430, 295], mid: [285, 545, 430, 295], cw: 140, ch: 96, off: [302, 72], rest2: [300, 115],
+    c0: [279, 734.5, 430, 295], c1: [279, 734.5, 430, 295], mid: [285, 545, 430, 295], cw: 140, ch: 96, off: [302, 72], rest2: [300, 115],
+    rent: [['dashboard', 230, 190, 200, 10.5], ['server', 230, 470, 246, 10.6], ['invoice', 120, 585, 452, 10.7], ['database', 130, 585, 652, 10.8]],
     end: { f: [360, 233, 240, 110], head: [360, 347], sub: [360, 430, 36], addr: [[360, 535], [360, 577]], llms: [360, 645], src: [360, 705], split: true },
     cred: { f: [360, 225, 180, 100], title: [[360, 330], [360, 374]], ids: [90, 440, 54], voice: [360, 720], src: [[360, 770], [360, 806]], al: 'c', srcSplit: true } },
   land: { DW: 1280, DH: 720, line: 504,
     head: { x: 64, y: [185, 280], size: 76, al: 'l', maxW: 600 },
     c0: [880, 325, 410, 310], c1: [880, 325, 410, 310], mid: [640, 255, 410, 310], cw: 128, ch: 90, off: [270, 120], rest2: [290, 120],
+    rent: [['dashboard', 230, 245, 185, 10.5], ['server', 230, 1035, 430, 10.6], ['invoice', 120, 1035, 200, 10.7], ['database', 130, 245, 430, 10.8]],
     end: { f: [640, 130, 200, 100], head: [640, 300], sub: [640, 362, 36], addr: [[640, 414]], llms: [640, 452], src: [640, 488], split: false },
     cred: { f: [220, 290, 300, 170], title: [[440, 150]], ids: [470, 215, 50], voice: [440, 440], src: [[440, 485]], al: 'l', srcSplit: false } },
 };
@@ -88,13 +90,6 @@ export async function create({ canvas, THREE, reduced }) {
     const vg = ctx.createRadialGradient(DW / 2, DH / 2, Math.min(DW, DH) * 0.45, DW / 2, DH / 2, Math.max(DW, DH) * 0.75); vg.addColorStop(0, 'rgba(8,16,36,0)'); vg.addColorStop(1, 'rgba(8,16,36,0.5)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, DW, DH);
 
-    // ---- "no servers to rent": from 10.8 s the rented things stand round and behind the folder, then dissolve (11.6 to 13.2 s)
-    const rA = seg(t, 10.8, 11.4) * (isC ? 0 : 1), rF = seg(t, 11.6, 13.2);
-    if (rA > 0.001 && t < 13.4) {
-      const RX = [['dashboard', 230, 118, -185], ['database', 130, -172, -128], ['invoice', 120, 205, -20], ['server', 230, 30, 168]];
-      RX.forEach(([kind, rw, dx, dy]) => K.drawRented(ctx, { x: L.mid[0] + dx, y: L.mid[1] + dy, w: rw, kind, fade: rF, alpha: rA }));
-    }
-
     // ---- the hero folder (the cell's own, signed). On the cover it has the tab "Sovereign-Creation"; later it is small and plain.
     const coverish = !isC && t < 13.0, small = fw < 330;
     const bounds = K.drawFolder(ctx, { x: cx, y: cy, w: fw, h: fh, label: coverish && !small ? TAB : '', sheets: small ? [] : FILES, lines: small ? [] : ['{', '  "cell": "' + cell.repo.split('/')[1] + '",', '  "title": "Sovereign creation",'], open: op, signed: true, tone: 'main', seal: 'front', plate: false, detail: fw < 160 ? 'low' : 'full', alpha: 1 });
@@ -120,11 +115,22 @@ export async function create({ canvas, THREE, reduced }) {
     if (t < 7.0) { cA = 1 - seg(t, 2.3, 2.8); ccx = rest1[0] + Math.sin(t * 0.8) * 3 * gm + gm * 3; ccy = rest1[1] + Math.sin(t * 0.6 + 1) * 3 * gm; }
     else { const q = seg(t, 7.0, 9.5); cA = sstep((t - 7.0) / 0.5); const r2 = [cx + L.rest2[0], cy + L.rest2[1]], b0 = [cx + fw / 2 + 70, cy + 95];
       ccx = lerp(b0[0], r2[0], q) + gm * 2; ccy = lerp(b0[1], r2[1], q) + Math.sin(t * 0.8) * 3; }
-    cA *= (1 - seg(t, 10.4, 11.1)); if (isC) cA = 0;
+    cA *= (1 - seg(t, 10.2, 10.8)); if (isC) cA = 0;
     if (cA > 0.001) {
       const trailA = cA * (t < 7.0 ? 1 : seg(t, 7.4, 8.6));
       if (trailA > 0.01) K.drawTrail(ctx, { x1: bounds.right - 8, y1: cy - fh * 0.22, x2: ccx, y2: ccy - L.ch / 2 - 18, color: C.cool, alpha: trailA * 0.95, phase: t * 0.8 * gm });
       K.drawFolder(ctx, { x: ccx, y: ccy, w: L.cw, h: L.ch, sheets: FILES, tone: 'copy', detail: 'low', alpha: cA });
+    }
+
+    // ---- "no servers to rent" (line about 11.0 to 12.4 s): the four rented things stand round the folder, each fully in view and
+    // named in secondary text; they come in one by one (10.5 to 11.0 s), hold solid to 12.6 s, then dissolve by 13.3 s. Faded grey, shapes only.
+    const rF = seg(t, 12.6, 13.3);
+    if (!isC && t > 10.5 && t < 13.4) {
+      L.rent.forEach(([kind, rw, rx, ry, t0]) => {
+        const rA = seg(t, t0, t0 + 0.2); if (rA < 0.001) return;
+        const b = K.drawRented(ctx, { x: rx, y: ry, w: rw, kind, fade: rF, alpha: rA });
+        txt(ctx, kind, rx, b.bottom + 26, 24, SEC, { a: rA * (1 - rF) });
+      });
     }
 
     // ---- cover headline: complete at 0, holds to about 2.8 s, gone by 3.3 s (before the folder glides up)

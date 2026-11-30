@@ -1,6 +1,6 @@
 {
  "id": "sovereign-creation",
- "version": "v0.8",
+ "version": "v0.9",
  "title": "Yours to keep",
  "theme": "ink",
  "format": {
@@ -14,10 +14,11 @@
   "provider": "Mistral",
   "model": "voxtral-mini-tts-3",
   "voice": "voice_3150 (James, a stock preset)",
-  "speed": 1.1
+  "speed": 1.1,
+  "note": "The fork take is played at x1.0 (the critic: the fastest clip); the others at x1.1."
  },
  "from": {
-  "what": "v0.7 and its round (cl-1.creative-director's note; treatment v2.2)",
+  "what": "v0.8 and its round (cl-1.design round 4, cl-1.critic, cl-1.audience-panel, cl-1.creative-director)",
   "page": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/treatment.md"
  },
  "brand": "Sovereign Website",
@@ -162,7 +163,7 @@
     0,
     11.5
    ],
-   "seconds": 11.57,
+   "seconds": 11.61,
    "title": "Yours to keep",
    "narration": "So you can take it anywhere. Copy the folder to your own GitHub account; that is called forking, and the work and its whole history come with you.",
    "sources": [
@@ -176,7 +177,7 @@
    "source_line": "the cells' own repositories",
    "on_screen": "Yours to fork",
    "lead": 0.25,
-   "tail": 2.7,
+   "tail": 1.9,
    "audio": "audio/05-fork.mp3"
   },
   {

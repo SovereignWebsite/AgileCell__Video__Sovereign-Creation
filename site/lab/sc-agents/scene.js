@@ -23,8 +23,10 @@ const eOut = (x) => 1 - Math.pow(1 - clamp(x), 3), eIn = (x) => Math.pow(clamp(x
 
 const cell = DATA.this_cell, FILES = cell.files.filter((f) => !f.endsWith('/')).slice(0, 4), HERO = cell.repo.split('/')[1].split('__').pop();
 const repos = DATA.agent_homes.repos.map((r) => r.split('/')[1]);
-const agents = cell.keys.slice(0, 5).map((k, i) => { const id = k.agent.split('@')[0], seg2 = id.replace(/^cl-1\./, '').toLowerCase();
-  return { id, name: id.split('.')[1], fp: k.signing.replace('sha256:', ''), col: COLS[i], repo: repos.find((r) => r.toLowerCase().includes(seg2)) || null }; });
+// the lights carry roles, as the cover does; the full real ids stay on key cards, commit chips and credits
+const ROLE = { productions: 'film lead', design: 'designer', writer: 'writer', critic: 'critic', maestro: 'maestro' };
+const agents = cell.keys.slice(0, 5).map((k, i) => { const id = k.agent.split('@')[0], seg2 = id.replace(/^cl-1\./, '').toLowerCase(), part = id.split('.')[1];
+  return { id, name: ROLE[part] || part, fp: k.signing.replace('sha256:', ''), col: COLS[i], repo: repos.find((r) => r.toLowerCase().includes(seg2)) || null }; });
 // one chip per agent: its newest commit that is not a merge, oldest first
 const commits = agents.map((a) => { const c = cell.commits.filter((c) => c.who === a.id && !/^Merge/.test(c.what)).pop(); return c && { sha: c.sha, utc: c.utc, a, who: c.who.replace(/\.sovereign-creation$/, '') }; })
   .filter(Boolean).sort((x, y) => x.utc.localeCompare(y.utc));
@@ -79,9 +81,12 @@ export async function create({ canvas, THREE, reduced }) {
       const ry = R.y0 + R.pitch * i, row = [R.lx, ry], st = O.strip(i), m = mv(i), e = eOut(p);
       const rp = [lerp(H.x, row[0], e), lerp(H.y, row[1], e)], pos = [lerp(rp[0], st[0], m), lerp(rp[1], st[1], m)];
       const pulse = Math.max(0.15, clamp(1 - Math.abs(t - KT(i) - 0.2) / 0.4), clamp(1 - Math.abs(t - (6.4 + 0.1 * i) - 0.2) / 0.4)), ph = t * 0.5 + i;
-      const rowA = 1 - seg(m, 0, 0.5), al = sstep(p * 2.5);
+      const rowA = 1 - seg(m, 0, 0.2), al = sstep(p * 2.5);
       if (rowA > 0.01) {
-        const right = drawLight(S, { x: pos[0], y: pos[1], r, color: a.col, name: a.name, nameSize: 24, alpha: al * rowA, pulse, phase: ph });
+        // the name pill shows only once the light is home in its row, so no pill crosses another row in flight
+        const nk = seg(p, 0.8, 1);
+        if (nk < 1) drawLight(S, { x: pos[0], y: pos[1], r, color: a.col, alpha: al * rowA * (1 - nk), pulse, phase: ph });
+        const right = drawLight(S, { x: pos[0], y: pos[1], r, color: a.col, name: a.name, nameSize: 24, alpha: al * rowA * nk, pulse, phase: ph });
         const fa = seg(t, AT(i) + 0.4, AT(i) + 0.8) * rowA * fadeHome;
         if (fa > 0.01) {
           const fl = R.fx - 50;
@@ -92,7 +97,10 @@ export async function create({ canvas, THREE, reduced }) {
           S.restore();
         }
       }
-      if (m > 0.3) drawLight(S, { x: pos[0], y: pos[1], r, color: a.col, name: a.name, nameBelow: true, alpha: seg(m, 0.3, 0.8), pulse, phase: ph });
+      // gathering: the light travels bare; its name appears only once it is home in the strip (paths cross on the way)
+      if (m > 0.15) { const lk = seg(m, 0.15, 0.4), nb = seg(m, 0.8, 1);
+        if (nb < 1) drawLight(S, { x: pos[0], y: pos[1], r, color: a.col, alpha: lk * (1 - nb), pulse, phase: ph });
+        if (nb > 0) drawLight(S, { x: pos[0], y: pos[1], r, color: a.col, name: a.name, nameBelow: true, alpha: lk * nb, pulse, phase: ph }); }
     });
 
     // 2.6 to 5.4 s: one key card on screen at a time (the signature proves who made a change)
