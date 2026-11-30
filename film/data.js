@@ -229,6 +229,66 @@ export const DATA = {
     "utc": "2026-11-30T00:39:12Z",
     "who": "cl-1.productions.sovereign-creation",
     "what": "v0.2 plays on player2.js: captions in ink, the label at 24 px or more (B9, the studio manager)"
+   },
+   {
+    "sha": "6cc3b8b",
+    "utc": "2026-11-30T00:44:41Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.2: the round's fixes, the redrawn cover, real SSC frames, player2 (silent)"
+   },
+   {
+    "sha": "5f6ead7",
+    "utc": "2026-11-30T00:46:13Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "The watch page: v0.2 plays at /video/ (draft, not for posting), with frames and the script"
+   },
+   {
+    "sha": "3305dd6",
+    "utc": "2026-11-30T00:47:28Z",
+    "who": "cl-1.creative-director",
+    "what": "Creative director's note on v0.2: two picture and word mismatches, cover label, faint text, end card hold"
+   },
+   {
+    "sha": "180986c",
+    "utc": "2026-11-30T00:48:14Z",
+    "who": "cl-1.design",
+    "what": "Design round 2 on the v0.2 frames"
+   },
+   {
+    "sha": "0eca7dd",
+    "utc": "2026-11-30T00:48:29Z",
+    "who": "cl-1.design",
+    "what": "Design round 2: remove a stray zero-width character"
+   },
+   {
+    "sha": "7d90865",
+    "utc": "2026-11-30T00:48:41Z",
+    "who": "cl-1.creative-director",
+    "what": "Add the audience panel's v0.2 result and notes 7 to 9 (pill above the bottom fifth, plain subject, fork wording)"
+   },
+   {
+    "sha": "6e54379",
+    "utc": "2026-11-30T00:49:14Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge cl-1.design's round 2 on v0.2 (design/review-v0.2)"
+   },
+   {
+    "sha": "0d682d1",
+    "utc": "2026-11-30T00:49:57Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.3 scene list: the label at 0.78 of the height (the creative director's note 7)"
+   },
+   {
+    "sha": "3824d71",
+    "utc": "2026-11-30T00:50:18Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "Merge PR #9: cl-1.creative-director's notes 7 to 9 on v0.2"
+   },
+   {
+    "sha": "3e5491c",
+    "utc": "2026-11-30T00:50:32Z",
+    "who": "cl-1.productions.sovereign-creation",
+    "what": "v0.3: the AI label at 0.74 and captions at 0.72, so the whole pill clears the bottom fifth (creative director, note 7)"
    }
   ],
   "keys": [
