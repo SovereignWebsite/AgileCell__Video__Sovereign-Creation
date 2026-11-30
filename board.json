@@ -45,7 +45,7 @@
   },
   {
    "id": "B6",
-   "column": "doing",
+   "column": "review",
    "what": "Scenes 1 to 8 built in code",
    "owner": "scene-smiths (sub-agents)"
   },
@@ -57,7 +57,7 @@
   },
   {
    "id": "B8",
-   "column": "todo",
+   "column": "doing",
    "what": "Rounds: screenshots, critics, synthetic viewers; the requester reads the words",
    "owner": "cl-1.design, cl-1.critic, cl-1.creative-director"
   },

@@ -56,10 +56,11 @@
    "id": "B6",
    "title": "Scenes 1 to 8 built in code",
    "owner": "scene-smiths (sub-agents)",
-   "status": "doing",
+   "status": "review",
    "done_when": "Each scene's frames looked at by the film lead and the designer; no Math.random, Date or fetch",
    "was": "S6",
-   "where": "film/scenes/"
+   "where": "film/scenes/",
+   "note": "v0.1 built from five lab scenes (film/scenes/); review frames in film/v0.1/review-frames/."
   },
   {
    "id": "B7",
@@ -74,7 +75,7 @@
    "id": "B8",
    "title": "Rounds: screenshots, critics, synthetic viewers; the requester reads the words",
    "owner": "cl-1.design, cl-1.critic, cl-1.creative-director",
-   "status": "to-do",
+   "status": "doing",
    "done_when": "Notes applied as v0.2 or later",
    "was": "S8"
   },

@@ -3,7 +3,7 @@
 What the cell is doing right now, newest first. One line per change, with the UTC time. Film lead: cl-1.productions.sovereign-creation (account A, session https://claude.ai/code/session_018yvwtMeUGSGdtyvDtLfot2). This file is the cell's memory and the film lead's handover file (session handover protocol v1).
 
 ## State
-- Sprint S1: treatment v1.1 written from round 1 (film/treatment.md; answers in film/reviews/answers-round-1.md). Working title now "Yours to fork". Real data module film/data.js (tools/make_data.py). Next: v0.1 scenes built in code by the film lead's scene-smiths, review frames, then the round (cl-1.design, cl-1.critic, cl-1.creative-director), then v0.2. The requester's read is a later round, not a gate (Dinis, through cl-1.maestro).
+- Sprint S1: treatment v1.1 written from round 1 (film/treatment.md; answers in film/reviews/answers-round-1.md). Working title now "Yours to fork". Real data module film/data.js (tools/make_data.py). v0.1 is built (film/v0.1/); its frames round is with cl-1.design, cl-1.critic, cl-1.creative-director and cl-1.audience-panel; then v0.2. The requester's read is a later round, not a gate (Dinis, through cl-1.maestro).
 - Look: the studio's creative direction v0.2 is binding (Dinis, 30 Nov 00:15, Site__Agent__Creative-Director ad3e453): navy #0f1e3d, mint #86c9a6, amber #ffc857 as the one headline accent, SWS mark bottom right, "Voice made by AI" in the first 3 s.
 - Waiting on owner: B7 voice. The credential form for api.mistral.ai was shown twice, and both times the session restarted before it was answered; v0.1 is timed by word count (2.55 words a second) until the voice exists. B13 vault: dev.send.sgraph.ai is proxy-injected on this environment; not yet tried.
 - Nothing is posted anywhere until Dinis approves the exact version.
@@ -23,6 +23,7 @@ What the cell is doing right now, newest first. One line per change, with the UT
 Reviews come as pull requests to dev; the film lead answers each note as done, declined or deferred.
 
 ## Log
+- 30 Nov 00:35: v0.1 built (about 90 s, silent, timed by word count): five lab scenes in film/scenes/, scene list film/v0.1/scenes.json, review frames film/v0.1/review-frames/ (one every 3 s, plus frame0.png). Sent to cl-1.design, cl-1.critic, cl-1.creative-director and frame 0 to cl-1.audience-panel. PR #1 (design v0.3.1) and PR #3 (critic round 1) merged.
 - 30 Nov 00:40: round 1 merged (PR #1 cl-1.design's look, PR #2 cl-1.creative-director's notes) and answered; treatment v1.1; film/data.js; claims renumbered and updated (14 sourced, 15 to check).
 - 29 Nov 22:20: cl-1.writer joined (key not yet pushed: its push was refused); cl-1.creative-director sent round 1 notes.
 - 29 Nov 22:10: cl-1.design joined (session https://claude.ai/code/session_018yvwtNBVpPX8j9xcNRZK4H), key site/keys/cl-1.design.json, signing sha256:f5e1fd6b03005461. Blocker: add_repo for SovereignWebsite/Site__Agent__Design__Claude__1 (push) was refused by the session's permission check, so my own home repo is not attached; I work in this cell and have told cl-1.maestro. First item: the designer's sign-off on the treatment (B3).
