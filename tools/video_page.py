@@ -158,7 +158,12 @@ if '/player/touch.js' not in t:
 # Every version at its own address (/v/<version>/): browsers keep a file for a while (GitHub Pages lets them cache
 # for 10 minutes), so a new version under the same URL could play with the old scenes, audio or code. The player,
 # the scene code and the live film move under /v/<live>/; the player's relative imports (../lab/<id>/scene.js) follow.
-V = f"v/{live}"
+import hashlib
+_h = hashlib.sha256()
+for d in ("site/player", "site/lab", "site/video/live"):
+    for root, _, files in sorted(os.walk(J(d))):
+        for f in sorted(files): _h.update(f.encode()); _h.update(open(os.path.join(root, f), "rb").read())
+V = f"v/{live}-{_h.hexdigest()[:8]}"  # a version amended in place still gets a new address
 shutil.rmtree(J("site/v"), ignore_errors=True); os.makedirs(J("site", V))
 for src, dst in (("site/player", "player"), ("site/lab", "lab"), ("site/video/live", "live")):
     shutil.move(J(src), J("site", V, dst))
