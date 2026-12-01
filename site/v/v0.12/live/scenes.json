@@ -1,6 +1,6 @@
 {
  "id": "sovereign-creation",
- "version": "v0.11",
+ "version": "v0.12",
  "title": "Yours to keep",
  "theme": "ink",
  "format": {
@@ -18,11 +18,11 @@
   "note": "The fork take is played at x1.0 (the critic: the fastest clip); the others at x1.1."
  },
  "from": {
-  "what": "v0.10 and Dinis Cruz's note: \"Sovereign Website\" big on the cover",
+  "what": "v0.11 and Dinis Cruz's note on the cover (\"the font is a bit squished in\"), to cl-1.design's spec",
   "page": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/treatment.md"
  },
  "brand": "Sovereign Website",
- "brand_logo": "/v/v0.11/player/sws-wordmark-navy.svg",
+ "brand_logo": "/v/v0.12/player/sws-wordmark-navy.svg",
  "brand_corner": true,
  "captions_in_frame": true,
  "safe_area": {
