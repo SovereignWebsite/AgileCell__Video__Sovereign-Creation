@@ -88,11 +88,24 @@ html.film-full,html.film-full body{overflow:hidden}
 .touch-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);min-width:88px;height:88px;padding:0 18px;border-radius:44px;background:rgba(5,7,11,.66);color:#fff;font:600 40px/88px system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
 .touch-hint.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media (prefers-reduced-motion:reduce){.touch-hint{transition:none}}
+.review-panel{border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:1rem 0}
+.review-panel .ok{color:var(--accent);font-weight:700}.review-panel .bad{color:#b3261e;font-weight:700}.review-panel .wait{color:var(--fg);font-weight:700}
+@media (prefers-color-scheme:dark){.review-panel .bad{color:#ff8a80}}
+form.review{display:grid;gap:.7rem}form.review label{display:grid;gap:.25rem;font-weight:600;color:var(--fg)}
+form.review fieldset{border:1px solid var(--line);border-radius:8px;padding:.5rem .9rem;margin:0}form.review legend{font-weight:600;color:var(--fg)}
+form.review fieldset label{display:flex;gap:.5rem;align-items:center;font-weight:400;min-height:44px}
+form.review fieldset input{width:1.2rem;height:1.2rem;accent-color:var(--accent)}
+form.review input[type=text],form.review input[type=password],form.review select,form.review textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem;min-height:44px;max-width:100%}
+form.review button{font:inherit;padding:.35rem .8rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg);min-height:44px;cursor:pointer}form.review button.primary{border-color:var(--accent);font-weight:700}
+form.review [data-role=sendbox]{display:grid;gap:.7rem}form.review [data-role=sendbox][hidden]{display:none}
+textarea.out{font:.8rem/1.4 ui-monospace,Menlo,monospace;height:9rem}code.digest{word-break:break-all}
+.review-panel .table{overflow-x:auto;margin-top:1rem}.review-panel table{border-collapse:collapse;font-size:.85rem}.review-panel th,.review-panel td{border-bottom:1px solid var(--line);padding:.3rem .4rem;text-align:left;vertical-align:top}
 /* end video page */
 </style>
-<script type="module" src="/v/v0.12-2f0b4b7c/player/player2.js"></script>
-<script type="module" src="/v/v0.12-2f0b4b7c/player/touch.js"></script>
-<script type="module" src="/v/v0.12-2f0b4b7c/player/record-send.js"></script>
+<script type="module" src="/v/v0.12-154de049/player/player2.js"></script>
+<script type="module" src="/v/v0.12-154de049/player/touch.js"></script>
+<script type="module" src="/v/v0.12-154de049/player/record-send.js"></script>
+<script type="module" src="/v/v0.12-154de049/player/review.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -127,7 +140,7 @@ html.film-full,html.film-full body{overflow:hidden}
 <p class="draft"><strong>Draft v0.12, not for posting.</strong> Not approved. The voice is made by AI (Mistral Voxtral, a stock voice); no music. Press Play with sound on.</p>
 <h2 id="live">v0.12, played in your browser</h2>
 <p>Drawn on your device by the Studio's player as you watch, from <a href="https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/v0.12/scenes.json">film/v0.12/scenes.json</a> and the scenes in <a href="https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/tree/dev/film/scenes">film/scenes/</a>. Every number on screen comes from <a href="https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/data.js">film/data.js</a>, generated from the cells' own git history.</p>
-<section class="player" data-player data-src="/v/v0.12-2f0b4b7c/live/scenes.json" tabindex="0" aria-label="Player: Yours to keep, v0.12, 1:16">
+<section class="player" data-player data-src="/v/v0.12-154de049/live/scenes.json" tabindex="0" aria-label="Player: Yours to keep, v0.12, 1:16">
 <div class="stage"><canvas width="720" height="1280" role="img" aria-label="An animation of 8 scenes. Everything it shows and says is in the transcript below."></canvas></div>
 <p class="cap" data-role="caption" aria-hidden="true"></p>
 <div class="bar" role="group" aria-label="Player controls">
@@ -144,6 +157,34 @@ html.film-full,html.film-full body{overflow:hidden}
 <div class="script" data-role="script" hidden></div>
 <div data-role="out"></div>
 </section>
+<h2 id="review">Review and approve v0.12</h2>
+<p>Approve signs this exact version (digest shown) with a key kept in your browser and sends it to the film lead, who renders and releases it; or record it with Record and send above.</p>
+<div class="review-panel" data-review data-root="/v/v0.12-154de049/" data-manifest="/v/v0.12-154de049/live/manifest.json" data-approvers="[]">
+<p data-role="files">Checking that the files served are the files of this version.</p>
+<p data-role="verdict"><strong class="wait">Signed for publishing: no.</strong></p>
+<p class="meta">Version digest <code class="digest">75216a7559963bfdfdde6a756bba0bbed7d8497436f2b527a71f529ea233434c</code> over 21 files (<a href="/v/v0.12-154de049/live/manifest.json">manifest.json</a>, <a href="/v/v0.12-154de049/live/reviews.json">reviews.json</a>).</p>
+<form class="review">
+<fieldset><legend>Your decision</legend>
+<label><input type="radio" name="decision" value="approve" required> Approve this exact version</label>
+<label><input type="radio" name="decision" value="changes"> Changes wanted</label>
+<label><input type="radio" name="decision" value="comment"> Comment only</label>
+</fieldset>
+<label for="rv-who">Your name <input id="rv-who" type="text" name="reviewer" required autocomplete="name"></label>
+<label for="rv-com">Comments, one a line (optional). Start a line with a scene id and a colon to pin it, for example <code>proof: slower</code> <textarea id="rv-com" name="comments" rows="4"></textarea></label>
+<p><button type="button" data-act="dictate" aria-pressed="false">Speak your comments</button> <span class="meta" data-role="dictnote"></span></p>
+<p><button type="submit" class="primary">Make my key and sign</button></p>
+<p data-role="signmsg" role="status" class="meta">Signing makes a key in this browser (the private half cannot leave it) and signs your decision and comments together with the digest above. Nothing is sent until you press Send.</p>
+<div data-role="sendbox" hidden>
+<label for="rv-svc">SG/Send service <select id="rv-svc"></select></label>
+<label for="rv-tok">Your SG/Send access token (kept in this browser after a send, as for Record and send) <input id="rv-tok" type="password" autocomplete="off" spellcheck="false"></label>
+<p><button type="button" class="primary" data-act="sendreview">Send it to the film lead</button></p>
+</div>
+<p class="meta" data-role="sendnote" role="status"></p>
+<label for="rv-rec">Your signed review record <textarea id="rv-rec" class="out" data-role="record" readonly></textarea></label>
+<label for="rv-key">Your public key (proposed on first use; the film lead publishes it after) <textarea id="rv-key" class="out" data-role="pubkey" readonly></textarea></label>
+</form>
+<div class="table" tabindex="0" role="region" aria-label="Reviews of this version"><table data-role="reviews"><caption class="vh">Reviews of this version</caption><thead><tr><th scope="col">Who</th><th scope="col">Says</th><th scope="col">Signature</th><th scope="col">Covers</th><th scope="col">May approve publishing</th><th scope="col">When (UTC)</th><th scope="col">Comments</th></tr></thead><tbody><tr><td colspan="7">Your browser is checking each review record.</td></tr></tbody></table></div>
+</div>
 <h2 id="frames">Frames of v0.12</h2>
 <p>The cover (frame 0) and every third review frame. All 44 review frames: <a href="https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/tree/dev/film/v0.12/review-frames">film/v0.12/review-frames/</a>.</p>
 <ul class="frames"><li><img src="v0.12/f000.0s.jpg" width="240" height="427" alt="v0.12 at 0 seconds" loading="lazy"></li><li><img src="v0.12/f003.5s.jpg" width="240" height="427" alt="v0.12 at 3.5 seconds" loading="lazy"></li><li><img src="v0.12/f008.0s.jpg" width="240" height="427" alt="v0.12 at 8 seconds" loading="lazy"></li><li><img src="v0.12/f014.0s.jpg" width="240" height="427" alt="v0.12 at 14 seconds" loading="lazy"></li><li><img src="v0.12/f020.0s.jpg" width="240" height="427" alt="v0.12 at 20 seconds" loading="lazy"></li><li><img src="v0.12/f026.0s.jpg" width="240" height="427" alt="v0.12 at 26 seconds" loading="lazy"></li><li><img src="v0.12/f031.4s.jpg" width="240" height="427" alt="v0.12 at 31.4 seconds" loading="lazy"></li><li><img src="v0.12/f035.0s.jpg" width="240" height="427" alt="v0.12 at 35 seconds" loading="lazy"></li><li><img src="v0.12/f041.0s.jpg" width="240" height="427" alt="v0.12 at 41 seconds" loading="lazy"></li><li><img src="v0.12/f045.8s.jpg" width="240" height="427" alt="v0.12 at 45.8 seconds" loading="lazy"></li><li><img src="v0.12/f050.0s.jpg" width="240" height="427" alt="v0.12 at 50 seconds" loading="lazy"></li><li><img src="v0.12/f055.6s.jpg" width="240" height="427" alt="v0.12 at 55.6 seconds" loading="lazy"></li><li><img src="v0.12/f060.0s.jpg" width="240" height="427" alt="v0.12 at 60 seconds" loading="lazy"></li><li><img src="v0.12/f068.0s.jpg" width="240" height="427" alt="v0.12 at 68 seconds" loading="lazy"></li><li><img src="v0.12/f074.0s.jpg" width="240" height="427" alt="v0.12 at 74 seconds" loading="lazy"></li></ul>

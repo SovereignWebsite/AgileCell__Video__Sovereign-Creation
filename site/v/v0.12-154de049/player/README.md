@@ -7,3 +7,5 @@ It draws the film on the viewer's device from `/video/live/scenes.json` and the 
 `sgsend.js` is the Studio's (copied unchanged); `record-send.js` is the Studio's with only the receiver changed to this cell's film lead.
 
 `touch.js` is this cell's own (not the Studio's): touch controls in full screen (double tap, swipes) and full screen on devices without the standard API, driving the player through its own buttons.
+
+`review.js` is the Studio's review and sign-off (Apache-2.0, c.productions) with the receiver changed to this cell's film lead, `manifest.json` read from the panel's `data-manifest`, and the signed record sent with `sgsend.js` instead of the Studio's feedback lane. `manifest.json` and `reviews.json` beside the live `scenes.json` are written by `tools/video_page.py`, in the format of the Studio's `_build/build.py`.

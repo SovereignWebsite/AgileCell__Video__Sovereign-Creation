@@ -1,0 +1,92 @@
+{
+ "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+ "production": "sovereign-creation",
+ "version": "v0.12",
+ "digest": "75216a7559963bfdfdde6a756bba0bbed7d8497436f2b527a71f529ea233434c",
+ "files": [
+  {
+   "path": "player/player2.js",
+   "sha256": "32cbfa603b51a52ac9e7ce1182ba7e59fa92eb1613812771c5e6df8bec7e683a"
+  },
+  {
+   "path": "live/scenes.json",
+   "sha256": "c9f842fbce79f763a5a258b01c8fa813999e8a9475ebc9f6630a001624a4991b"
+  },
+  {
+   "path": "live/audio/01-cover.mp3",
+   "sha256": "4dcc99355b4c8528b3bdba14a9d4ffabae59ed5e9ffeab3083e2e0321e9b320e"
+  },
+  {
+   "path": "live/audio/02-cell.mp3",
+   "sha256": "3c8748e2a70003aaaf21e06fd405a9963de90e506b5f262a5adc2f3bc75d4073"
+  },
+  {
+   "path": "live/audio/03-agents.mp3",
+   "sha256": "776b533481278cecf86605a63ccc54a905a9428fae2cd9bf786a10f681534833"
+  },
+  {
+   "path": "live/audio/04-proof.mp3",
+   "sha256": "423ed7838c1ae15f741a342824f67948723d51ab53b78f5e4a8b7fc0c59ab0e7"
+  },
+  {
+   "path": "live/audio/05-fork.mp3",
+   "sha256": "69d2f3ed5151bc9df810385eac5d96bda0e37f0c917043165afdeddd019d890d"
+  },
+  {
+   "path": "live/audio/07-credits.mp3",
+   "sha256": "9245db367d502cb553534ceed8807ffcf4c999792a75d76debb65666b3c51e07"
+  },
+  {
+   "path": "live/audio/06-end.mp3",
+   "sha256": "97386b412bf435e3885d510e9a78566f95a261bf1f75f00f4fa31aac39eab559"
+  },
+  {
+   "path": "player/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+  },
+  {
+   "path": "lab/sc-agents/scene.js",
+   "sha256": "349d44cc923a18f72f214a5ff01400aa45fecb270d224c092c7a1a645be232f6"
+  },
+  {
+   "path": "lab/sc-cell/scene.js",
+   "sha256": "41359a3c4efc5fd726692047eae21602cabb7d14728bfe6d1abf4bb140a6adc1"
+  },
+  {
+   "path": "lab/sc-data/data.js",
+   "sha256": "139de2c7cb13b993e9521244c5154bf1a823a6d6a46f2cb0529b4791b405ed32"
+  },
+  {
+   "path": "lab/sc-fork/scene.js",
+   "sha256": "f2250cc9ab2080d08db34219bdbf1f7fd499918c95e6b63577b5d516da4752cd"
+  },
+  {
+   "path": "lab/sc-kit/kit.js",
+   "sha256": "7a1bb7cd2b2b3655d3b7b68caedd29b3d43ac1b88ab6c9c1dd76ed80c4be1448"
+  },
+  {
+   "path": "lab/sc-kit/scene.js",
+   "sha256": "531170b820f5397163dd55f984095ad88ed658b28e21ee90f877bd6e51593049"
+  },
+  {
+   "path": "lab/sc-open/scene.js",
+   "sha256": "a1b7460bf140a02946d3fcbf058a408f0834af384873d9d28afc81de00dc7947"
+  },
+  {
+   "path": "lab/sc-proof/scene.js",
+   "sha256": "09e1c31642d0ddbf370a4fcaa5eec38bd8d50e44ab5ef21e60867e695e81a374"
+  },
+  {
+   "path": "lab/sc-proof/ssc-frame-river.jpg",
+   "sha256": "a517d714a1ed9b3e17abab6608454d3bfd44674a170d75c160781f8f900cc0da"
+  },
+  {
+   "path": "lab/sc-proof/ssc-frame-string.jpg",
+   "sha256": "f9b666d5bd0445486b93a473ed11b8358189f70770cfd737dc3b004aa3b546a8"
+  },
+  {
+   "path": "player/vendor/three-0.187.0/three.module.min.js",
+   "sha256": "e0df03ddbddcf65926df5b79a04724d1a05af235d6af8b4113767f9107a8c233"
+  }
+ ]
+}

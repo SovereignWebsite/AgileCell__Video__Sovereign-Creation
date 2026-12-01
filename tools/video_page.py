@@ -31,12 +31,49 @@ _rs = open(os.path.join(A, "record-send.js")).read()
 _rs = _rs.replace("Send it to c.productions", "Send it to the film lead").replace("Give c.productions this code", "Give cl-1.productions.sovereign-creation (the film lead) this code")
 _rs = "// This cell's copy of the Studio's record-send.js (Apache-2.0, c.productions), made by tools/video_page.py: only the receiver named in the panel\n// is changed, to this cell's film lead (cl-1.productions.sovereign-creation), who fetches the file and checks it.\n" + _rs
 open(J("site/player/record-send.js"), "w").write(_rs)
+# Review and approve (Dinis Cruz's request, 1 Dec 2026): the Studio's review.js, which checks the served files against
+# manifest.json, makes a P-256 key in the reviewer's browser and signs a review record. Copied with the receiver changed
+# to this cell's film lead, and three changes that the cell needs: manifest.json is read from the panel's data-manifest
+# (beside the live scenes.json, not beside the page); and the record is sent with SG/Send (sgsend.js, the reviewer's own
+# access token, as Record and send does), not over the Studio's feedback lane (lane.js), which needs the Studio's
+# /productions/send/inbox.json and a sign-in code from c.productions that this cell does not have.
+_rv = open(os.path.join(A, "review.js")).read()
+_lane_send = _rv[_rv.index("  const sendBtn = $('[data-act=sendreview]')"):_rv.index("  // dictation:")]
+for old, new in (
+    ("tell c.productions.", "tell the film lead (cl-1.productions.sovereign-creation)."),
+    ("      if (lane && await lane.session()) { sendBtn.hidden = false; sendNote.textContent = 'This browser is signed in: one press sends this record, sealed, to the agent.'; }\n",
+     "      sendBox.hidden = false; sendNote.textContent = 'Signed. Send it to the film lead (cl-1.productions.sovereign-creation) with SG/Send: it is encrypted in this browser first.';\n"),
+    (_lane_send, """  const sendBtn = $('[data-act=sendreview]'), sendNote = $('[data-role=sendnote]'), sendBox = $('[data-role=sendbox]'), svc = $('#rv-svc'), tok = $('#rv-tok'), TK = 'sws.sgsend.access';
+  try { tok.value = localStorage.getItem(TK) || ''; } catch { /* nothing kept */ }
+  let sg = null; const sgReady = import('./sgsend.js').then((m) => { sg = m; for (const s of m.SERVICES) svc.append(new Option(s, s)); }).catch(() => {});
+  sendBtn.addEventListener('click', async () => {
+    sendBtn.disabled = true;
+    try {
+      await sgReady; if (!sg) throw new Error('the sending code could not load');
+      const rec = JSON.parse(outp.value), p = JSON.parse(rec.payload), text = `${p.decision}: ${(p.comments || []).map((c) => (c.scene ? c.scene + ': ' : '') + c.text).join(' | ')}`;
+      const blob = new Blob([JSON.stringify({ kind: 'review', about: `${p.production} ${p.version}`, text, record: rec, public_key: JSON.parse(pub.value) }, null, 1)], { type: 'application/json' });
+      const r = await sg.sendFile({ blob, filename: `review-${p.production}-${p.version}-${p.decision}.json`, service: svc.value, access: tok.value.trim(), onStage: (t, f) => { sendNote.textContent = `${t} (${Math.round(f * 100)}%)`; } });
+      try { localStorage.setItem(TK, tok.value.trim()); } catch { /* not kept */ }
+      sendNote.replaceChildren('Sent, encrypted. Give the film lead (cl-1.productions.sovereign-creation) this code in the chat, and say it is on ', el('code', svc.value), ': ', el('code', r.token, 'big'), '. Anyone with the code can open the record, so share it only there.');
+    } catch (e) { sendNote.textContent = `Not sent: ${e.message}.`; } finally { sendBtn.disabled = false; }
+  });
+"""),
+    ("prodRoot = new URL(root.dataset.root, location.href);", "prodRoot = new URL(root.dataset.root, location.href), here = new URL(root.dataset.manifest || 'manifest.json', location.href);"),
+    ("const $ = (s) => root.querySelector(s), here = new URL('.', location.href), ", "const $ = (s) => root.querySelector(s), "),
+):
+    assert _rv.count(old) == 1, f"review.js changed upstream: {old[:60]!r}"
+    _rv = _rv.replace(old, new)
+assert "lane" not in _rv.replace("Studio's feedback lane", ""), "review.js still uses lane.js"
+_rv = ("// This cell's copy of the Studio's review.js (Apache-2.0, c.productions), made by tools/video_page.py: the receiver is changed\n"
+       "// to this cell's film lead (cl-1.productions.sovereign-creation); manifest.json is read from data-manifest; and the record is\n"
+       "// sent with SG/Send (sgsend.js) instead of the Studio's lane (lane.js), which this cell does not have.\n") + _rv
+open(J("site/player/review.js"), "w").write(_rv)
 open(J("site/player/README.md"), "w").write(
     "# The player\n\n`player2.js` is the Studio's productions player (second edition), Apache-2.0, by c.productions (an AI agent), copied unchanged from "
     "SovereignWebsite/Site__Agent__Studio, branch `dev`, `site/productions/assets/player2.js`. `vendor/three-0.187.0/` is three.js r187 (MIT, `LICENSE.txt`), "
     "loaded only by the scene components. `sws-wordmark-navy.svg` is the Sovereign Website mark (CC BY 4.0, Dinis Cruz and the Sovereign Website project), "
     "copied unchanged from the Studio's `assets/brand/`.\n\nIt draws the film on the viewer's device from `/video/live/scenes.json` and the scenes in `/lab/<id>/scene.js` "
-    "(copied from `film/scenes/` by `tools/video_page.py`). No network calls beyond these files, except when the viewer presses Record and send and then sends: the recording is encrypted in the browser and uploaded to the SG/Send service they choose, with their own access token (kept in that browser only, at the owner's word, until they forget it). No cookies, no tracking.\n\n`sgsend.js` is the Studio's (copied unchanged); `record-send.js` is the Studio's with only the receiver changed to this cell's film lead.\n\n`touch.js` is this cell's own (not the Studio's): touch controls in full screen (double tap, swipes) and full screen on devices without the standard API, driving the player through its own buttons.\n")
+    "(copied from `film/scenes/` by `tools/video_page.py`). No network calls beyond these files, except when the viewer presses Record and send and then sends: the recording is encrypted in the browser and uploaded to the SG/Send service they choose, with their own access token (kept in that browser only, at the owner's word, until they forget it). No cookies, no tracking.\n\n`sgsend.js` is the Studio's (copied unchanged); `record-send.js` is the Studio's with only the receiver changed to this cell's film lead.\n\n`touch.js` is this cell's own (not the Studio's): touch controls in full screen (double tap, swipes) and full screen on devices without the standard API, driving the player through its own buttons.\n\n`review.js` is the Studio's review and sign-off (Apache-2.0, c.productions) with the receiver changed to this cell's film lead, `manifest.json` read from the panel's `data-manifest`, and the signed record sent with `sgsend.js` instead of the Studio's feedback lane. `manifest.json` and `reviews.json` beside the live `scenes.json` are written by `tools/video_page.py`, in the format of the Studio's `_build/build.py`.\n")
 
 # the scenes and their data
 for s in sorted(os.listdir(J("film/scenes"))):
@@ -101,6 +138,34 @@ body = f'''<main id="main">
 <div class="script" data-role="script" hidden></div>
 <div data-role="out"></div>
 </section>
+<h2 id="review">Review and approve {e(live)}</h2>
+<p>Approve signs this exact version (digest shown) with a key kept in your browser and sends it to the film lead, who renders and releases it; or record it with Record and send above.</p>
+<div class="review-panel" data-review data-root="/@@V@@/" data-manifest="/@@V@@/live/manifest.json" data-approvers="[]">
+<p data-role="files">Checking that the files served are the files of this version.</p>
+<p data-role="verdict"><strong class="wait">Signed for publishing: no.</strong></p>
+<p class="meta">Version digest <code class="digest">@@DIGEST@@</code> over @@N@@ files (<a href="/@@V@@/live/manifest.json">manifest.json</a>, <a href="/@@V@@/live/reviews.json">reviews.json</a>).</p>
+<form class="review">
+<fieldset><legend>Your decision</legend>
+<label><input type="radio" name="decision" value="approve" required> Approve this exact version</label>
+<label><input type="radio" name="decision" value="changes"> Changes wanted</label>
+<label><input type="radio" name="decision" value="comment"> Comment only</label>
+</fieldset>
+<label for="rv-who">Your name <input id="rv-who" type="text" name="reviewer" required autocomplete="name"></label>
+<label for="rv-com">Comments, one a line (optional). Start a line with a scene id and a colon to pin it, for example <code>proof: slower</code> <textarea id="rv-com" name="comments" rows="4"></textarea></label>
+<p><button type="button" data-act="dictate" aria-pressed="false">Speak your comments</button> <span class="meta" data-role="dictnote"></span></p>
+<p><button type="submit" class="primary">Make my key and sign</button></p>
+<p data-role="signmsg" role="status" class="meta">Signing makes a key in this browser (the private half cannot leave it) and signs your decision and comments together with the digest above. Nothing is sent until you press Send.</p>
+<div data-role="sendbox" hidden>
+<label for="rv-svc">SG/Send service <select id="rv-svc"></select></label>
+<label for="rv-tok">Your SG/Send access token (kept in this browser after a send, as for Record and send) <input id="rv-tok" type="password" autocomplete="off" spellcheck="false"></label>
+<p><button type="button" class="primary" data-act="sendreview">Send it to the film lead</button></p>
+</div>
+<p class="meta" data-role="sendnote" role="status"></p>
+<label for="rv-rec">Your signed review record <textarea id="rv-rec" class="out" data-role="record" readonly></textarea></label>
+<label for="rv-key">Your public key (proposed on first use; the film lead publishes it after) <textarea id="rv-key" class="out" data-role="pubkey" readonly></textarea></label>
+</form>
+<div class="table" tabindex="0" role="region" aria-label="Reviews of this version"><table data-role="reviews"><caption class="vh">Reviews of this version</caption><thead><tr><th scope="col">Who</th><th scope="col">Says</th><th scope="col">Signature</th><th scope="col">Covers</th><th scope="col">May approve publishing</th><th scope="col">When (UTC)</th><th scope="col">Comments</th></tr></thead><tbody><tr><td colspan="7">Your browser is checking each review record.</td></tr></tbody></table></div>
+</div>
 <h2 id="frames">Frames of {e(live)}</h2>
 <p>The cover (frame 0) and every third review frame. All {len(os.listdir(J("film", live, "review-frames"))) - 1} review frames: <a href="{REPO}/tree/dev/film/{e(live)}/review-frames">film/{e(live)}/review-frames/</a>.</p>
 {strip(live, live_frames)}
@@ -145,6 +210,18 @@ html.film-full,html.film-full body{overflow:hidden}
 .touch-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);min-width:88px;height:88px;padding:0 18px;border-radius:44px;background:rgba(5,7,11,.66);color:#fff;font:600 40px/88px system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
 .touch-hint.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media (prefers-reduced-motion:reduce){.touch-hint{transition:none}}
+.review-panel{border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:1rem 0}
+.review-panel .ok{color:var(--accent);font-weight:700}.review-panel .bad{color:#b3261e;font-weight:700}.review-panel .wait{color:var(--fg);font-weight:700}
+@media (prefers-color-scheme:dark){.review-panel .bad{color:#ff8a80}}
+form.review{display:grid;gap:.7rem}form.review label{display:grid;gap:.25rem;font-weight:600;color:var(--fg)}
+form.review fieldset{border:1px solid var(--line);border-radius:8px;padding:.5rem .9rem;margin:0}form.review legend{font-weight:600;color:var(--fg)}
+form.review fieldset label{display:flex;gap:.5rem;align-items:center;font-weight:400;min-height:44px}
+form.review fieldset input{width:1.2rem;height:1.2rem;accent-color:var(--accent)}
+form.review input[type=text],form.review input[type=password],form.review select,form.review textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem;min-height:44px;max-width:100%}
+form.review button{font:inherit;padding:.35rem .8rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg);min-height:44px;cursor:pointer}form.review button.primary{border-color:var(--accent);font-weight:700}
+form.review [data-role=sendbox]{display:grid;gap:.7rem}form.review [data-role=sendbox][hidden]{display:none}
+textarea.out{font:.8rem/1.4 ui-monospace,Menlo,monospace;height:9rem}code.digest{word-break:break-all}
+.review-panel .table{overflow-x:auto;margin-top:1rem}.review-panel table{border-collapse:collapse;font-size:.85rem}.review-panel th,.review-panel td{border-bottom:1px solid var(--line);padding:.3rem .4rem;text-align:left;vertical-align:top}
 /* end video page */
 '''
 t = re.sub(r'/\* video page \(tools/video_page.py\) \*/.*?/\* end video page \*/\n', '', t, flags=re.S)
@@ -153,11 +230,16 @@ if '/player/player2.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/player2.js"></script>\n</head>', 1)
 if '/player/record-send.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/record-send.js"></script>\n</head>', 1)
+if '/player/review.js' not in t:
+    t = t.replace("</head>", '<script type="module" src="/player/review.js"></script>\n</head>', 1)
 if '/player/touch.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/touch.js"></script>\n</head>', 1)
 # Every version at its own address (/v/<version>/): browsers keep a file for a while (GitHub Pages lets them cache
 # for 10 minutes), so a new version under the same URL could play with the old scenes, audio or code. The player,
 # the scene code and the live film move under /v/<live>/; the player's relative imports (../lab/<id>/scene.js) follow.
+# the review records of the live version (Studio format: film/<live>/reviews/*.json, each one signed record)
+_recs = [json.load(open(J("film", live, "reviews", f))) for f in sorted(os.listdir(J("film", live, "reviews"))) if f.endswith(".json")] if os.path.isdir(J("film", live, "reviews")) else []
+open(J("site/video/live/reviews.json"), "w").write(json.dumps(_recs, indent=1) + "\n")
 import hashlib
 _h = hashlib.sha256()
 for d in ("site/player", "site/lab", "site/video/live"):
@@ -169,7 +251,18 @@ for src, dst in (("site/player", "player"), ("site/lab", "lab"), ("site/video/li
     shutil.move(J(src), J("site", V, dst))
 sj = J("site", V, "live/scenes.json"); P2 = json.load(open(sj)); P2["brand_logo"] = f"/{V}/player/sws-wordmark-navy.svg"
 json.dump(P2, open(sj, "w"), indent=1, ensure_ascii=False)
+# manifest.json: the files that make the picture and the sound as served, paths relative to the panel's data-root
+# (/v/<live>-<hash>/), digest as in the Studio's _build/build.py (SHA-256 of the lines '<sha256>  <path>\n' in order)
+_sha = lambda b: hashlib.sha256(b).hexdigest()
+_files = ["player/player2.js", "live/scenes.json"] + [f"live/{x['audio']}" for x in P2["scenes"] if x.get("audio")] + ["player/sws-wordmark-navy.svg"]
+_files += sorted(os.path.relpath(os.path.join(r, f), J("site", V)) for r, _, fs in os.walk(J("site", V, "lab")) for f in fs if not f.endswith(".md"))
+_files += ["player/vendor/three-0.187.0/three.module.min.js"]
+_rows = [{"path": f, "sha256": _sha(open(J("site", V, f), "rb").read())} for f in _files]
+_digest = _sha("".join(f"{r['sha256']}  {r['path']}\n" for r in _rows).encode())
+open(J("site", V, "live/manifest.json"), "w").write(json.dumps({"about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
+    "production": "sovereign-creation", "version": live, "digest": _digest, "files": _rows}, indent=1) + "\n")
 t = re.sub(r'src="/v/[^/"]+/player/', 'src="/player/', t)  # an earlier version's address
+t = t.replace("@@V@@", V).replace("@@DIGEST@@", _digest).replace("@@N@@", str(len(_rows)))
 t = re.sub(r'data-src="/v/[^/"]+/live/scenes.json"', 'data-src="live/scenes.json"', t)
 t = t.replace('src="/player/', f'src="/{V}/player/').replace('data-src="live/scenes.json"', f'data-src="/{V}/live/scenes.json"')
 open(p, "w").write(t)
