@@ -100,12 +100,20 @@ form.review button{font:inherit;padding:.35rem .8rem;border:1px solid var(--line
 form.review [data-role=sendbox]{display:grid;gap:.7rem}form.review [data-role=sendbox][hidden]{display:none}
 textarea.out{font:.8rem/1.4 ui-monospace,Menlo,monospace;height:9rem}code.digest{word-break:break-all}
 .review-panel .table{overflow-x:auto;margin-top:1rem}.review-panel table{border-collapse:collapse;font-size:.85rem}.review-panel th,.review-panel td{border-bottom:1px solid var(--line);padding:.3rem .4rem;text-align:left;vertical-align:top}
+.enrol{border-bottom:1px solid var(--line);padding-bottom:.8rem;margin-bottom:.8rem}.enrol h3{margin:.6rem 0 .3rem}
+.enrol img.qr{display:block;width:min(100%,320px);height:auto;image-rendering:pixelated;background:#fff;border-radius:6px}
+.enrol label{display:block;font-weight:600;color:var(--fg);margin-top:.4rem}.enrol label.file{display:inline-flex;gap:.4rem;align-items:center;min-height:44px;font-weight:400}
+.enrol textarea{display:block;width:100%;box-sizing:border-box;font:.8rem/1.4 ui-monospace,Menlo,monospace;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem;min-height:44px}
+.enrol button{font:inherit;padding:.35rem .8rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg);min-height:44px;cursor:pointer}.enrol button.primary{border-color:var(--accent);font-weight:700}
+.enrol .ok{color:var(--accent);font-weight:700}.enrol .bad{color:#b3261e}form.review button:disabled{opacity:.55;cursor:not-allowed}
+@media (prefers-color-scheme:dark){.enrol .bad{color:#ff8a80}}
 /* end video page */
 </style>
-<script type="module" src="/v/v0.12-154de049/player/player2.js"></script>
-<script type="module" src="/v/v0.12-154de049/player/touch.js"></script>
-<script type="module" src="/v/v0.12-154de049/player/record-send.js"></script>
-<script type="module" src="/v/v0.12-154de049/player/review.js"></script>
+<script type="module" src="/v/v0.12-4057650d/player/player2.js"></script>
+<script type="module" src="/v/v0.12-4057650d/player/touch.js"></script>
+<script type="module" src="/v/v0.12-4057650d/player/record-send.js"></script>
+<script type="module" src="/v/v0.12-4057650d/player/review.js"></script>
+<script type="module" src="/v/v0.12-4057650d/player/enrol.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -140,7 +148,7 @@ textarea.out{font:.8rem/1.4 ui-monospace,Menlo,monospace;height:9rem}code.digest
 <p class="draft"><strong>Draft v0.12, not for posting.</strong> Not approved. The voice is made by AI (Mistral Voxtral, a stock voice); no music. Press Play with sound on.</p>
 <h2 id="live">v0.12, played in your browser</h2>
 <p>Drawn on your device by the Studio's player as you watch, from <a href="https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/v0.12/scenes.json">film/v0.12/scenes.json</a> and the scenes in <a href="https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/tree/dev/film/scenes">film/scenes/</a>. Every number on screen comes from <a href="https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/film/data.js">film/data.js</a>, generated from the cells' own git history.</p>
-<section class="player" data-player data-src="/v/v0.12-154de049/live/scenes.json" tabindex="0" aria-label="Player: Yours to keep, v0.12, 1:16">
+<section class="player" data-player data-src="/v/v0.12-4057650d/live/scenes.json" tabindex="0" aria-label="Player: Yours to keep, v0.12, 1:16">
 <div class="stage"><canvas width="720" height="1280" role="img" aria-label="An animation of 8 scenes. Everything it shows and says is in the transcript below."></canvas></div>
 <p class="cap" data-role="caption" aria-hidden="true"></p>
 <div class="bar" role="group" aria-label="Player controls">
@@ -158,22 +166,23 @@ textarea.out{font:.8rem/1.4 ui-monospace,Menlo,monospace;height:9rem}code.digest
 <div data-role="out"></div>
 </section>
 <h2 id="review">Review and approve v0.12</h2>
-<p>Approve signs this exact version (digest shown) with a key kept in your browser and sends it to the film lead, who renders and releases it; or record it with Record and send above.</p>
-<div class="review-panel" data-review data-root="/v/v0.12-154de049/" data-manifest="/v/v0.12-154de049/live/manifest.json" data-approvers="[]">
+<p>Approve signs this exact version (digest shown) with this browser's key, once the film lead has enrolled it with your name, and sends it to the film lead, who renders and releases it; or record it with Record and send above.</p>
+<div class="review-panel" data-review data-root="/v/v0.12-4057650d/" data-manifest="/v/v0.12-4057650d/live/manifest.json" data-approvers="[]">
+<div class="enrol" data-enrol data-agent="cl-1.productions.sovereign-creation" data-receiver="the film lead (cl-1.productions.sovereign-creation)" data-trusted="/v/v0.12-4057650d/player/trusted.json" data-manifest="/v/v0.12-4057650d/live/manifest.json"><p>Your browser key: this needs JavaScript.</p></div>
 <p data-role="files">Checking that the files served are the files of this version.</p>
 <p data-role="verdict"><strong class="wait">Signed for publishing: no.</strong></p>
-<p class="meta">Version digest <code class="digest">75216a7559963bfdfdde6a756bba0bbed7d8497436f2b527a71f529ea233434c</code> over 21 files (<a href="/v/v0.12-154de049/live/manifest.json">manifest.json</a>, <a href="/v/v0.12-154de049/live/reviews.json">reviews.json</a>).</p>
+<p class="meta">Version digest <code class="digest">3a2ccfabb87de804e3f152f6d4ea7cc1a9813618756fc4e519626b236f4aa490</code> over 21 files (<a href="/v/v0.12-4057650d/live/manifest.json">manifest.json</a>, <a href="/v/v0.12-4057650d/live/reviews.json">reviews.json</a>).</p>
 <form class="review">
 <fieldset><legend>Your decision</legend>
 <label><input type="radio" name="decision" value="approve" required> Approve this exact version</label>
 <label><input type="radio" name="decision" value="changes"> Changes wanted</label>
 <label><input type="radio" name="decision" value="comment"> Comment only</label>
 </fieldset>
-<label for="rv-who">Your name <input id="rv-who" type="text" name="reviewer" required autocomplete="name"></label>
+<label for="rv-who">Your name (from your enrolment) <input id="rv-who" type="text" name="reviewer" required autocomplete="name"></label>
 <label for="rv-com">Comments, one a line (optional). Start a line with a scene id and a colon to pin it, for example <code>proof: slower</code> <textarea id="rv-com" name="comments" rows="4"></textarea></label>
 <p><button type="button" data-act="dictate" aria-pressed="false">Speak your comments</button> <span class="meta" data-role="dictnote"></span></p>
-<p><button type="submit" class="primary">Make my key and sign</button></p>
-<p data-role="signmsg" role="status" class="meta">Signing makes a key in this browser (the private half cannot leave it) and signs your decision and comments together with the digest above. Nothing is sent until you press Send.</p>
+<p><button type="submit" class="primary" disabled>Approve and sign</button></p>
+<p data-role="signmsg" role="status" class="meta">Signing uses this browser's enrolled key (the private half cannot leave it) and signs your decision and comments together with the digest above; the record carries your enrolment. Nothing is sent until you press Send.</p>
 <div data-role="sendbox" hidden>
 <label for="rv-svc">SG/Send service <select id="rv-svc"></select></label>
 <label for="rv-tok">Your SG/Send access token (kept in this browser after a send, as for Record and send) <input id="rv-tok" type="password" autocomplete="off" spellcheck="false"></label>
@@ -181,7 +190,7 @@ textarea.out{font:.8rem/1.4 ui-monospace,Menlo,monospace;height:9rem}code.digest
 </div>
 <p class="meta" data-role="sendnote" role="status"></p>
 <label for="rv-rec">Your signed review record <textarea id="rv-rec" class="out" data-role="record" readonly></textarea></label>
-<label for="rv-key">Your public key (proposed on first use; the film lead publishes it after) <textarea id="rv-key" class="out" data-role="pubkey" readonly></textarea></label>
+<label for="rv-key">Your browser key (the one your enrolment names) <textarea id="rv-key" class="out" data-role="pubkey" readonly></textarea></label>
 </form>
 <div class="table" tabindex="0" role="region" aria-label="Reviews of this version"><table data-role="reviews"><caption class="vh">Reviews of this version</caption><thead><tr><th scope="col">Who</th><th scope="col">Says</th><th scope="col">Signature</th><th scope="col">Covers</th><th scope="col">May approve publishing</th><th scope="col">When (UTC)</th><th scope="col">Comments</th></tr></thead><tbody><tr><td colspan="7">Your browser is checking each review record.</td></tr></tbody></table></div>
 </div>

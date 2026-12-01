@@ -1,6 +1,7 @@
 // This cell's copy of the Studio's review.js (Apache-2.0, c.productions), made by tools/video_page.py: the receiver is changed
 // to this cell's film lead (cl-1.productions.sovereign-creation); manifest.json is read from data-manifest; and the record is
-// sent with SG/Send (sgsend.js) instead of the Studio's lane (lane.js), which this cell does not have.
+// sent with SG/Send (sgsend.js) instead of the Studio's lane (lane.js), which this cell does not have. It signs with the
+// browser key enrolled by enrol.js, and the record carries that key and its enrolment.
 // Review and sign-off for one version of a production, on a static site.
 // It checks, in the reader's browser: (1) that the files served now are the files of this version (SHA-256 digest),
 // (2) each review record's signature against a published key (ECDSA P-256, SHA-256). It can also make a signed review
@@ -28,14 +29,6 @@ async function publicKey(rec) {
   if (j.raw_p256) raw = unb64(j.raw_p256); else if (j.ssh) raw = unb64(j.ssh.split(' ')[1]).slice(-65); else throw new Error('no P-256 key in ' + rec.key);
   return { who, key: await crypto.subtle.importKey('raw', raw, ALG, false, ['verify']) };
 }
-const idb = () => new Promise((ok, no) => { const r = indexedDB.open('productions-review', 1); r.onupgradeneeded = () => r.result.createObjectStore('keys'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
-async function myKey() {
-  const db = await idb(), got = await new Promise((ok, no) => { const r = db.transaction('keys').objectStore('keys').get('me'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
-  if (got) return got;
-  const pair = await crypto.subtle.generateKey(ALG, false, ['sign', 'verify']); // the private half cannot be exported from this browser
-  await new Promise((ok, no) => { const t = db.transaction('keys', 'readwrite'); t.objectStore('keys').put(pair, 'me'); t.oncomplete = ok; t.onerror = () => no(t.error); }); return pair;
-}
-
 // The form is wired before the slow checks, so an early press never reloads the page.
 function wire(root, manifest, checked, state) {
   const $ = (q) => root.querySelector(q), form = $('form.review'), outp = $('[data-role=record]'), pub = $('[data-role=pubkey]'), msg = $('[data-role=signmsg]');
@@ -43,14 +36,16 @@ function wire(root, manifest, checked, state) {
     e.preventDefault(); msg.textContent = 'Checking the files.'; await checked; const st = state();
     if (!st.same) { msg.textContent = `Not signed. ${st.note}`; return; }
     try {
-      const pair = await myKey(), raw = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)), fp = (await hexOf(raw)).slice(0, 16), d = new FormData(form);
+      const en = await (await import('./enrol.js')).signer();
+      if (!en) { msg.textContent = 'Not signed: this browser is not enrolled yet (Your browser key, above).'; return; }
+      const fp = en.fp, d = new FormData(form);
       const comments = String(d.get('comments') || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const m = l.match(/^([a-z0-9-]{2,24}):\s*(.+)$/); return m ? { scene: m[1], text: m[2] } : { text: l }; });
-      const name = String(d.get('reviewer')).trim(), slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'reviewer';
-      const payload = JSON.stringify({ type: 'review', production: manifest.production, version: manifest.version, digest: manifest.digest, decision: d.get('decision'), comments, reviewer: name, role: 'person', signed_at: new Date().toISOString() });
-      const signature = b64(new Uint8Array(await crypto.subtle.sign(SIG, pair.privateKey, enc.encode(payload))));
-      outp.value = JSON.stringify({ payload, alg: 'ECDSA-P256-SHA256', signature, key: `/keys/people/${slug}.json` }, null, 1);
-      pub.value = JSON.stringify({ person: name, status: 'proposed', fingerprint: `sha256:${fp}`, raw_p256: b64(raw), how: 'Made in the reviewer’s own browser by the review page (WebCrypto, P-256). The private half cannot be exported from that browser. Only the public half is here.' }, null, 1);
-      msg.textContent = `Signed in this browser with your key ${fp}. Nothing was sent. Hand both texts to your agent: it commits the review record, and (once only, at the owner’s word) your public key.`;
+      const name = en.name;
+      const payload = JSON.stringify({ type: 'review', production: manifest.production, version: manifest.version, digest: manifest.digest, decision: d.get('decision'), comments, reviewer: name, role: 'person', key_fp: en.fp, domain: en.domain, signed_at: new Date().toISOString() });
+      const signature = b64(new Uint8Array(await crypto.subtle.sign(SIG, en.sign, enc.encode(payload))));
+      outp.value = JSON.stringify({ payload, alg: 'ECDSA-P256-SHA256', signature, key: en.code, enrolment: en.enrolment }, null, 1);
+      pub.value = en.qrText;
+      msg.textContent = `Signed in this browser with your enrolled key ${fp}, as ${name}. Nothing is sent until you press Send.`;
       sendBox.hidden = false; sendNote.textContent = 'Signed. Send it to the film lead (cl-1.productions.sovereign-creation) with SG/Send: it is encrypted in this browser first.';
     } catch (err) { msg.textContent = `Could not sign: ${err.message}`; }
   });
@@ -104,7 +99,7 @@ async function mount(root) {
   let approved = false; const body = table.querySelector('tbody'); body.replaceChildren();
   for (const rec of records) {
     const tr = el('tr'); let p = {}, who = rec.key, valid = false, why = '';
-    try { p = JSON.parse(rec.payload); const k = await publicKey(rec); who = k.who; valid = await crypto.subtle.verify(SIG, k.key, unb64(rec.signature), enc.encode(rec.payload)); } catch (e) { why = e.message; }
+    try { p = JSON.parse(rec.payload); const k = rec.enrolment ? await (await import('./enrol.js')).enrolledKey(rec) : await publicKey(rec); who = k.who; valid = await crypto.subtle.verify(SIG, k.key, unb64(rec.signature), enc.encode(rec.payload)); } catch (e) { why = e.message; }
     const covers = p.digest === manifest.digest && p.version === manifest.version && p.production === manifest.production, owner = approvers.includes(rec.key);
     if (valid && covers && same && owner && p.decision === 'approve') approved = true;
     tr.append(el('td', `${p.reviewer || '?'} (${p.role || 'reviewer'})`), el('td', p.decision === 'approve' ? 'Approves' : p.decision === 'changes' ? 'Asks for changes' : 'Comments'), el('td', valid ? `Valid, key of ${who}` : `NOT valid ${why}`, valid ? 'ok' : 'bad'), el('td', covers ? 'This version' : 'Another version', covers ? 'ok' : 'bad'), el('td', owner ? 'Yes' : 'No'), el('td', (p.signed_at || '').replace('T', ' ').slice(0, 16)));

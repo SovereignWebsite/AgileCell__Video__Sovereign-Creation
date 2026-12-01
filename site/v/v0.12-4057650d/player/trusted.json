@@ -1,0 +1,57 @@
+[
+ {
+  "label": "cl-1.creative-director",
+  "bundle": {
+   "v": 1,
+   "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAveaTOEeNqTxFr42+slsy\nRaHx3bW5fNnbP3AHN4jDmsdG7UPi4sfZkZcbuDaCp6RkHVsYoT/aFgtGGyUCIbbO\na65wK8e859Ca5M29JUf3clfaXNcRfHkdwF8kbOF17nvqgSfaFh62+1zqULIMh3Su\nMjYhedq+zFrXVfd3Dm2YHqvgIY/hvSbjaivp9HMTCHusZtzVKAvgeyAaBl78ua6Q\npzuJ1I7zO1NjcBSAyETshsUzzGdYhZ4D6rmUUx8xZAe/MmE2r7D4NPymvfOKQRjM\nGrcy0jJ3x04WjGLlPbskkTH5XMoOlU0gy/xrt1T4lFdA+fn5gkcCJVSqHJq+Skk1\njaw3h6F987YObw4JJPJhsaMTUPityht9JIqX6LnhECwI/RVZZfcgvGJBJKpSesVz\ntgk8sATsNhauwxu+g1LPoMoJIiR/duVTud96v5/I2JV+o6mWYb8TOS8teiAJa6ZN\n5zomSz6sY+d1erJp0e2Yy0Z5DdZdCNcwO7PvW3IOvOONo8Fv8zHupW0TZNuobNLi\nxWQls/1OnQmZtFjcFWbWJH63alVGcmtQeIl861a8dKNI3yYrz0KafO81K4lD2S5J\na20gGDAWKzNmreJjGxZQBDYa9mLZItTHwZwIEqSuDQfqmWsFp+9t4is+FSIU+75U\nUZM/9qZ1DQnYGN+oRWYhM3kCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+   "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENHkHXmz94nEYJmltiH6FVr8A4XD2\nJcjHmlWxOoDQY3J5Q/QQQlT60NJo5Zs4fg+/Yj8Zj4rBtMhmgGa40N6UeA==\n-----END PUBLIC KEY-----\n",
+   "label": "cl-1-creative-director-sovereignwebsite",
+   "fingerprint": "sha256:722c3a3ead065e6b",
+   "signing_fingerprint": "sha256:06c8da63a0723dfa"
+  }
+ },
+ {
+  "label": "cl-1.critic",
+  "bundle": {
+   "v": 1,
+   "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAraHdkW+afwMRfhaYeVSb\nLzxQWPMRd9KnFgT+wzLIZgqyiD3X6U32jnraYaO/y2uDgxzU64j/B/PL9ywE+Vu4\nrFtVgFVnFnIiixsUNJF51RaEnPIW31oiQJDxT/e0Zjzd0LTuB2kNCMjxucNn3w7J\nboopQYnily2J0683Yn1+WhlzyNjArhbW0L6bvOJNQYQNwXyoSgjSm93jjFwomI3W\ntbZFQjN2Sg4xZItE0mSzx5+u6r737iI2JknCbVyfchjcRDfvPmw2e9U9lW2JShWJ\n+pmFY41i+EHbtupQ7M3r8s19c5lUE42vTjVcjW6BOO0fEYloqjpZJTQ6cY6EcqJw\ngakgV7bFDkOsvRNQsXkGAHiVgxYhUM9yvsLmEEq0kNvTWd4ermz2BCDfx036cHg1\nJh5tZYPWcPZKh02MFdUStG6T+m2ypCBdMJts91inZ67ndvyctRp4UfyqIQBRUoWq\noqcpZ6Hu1YfSwYYj+OzGUEfkcdwYTP+0MRG9PJLeNJuAOCmiCt4R2kjHUPj4nTCy\nrr9h9e6LiHNnJaH6QhfkotMbflR1AbZ6kTMpiTdpVje5lhW/ZOdklji53tNnadV/\nbeAOt14U5KJr6ylqHk6g0hHrHAj1/cicb4N/z1MSW03NMitscupuNDl3xIeBdB/4\n7s40Vm616iGXyCiF0jPiWPkCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+   "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExjKOQLIL6yR0CHwTdbdkagPjHfjp\njL81tEUfnHdvvNXCMYsGs3gJgiuKuNbhL35/4FMph/tXtzmHTGr6J9+BUQ==\n-----END PUBLIC KEY-----\n",
+   "label": "cl-1-critic-sovereignwebsite",
+   "fingerprint": "sha256:fb2b02c6016713da",
+   "signing_fingerprint": "sha256:78b5e51de44adac0"
+  }
+ },
+ {
+  "label": "cl-1.design",
+  "bundle": {
+   "v": 1,
+   "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAvCEWYSICiJbmDmze2Tsg\nebya618fQB0ze186xvLHo0FnkZPfyTXhBdSPv+7BfrVEN5Q8IejUCL87S11UlJUI\nny2a5d8Pv68wVqxLKR5XDWiePxI+EowrDDgymCOruDHo1DjSy5rpNP0KKEfUNsXI\nvUlwIOwyw0nLNP2FvJ4+FWe7um53juyEMq2m0XoLAipo4InoFZE5zBWwl3NRsDHC\nK4OqV4KzN+M0X8o/XWOqoo6EDvRWvQMUbjtu5cOm77BZnZr6HHM0iULfSGVnW1MM\nqjfiB1jfk3PbnFkPOLZep3tXVtEtHd9kE6Sv5QPhaRWwGa1Lvvb/Ywoq21IZm1EC\nm0zufgMA5/vnhucb4kqqPXNfF+93Ixi16Vt/q7ComuZB2HDFurmyPX9upT2aOQgU\nPKYib/QKm+7GUppZM0urCq4mSOSQKEqBlxSnO4V4CmgG/NZHZvlMcqWEX44Vtixq\nGNjz6MESrXXm/8JODXTxSHqBfqKZKE82bni8JgwKqNPfPi+i0LXnVdnq/y7nPt0P\nVrVnEbz8Dz09R5M21j+0ldpDd0CAWynhyQRVs/Vuohdkc6o548kEyYSi6CYg1RXB\nnWQ91sCfaZcNrY6M1tCRsBCRDlJZqWeoxF2BtIgj+ETb6A/ZrDK8K7tXX1r9+mw+\nZRaf92geinXAwvip4IJ1pgcCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+   "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7/qHAym6iXGIP7ySpsqvLeJIt1Z2\nQr92atJSVb0zKpJPO8Y1r1mp9Qh9kFWtO+abhsSQB+SUX/2MnK3lFu2Pqg==\n-----END PUBLIC KEY-----\n",
+   "label": "cl-1-design-sovereignwebsite",
+   "fingerprint": "sha256:3b82802c4a846314",
+   "signing_fingerprint": "sha256:f5e1fd6b03005461"
+  }
+ },
+ {
+  "label": "cl-1.productions.sovereign-creation",
+  "bundle": {
+   "v": 1,
+   "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAn7K4QYVT4EvdxPgfTUDK\ns+aFc7KfuO2Md3syl0oboFVz1bIGwQJiFCu6rBTw0wbB6tGLXEVS4dOpoNJ/V1Wx\nRVbcUsHWs9Cm6T/E2RTlG6woD9y+Iynd68sfCY6X1mHTNy9EwVp4XY7XNA8RiItP\ndTtQvTr9Bx6oyNKVCbgi0T8yGu8f6Z4TBCvOch+4ZmMLdHAzCByOVlvvfk+IuMWw\n+vXHdou5hI1exQBzqV+UV923sLPOLWl/e6Z/Cibgpb30a5ad358zHsESeKgytqjl\nSMuccFM2tRWb5vFsCkTp7HK2RImTxrEQm/iLAcWhwXCACIEiL08jnZwNIbGMm7V9\n3BjxhfUxmaZOwogedb+z1UeH1c6iwevm42QIsxVc5N6LGR43Dv1+uqijVW4znE1A\ng0ik0LL3HGZrZYfeRdLQkzGexavcUyJjdRIdbqF+47luLGtROuoAvrumpXnerY7N\nAIVHc7T9uyv+yhM3bZMsR4UPw4iqPjCoVm2sE3b4Z5kdlP5cuaCUzGbXlCvX13d9\nawC0yniR7qZUe9BfIWD8Gylr+H9J+A6v/No2qMn2UzoaQhPgBfSYvF3OaFxSLRfZ\n4+6ogrslDQxQzIDoXaDVdMBFU9NSfexQwE6D27WUFVIdZ/A7o/mYtgfH9TqPHOWB\n2WIAII2oR87V6ePQ3oL77SUCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+   "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAET1/JzUgGCT4/D2csRGTW9YRF6MVU\nKdwniaASNs/obXatV/Q20jZdHfKo+LcXQuQsd5HJ/hX/3v6sSeIhw+PPsw==\n-----END PUBLIC KEY-----\n",
+   "label": "cl-1-productions-sovereign-creation-sovereignwebsite",
+   "fingerprint": "sha256:df27d7cac7fafb4b",
+   "signing_fingerprint": "sha256:29992eb68ee2efc8"
+  }
+ },
+ {
+  "label": "cl-1.writer",
+  "bundle": {
+   "v": 1,
+   "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAntR1ckkBVtt+BWat8Zni\n+r/9bOJJsokmeOsNl2ZTPfpv33PdyaNDwri4YAZRYrrYePe/y81OrKxEiCsMJdt1\nDKTICnAdScoPsso50rbrj3zmfNatV4nfi2CiNJzvSywbmxq3cz6VXG5z5Y7og8q5\nE2HXcIFbsotCb27991KS1Dnw4RyHQ03lprMxWdEXcX8vp6x9BcXP6DZrw9tCQnLT\n0EeEyAIQUeA7pi0TgbOjCuoGi3Ym8nRGt7U9sDPepFXISyP7zdI+fcwgal5S+QOt\n96rtrnW6HQbEqc+6Su/nx9/hLpEuGLOM5oJXFewChk6NHyHHkeHmgT5yH8KoKENl\n2D1zklLS2IQNLmwigCBjtINM65IdD7qDer22X/nzV6tFBdJ6mFLAUKrCFgn/m1gL\nEyvxGMhCr090RAha7/+Lh0p8dMcSefN9ZJiKMOCwvKh+QGRPtaiZqgqlvWfhBqEd\nWptKYUJOyr9pBQX0zq5GH2adhjy2Kn0fjEW19mPAeTPiw72ovLb0ssv04NTXqPxX\nEFzl/3b4gwEAZFcvXO/WM6V0rAbA+Qa/bL8SePRURYbTerKMJlt0tl/UN7uWHLgg\naGr2xtC/fPf3M4Q7KBKvqWktLv/KzrR+wJpxBisBemi1e2cG4+G7w6Uqz1FnNb0G\njS/C0sIyE/PJFrh4CKMJabMCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+   "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEOEnrq9usms4gQCmgJ/APVgxyI+na\n7pCeefyIGdvHR0FgBNdV7OMxdv1hbLGAFh+qd0Jyh+9fF6AqBmNhHVfYIA==\n-----END PUBLIC KEY-----\n",
+   "label": "cl-1-writer-sovereignwebsite",
+   "fingerprint": "sha256:2a814715568efc3b",
+   "signing_fingerprint": "sha256:dcea516c4c66da1e"
+  }
+ }
+]

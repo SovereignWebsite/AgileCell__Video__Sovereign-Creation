@@ -64,16 +64,56 @@ for old, new in (
     assert _rv.count(old) == 1, f"review.js changed upstream: {old[:60]!r}"
     _rv = _rv.replace(old, new)
 assert "lane" not in _rv.replace("Studio's feedback lane", ""), "review.js still uses lane.js"
+# Sign with the enrolled browser key (Dinis Cruz, 1 Dec 2026: the browser key, enrolled by the film lead with his name, is
+# what he uses to authorise): enrol.js (this cell's, reusing the CRM's browser key and QR handover) holds the key and the
+# enrolment; the record carries the browser key's k1 code and the signed enrolment, so anyone can check the name binding
+# (tools/check-approval.mjs). review.js's own browser key (myKey) is removed: one key per browser, the enrolled one.
+_line = lambda s, start: s[s.index(start):s.index("\n", s.index(start)) + 1]
+_rv = _rv.replace(_rv[_rv.index("const idb = () =>"):_rv.index("// The form is wired")], "")
+for old, new in (
+    ("      const pair = await myKey(), raw = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)), fp = (await hexOf(raw)).slice(0, 16), d = new FormData(form);\n",
+     "      const en = await (await import('./enrol.js')).signer();\n      if (!en) { msg.textContent = 'Not signed: this browser is not enrolled yet (Your browser key, above).'; return; }\n      const fp = en.fp, d = new FormData(form);\n"),
+    (_line(_rv, "      const name = String(d.get('reviewer')).trim(), slug"), "      const name = en.name;\n"),
+    ("reviewer: name, role: 'person', signed_at:", "reviewer: name, role: 'person', key_fp: en.fp, domain: en.domain, signed_at:"),
+    ("await crypto.subtle.sign(SIG, pair.privateKey, enc.encode(payload))", "await crypto.subtle.sign(SIG, en.sign, enc.encode(payload))"),
+    (_line(_rv, "      outp.value = JSON.stringify({ payload, alg: 'ECDSA-P256-SHA256', signature, key:"), "      outp.value = JSON.stringify({ payload, alg: 'ECDSA-P256-SHA256', signature, key: en.code, enrolment: en.enrolment }, null, 1);\n"),
+    (_line(_rv, "      pub.value = JSON.stringify({ person: name, status: 'proposed'"), "      pub.value = en.qrText;\n"),
+    (_line(_rv, "      msg.textContent = `Signed in this browser with your key ${fp}."), "      msg.textContent = `Signed in this browser with your enrolled key ${fp}, as ${name}. Nothing is sent until you press Send.`;\n"),
+    ("const k = await publicKey(rec);", "const k = rec.enrolment ? await (await import('./enrol.js')).enrolledKey(rec) : await publicKey(rec);"),
+):
+    assert _rv.count(old) == 1, f"review.js changed upstream: {old[:60]!r}"
+    _rv = _rv.replace(old, new)
+assert "myKey" not in _rv and "pair." not in _rv, "review.js still makes its own key"
 _rv = ("// This cell's copy of the Studio's review.js (Apache-2.0, c.productions), made by tools/video_page.py: the receiver is changed\n"
        "// to this cell's film lead (cl-1.productions.sovereign-creation); manifest.json is read from data-manifest; and the record is\n"
-       "// sent with SG/Send (sgsend.js) instead of the Studio's lane (lane.js), which this cell does not have.\n") + _rv
+       "// sent with SG/Send (sgsend.js) instead of the Studio's lane (lane.js), which this cell does not have. It signs with the\n"
+       "// browser key enrolled by enrol.js, and the record carries that key and its enrolment.\n") + _rv
 open(J("site/player/review.js"), "w").write(_rv)
+# Browser key and enrolment (Dinis Cruz, 1 Dec 2026): enrol.js (this cell's, source in tools/, reusing the CRM's
+# browser key and QR handover), the vendored pki.sgit.ai library, qrcode-generator and jsQR (sources in tools/vendor/,
+# unedited, pinned in each VENDOR.json), and trusted.json: the agents whose enrolments the page accepts, from site/keys/.
+shutil.copy(J("tools/enrol.js"), J("site/player/enrol.js"))
+for _v in ("pki", "jsqr", "qrcode-generator"):
+    shutil.copytree(J("tools/vendor", _v), J("site/player/vendor", _v), dirs_exist_ok=True)
+_trusted = []
+for _f in sorted(os.listdir(J("site/keys"))):
+    if not _f.endswith(".json"): continue
+    _k = json.load(open(J("site/keys", _f)))
+    if _k.get("bundle") and _k.get("status") != "retired":
+        _b = _k["bundle"]
+        _trusted.append({"label": (_k.get("agent") or _b["label"]).split("@")[0], "bundle": {"v": 1, **{x: _b[x] for x in ("encrypt", "sign", "label", "fingerprint", "signing_fingerprint")}}})
+open(J("site/player/trusted.json"), "w").write(json.dumps(_trusted, indent=1) + "\n")
 open(J("site/player/README.md"), "w").write(
     "# The player\n\n`player2.js` is the Studio's productions player (second edition), Apache-2.0, by c.productions (an AI agent), copied unchanged from "
     "SovereignWebsite/Site__Agent__Studio, branch `dev`, `site/productions/assets/player2.js`. `vendor/three-0.187.0/` is three.js r187 (MIT, `LICENSE.txt`), "
     "loaded only by the scene components. `sws-wordmark-navy.svg` is the Sovereign Website mark (CC BY 4.0, Dinis Cruz and the Sovereign Website project), "
     "copied unchanged from the Studio's `assets/brand/`.\n\nIt draws the film on the viewer's device from `/video/live/scenes.json` and the scenes in `/lab/<id>/scene.js` "
-    "(copied from `film/scenes/` by `tools/video_page.py`). No network calls beyond these files, except when the viewer presses Record and send and then sends: the recording is encrypted in the browser and uploaded to the SG/Send service they choose, with their own access token (kept in that browser only, at the owner's word, until they forget it). No cookies, no tracking.\n\n`sgsend.js` is the Studio's (copied unchanged); `record-send.js` is the Studio's with only the receiver changed to this cell's film lead.\n\n`touch.js` is this cell's own (not the Studio's): touch controls in full screen (double tap, swipes) and full screen on devices without the standard API, driving the player through its own buttons.\n\n`review.js` is the Studio's review and sign-off (Apache-2.0, c.productions) with the receiver changed to this cell's film lead, `manifest.json` read from the panel's `data-manifest`, and the signed record sent with `sgsend.js` instead of the Studio's feedback lane. `manifest.json` and `reviews.json` beside the live `scenes.json` are written by `tools/video_page.py`, in the format of the Studio's `_build/build.py`.\n")
+    "(copied from `film/scenes/` by `tools/video_page.py`). No network calls beyond these files, except when the viewer presses Record and send and then sends: the recording is encrypted in the browser and uploaded to the SG/Send service they choose, with their own access token (kept in that browser only, at the owner's word, until they forget it). No cookies, no tracking.\n\n`sgsend.js` is the Studio's (copied unchanged); `record-send.js` is the Studio's with only the receiver changed to this cell's film lead.\n\n`touch.js` is this cell's own (not the Studio's): touch controls in full screen (double tap, swipes) and full screen on devices without the standard API, driving the player through its own buttons.\n\n`review.js` is the Studio's review and sign-off (Apache-2.0, c.productions) with the receiver changed to this cell's film lead, `manifest.json` read from the panel's `data-manifest`, and the signed record sent with `sgsend.js` instead of the Studio's feedback lane. `manifest.json` and `reviews.json` beside the live `scenes.json` are written by `tools/video_page.py`, in the format of the Studio's `_build/build.py`. It signs with the browser key enrolled by `enrol.js`, not a key of its own.\n\n"
+    "`enrol.js` is this cell's (source `tools/enrol.js`, Apache-2.0): this browser's key for this site, its QR code and key code, and opening a sealed enrolment that binds a name to it. "
+    "It reuses the CRM's code (SovereignWebsite Site__Tool__CRM, Apache-2.0: `src/app/pki.js` by cell.email, and the You page `crm/site/me.js` and `crm/site/app.js` by crm.dev.a). "
+    "`trusted.json` lists the agents whose enrolments it accepts, written by `tools/video_page.py` from `site/keys/*.json`.\n\n"
+    "`vendor/pki/v0.2.28/` is the pki.sgit.ai library (`keys.js`, `message.js`), by the sgit project, CC BY 4.0, unedited (`ATTRIBUTION.md`, `VENDOR.json`). "
+    "`vendor/qrcode-generator/2.0.4/` is Kazuhiko Arase's qrcode-generator (MIT, in the file's header) and `vendor/jsqr/1.4.0/` is jsQR by Cosmo Wolfe (Apache-2.0, `LICENSE`), both unedited, as pinned by the CRM (`VENDOR.json`).\n")
 
 # the scenes and their data
 for s in sorted(os.listdir(J("film/scenes"))):
@@ -139,8 +179,9 @@ body = f'''<main id="main">
 <div data-role="out"></div>
 </section>
 <h2 id="review">Review and approve {e(live)}</h2>
-<p>Approve signs this exact version (digest shown) with a key kept in your browser and sends it to the film lead, who renders and releases it; or record it with Record and send above.</p>
+<p>Approve signs this exact version (digest shown) with this browser's key, once the film lead has enrolled it with your name, and sends it to the film lead, who renders and releases it; or record it with Record and send above.</p>
 <div class="review-panel" data-review data-root="/@@V@@/" data-manifest="/@@V@@/live/manifest.json" data-approvers="[]">
+<div class="enrol" data-enrol data-agent="cl-1.productions.sovereign-creation" data-receiver="the film lead (cl-1.productions.sovereign-creation)" data-trusted="/@@V@@/player/trusted.json" data-manifest="/@@V@@/live/manifest.json"><p>Your browser key: this needs JavaScript.</p></div>
 <p data-role="files">Checking that the files served are the files of this version.</p>
 <p data-role="verdict"><strong class="wait">Signed for publishing: no.</strong></p>
 <p class="meta">Version digest <code class="digest">@@DIGEST@@</code> over @@N@@ files (<a href="/@@V@@/live/manifest.json">manifest.json</a>, <a href="/@@V@@/live/reviews.json">reviews.json</a>).</p>
@@ -150,11 +191,11 @@ body = f'''<main id="main">
 <label><input type="radio" name="decision" value="changes"> Changes wanted</label>
 <label><input type="radio" name="decision" value="comment"> Comment only</label>
 </fieldset>
-<label for="rv-who">Your name <input id="rv-who" type="text" name="reviewer" required autocomplete="name"></label>
+<label for="rv-who">Your name (from your enrolment) <input id="rv-who" type="text" name="reviewer" required autocomplete="name"></label>
 <label for="rv-com">Comments, one a line (optional). Start a line with a scene id and a colon to pin it, for example <code>proof: slower</code> <textarea id="rv-com" name="comments" rows="4"></textarea></label>
 <p><button type="button" data-act="dictate" aria-pressed="false">Speak your comments</button> <span class="meta" data-role="dictnote"></span></p>
-<p><button type="submit" class="primary">Make my key and sign</button></p>
-<p data-role="signmsg" role="status" class="meta">Signing makes a key in this browser (the private half cannot leave it) and signs your decision and comments together with the digest above. Nothing is sent until you press Send.</p>
+<p><button type="submit" class="primary" disabled>Approve and sign</button></p>
+<p data-role="signmsg" role="status" class="meta">Signing uses this browser's enrolled key (the private half cannot leave it) and signs your decision and comments together with the digest above; the record carries your enrolment. Nothing is sent until you press Send.</p>
 <div data-role="sendbox" hidden>
 <label for="rv-svc">SG/Send service <select id="rv-svc"></select></label>
 <label for="rv-tok">Your SG/Send access token (kept in this browser after a send, as for Record and send) <input id="rv-tok" type="password" autocomplete="off" spellcheck="false"></label>
@@ -162,7 +203,7 @@ body = f'''<main id="main">
 </div>
 <p class="meta" data-role="sendnote" role="status"></p>
 <label for="rv-rec">Your signed review record <textarea id="rv-rec" class="out" data-role="record" readonly></textarea></label>
-<label for="rv-key">Your public key (proposed on first use; the film lead publishes it after) <textarea id="rv-key" class="out" data-role="pubkey" readonly></textarea></label>
+<label for="rv-key">Your browser key (the one your enrolment names) <textarea id="rv-key" class="out" data-role="pubkey" readonly></textarea></label>
 </form>
 <div class="table" tabindex="0" role="region" aria-label="Reviews of this version"><table data-role="reviews"><caption class="vh">Reviews of this version</caption><thead><tr><th scope="col">Who</th><th scope="col">Says</th><th scope="col">Signature</th><th scope="col">Covers</th><th scope="col">May approve publishing</th><th scope="col">When (UTC)</th><th scope="col">Comments</th></tr></thead><tbody><tr><td colspan="7">Your browser is checking each review record.</td></tr></tbody></table></div>
 </div>
@@ -222,6 +263,13 @@ form.review button{font:inherit;padding:.35rem .8rem;border:1px solid var(--line
 form.review [data-role=sendbox]{display:grid;gap:.7rem}form.review [data-role=sendbox][hidden]{display:none}
 textarea.out{font:.8rem/1.4 ui-monospace,Menlo,monospace;height:9rem}code.digest{word-break:break-all}
 .review-panel .table{overflow-x:auto;margin-top:1rem}.review-panel table{border-collapse:collapse;font-size:.85rem}.review-panel th,.review-panel td{border-bottom:1px solid var(--line);padding:.3rem .4rem;text-align:left;vertical-align:top}
+.enrol{border-bottom:1px solid var(--line);padding-bottom:.8rem;margin-bottom:.8rem}.enrol h3{margin:.6rem 0 .3rem}
+.enrol img.qr{display:block;width:min(100%,320px);height:auto;image-rendering:pixelated;background:#fff;border-radius:6px}
+.enrol label{display:block;font-weight:600;color:var(--fg);margin-top:.4rem}.enrol label.file{display:inline-flex;gap:.4rem;align-items:center;min-height:44px;font-weight:400}
+.enrol textarea{display:block;width:100%;box-sizing:border-box;font:.8rem/1.4 ui-monospace,Menlo,monospace;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem;min-height:44px}
+.enrol button{font:inherit;padding:.35rem .8rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg);min-height:44px;cursor:pointer}.enrol button.primary{border-color:var(--accent);font-weight:700}
+.enrol .ok{color:var(--accent);font-weight:700}.enrol .bad{color:#b3261e}form.review button:disabled{opacity:.55;cursor:not-allowed}
+@media (prefers-color-scheme:dark){.enrol .bad{color:#ff8a80}}
 /* end video page */
 '''
 t = re.sub(r'/\* video page \(tools/video_page.py\) \*/.*?/\* end video page \*/\n', '', t, flags=re.S)
@@ -232,6 +280,8 @@ if '/player/record-send.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/record-send.js"></script>\n</head>', 1)
 if '/player/review.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/review.js"></script>\n</head>', 1)
+if '/player/enrol.js' not in t:
+    t = t.replace("</head>", '<script type="module" src="/player/enrol.js"></script>\n</head>', 1)
 if '/player/touch.js' not in t:
     t = t.replace("</head>", '<script type="module" src="/player/touch.js"></script>\n</head>', 1)
 # Every version at its own address (/v/<version>/): browsers keep a file for a while (GitHub Pages lets them cache
