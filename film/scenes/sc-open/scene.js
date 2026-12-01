@@ -36,16 +36,18 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const seg = (t, a, b) => sstep((t - a) / (b - a));
 
 // design pixels. cov: main folder at frame 0 (c0), eased (c1, portrait only), middle (mid); copy offsets; end/cred poses and text.
+// v0.12 cover (cl-1.design): title and headline y are alphabetic baselines; title 700, letter-spacing 0, leading about 1.09; headline 600
+// with "yours" 700; the opening folder is shorter (no JSON lines, closed) and the copy smaller (cw0, ch0 at off0) so nothing sits below y 880.
 const LAY = {
   port: { DW: 720, DH: 1280, line: 896,
-    title: { x: 360, y: [330, 412], lines: ['Sovereign', 'Website'], size: 86, maxW: 608 }, head: { x: 360, y: [471, 510], size: 36, al: 'c', maxW: 608 },
-    c0: [279, 733, 430, 280], c1: [279, 733, 430, 280], mid: [285, 545, 430, 295], cw: 140, ch: 96, off: [302, 72], rest2: [300, 115],
+    title: { x: 360, y: [364, 460], lines: ['Sovereign', 'Website'], size: 88, maxW: 608 }, head: { x: 360, y: [536, 586], size: 40, al: 'c', maxW: 608 },
+    c0: [290, 743, 420, 222], c1: [290, 743, 420, 222], cut: [1, 46], mid: [285, 545, 430, 295], cw: 140, ch: 96, off: [302, 72], rest2: [300, 115], cw0: 110, ch0: 76, off0: [293, 61],
     rent: [['dashboard', 230, 190, 200, 11.3], ['server', 230, 470, 246, 11.6], ['database', 130, 585, 652, 11.8]],
     end: { f: [360, 233, 240, 110], head: [360, 347], sub: [360, 430, 36], addr: [[360, 535], [360, 577]], llms: [360, 645], src: [360, 705], split: true },
     cred: { f: [360, 225, 180, 100], title: [[360, 330], [360, 374]], ids: [90, 440, 54], voice: [360, 720], src: [[360, 770], [360, 806]], al: 'c', srcSplit: true } },
   land: { DW: 1280, DH: 720, line: 504,
-    title: { x: 64, y: [150, 250], lines: ['Sovereign', 'Website'], size: 100, maxW: 600 }, head: { x: 64, y: [352, 410], size: 48, al: 'l', maxW: 600 },
-    c0: [880, 325, 410, 310], c1: [880, 325, 410, 310], mid: [640, 255, 410, 310], cw: 128, ch: 90, off: [270, 120], rest2: [290, 120],
+    title: { x: 64, y: [186, 295], lines: ['Sovereign', 'Website'], size: 100, maxW: 600 }, head: { x: 64, y: [380, 440], size: 48, al: 'l', maxW: 600 },
+    c0: [880, 325, 410, 310], c1: [880, 325, 410, 310], mid: [640, 255, 410, 310], cw: 128, ch: 90, off: [270, 120], rest2: [290, 120], cw0: 128, ch0: 90, off0: [270, 120],
     rent: [['dashboard', 230, 245, 185, 11.3], ['server', 230, 1035, 430, 11.6], ['database', 130, 245, 430, 11.8]],
     end: { f: [640, 130, 200, 100], head: [640, 300], sub: [640, 362, 36], addr: [[640, 414]], llms: [640, 452], src: [640, 488], split: false },
     cred: { f: [220, 290, 300, 170], title: [[440, 150]], ids: [470, 215, 50], voice: [440, 440], src: [[440, 485]], al: 'l', srcSplit: false } },
@@ -61,6 +63,30 @@ function headLine(ctx, s, x, y, size, al, a = 1) {
   const m = s.match(/^(.*?)(\b[Yy]ours\b)(.*)$/), parts = m ? [[m[1], C.text], [m[2], C.amber], [m[3], C.text]] : [[s, C.text]];
   const tot = parts.reduce((n, p) => n + ctx.measureText(p[0]).width, 0); let px = al === 'c' ? x - tot / 2 : x;
   for (const [str, col] of parts) { ctx.fillStyle = col; ctx.fillText(str, px, y); px += ctx.measureText(str).width; }
+  ctx.restore();
+}
+// the cover's headline line (v0.12): alphabetic baseline, weight 600, the word "yours" 700 in amber, letter-spacing 0
+// the opening folder, shortened without scaling (v0.12): the kit sets the front at 0.36 of the height, so the cover draws the
+// folder twice and drops `cut` px of the back panel's inner area just under the sheet name (row S below the top): the part above
+// row S is drawn `cut` px lower, the rest stays. The cut runs across plain paper and the straight sides only; it eases to 0 by 4.1 s.
+// cs = [a, S]: the kept part restarts a px above the front's top edge; k scales the cut (1 at the opening, 0 from 4.1 s).
+function folderCut(ctx, cs, k, o) {
+  if (!cs) return K.drawFolder(ctx, o);
+  const T0 = Math.round(o.y - o.h / 2), fT = Math.round(T0 + o.h * (0.36 + 0.27 * (o.open || 0))), cut = Math.round((fT - cs[0] - T0 - cs[1]) * k);
+  if (cut < 1) return K.drawFolder(ctx, o);
+  const Ys = fT - cs[0], BIG = 1e4; // the seam stays put, so as the cut eases out the sheet slides up from behind it
+  ctx.save(); ctx.beginPath(); ctx.rect(-BIG, Ys, 2 * BIG, 2 * BIG); ctx.clip(); const b = K.drawFolder(ctx, o); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(-BIG, -BIG, 2 * BIG, BIG + Ys); ctx.clip(); ctx.translate(0, cut); K.drawFolder(ctx, o); ctx.restore();
+  const ao = ctx.createLinearGradient(0, fT - 18, 0, fT); ao.addColorStop(0, 'rgba(4,10,26,0)'); ao.addColorStop(1, 'rgba(4,10,26,0.5)'); // the kit's shade above the front, which the cut removed
+  ctx.save(); ctx.globalAlpha = o.alpha ?? 1; ctx.fillStyle = ao; ctx.fillRect(b.left + 8, fT - 18, o.w - 16, Ys - (fT - 18)); ctx.restore();
+  return { ...b, top: b.top + cut };
+}
+function coverLine(ctx, s, x, y, size, al) {
+  ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  const m = s.match(/^(.*?)(\b[Yy]ours\b)(.*)$/), parts = m ? [[m[1], C.text, 600], [m[2], C.amber, 700], [m[3], C.text, 600]] : [[s, C.text, 600]];
+  const wd = (p) => { ctx.font = `${p[2]} ${size}px ${FONT}`; return ctx.measureText(p[0]).width; };
+  const tot = parts.reduce((n, p) => n + wd(p), 0); let px = al === 'c' ? x - tot / 2 : x;
+  for (const p of parts) { const w = wd(p); ctx.fillStyle = p[1]; ctx.fillText(p[0], px, y); px += w; }
   ctx.restore();
 }
 
@@ -84,8 +110,8 @@ export async function create({ canvas, THREE, reduced }) {
     const tE = seg(t, 13.0, 13.4), tM = seg(t, 3.0, 4.1), uP = port ? seg(t, 0, 0.5) : 0, isC = t >= 26.3;
     const lm = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
     let P = lm(L.c0, L.c1, uP); P = lm(P, L.mid, tM); P = lm(P, L.end.f, tE); if (isC) P = L.cred.f.slice();
-    const bob = Math.sin(t * 0.9) * 4 * gm * (1 - tE);
-    const opCover = lerp(0.25, 0.6, seg(t, 6.75, 8.25)), op = isC ? 0 : opCover * (1 - tE);
+    const bob = Math.sin(t * 0.9) * 4 * gm * (1 - tE) * (port ? lerp(-1, 1, tM) : 1); // portrait cover: the bob lifts, so the opening stays above y 880
+    const opCover = lerp(0.25, 0.6, seg(t, 6.75, 8.25)) * (port ? seg(t, 3.0, 4.1) : 1), op = isC ? 0 : opCover * (1 - tE);
     const coverA = 1 - tE;
     const [cx, cy0, fw, fh] = P, cy = cy0 + bob;
     const light = ctx.createRadialGradient(cx, cy, 20, cx, cy, DH * 0.42);
@@ -96,15 +122,18 @@ export async function create({ canvas, THREE, reduced }) {
 
     // ---- the hero folder (the cell's own, signed). On the cover it has the tab "Sovereign-Creation"; later it is small and plain.
     const coverish = !isC && t < 13.0, small = fw < 330;
-    const bounds = K.drawFolder(ctx, { x: cx, y: cy, w: fw, h: fh, label: coverish && !small ? TAB : '', sheets: small ? [] : FILES, lines: small ? [] : ['{', '  "cell": "' + cell.repo.split('/')[1] + '",', '  "title": "Sovereign creation",'], open: op, signed: true, tone: 'main', seal: 'front', plate: false, detail: fw < 160 ? 'low' : 'full', alpha: 1 });
+    const bounds = folderCut(ctx, port && L.cut ? L.cut : null, 1 - tM, { x: cx, y: cy, w: fw, h: fh, label: coverish && !small ? TAB : '', sheets: small ? [] : FILES, lines: small ? [] : ['{', '  "cell": "' + cell.repo.split('/')[1] + '",', '  "title": "Sovereign creation",'], open: op, signed: true, tone: 'main', seal: 'front', plate: false, detail: fw < 160 ? 'low' : 'full', alpha: 1 });
     const frontTop = Math.round(cy - fh / 2 + fh * (0.36 + 0.27 * op)), nA0 = (1 - seg(t, 3.6, 4.1)) * coverA * (isC ? 0 : 1);
 
     // ---- inside the folder: "AI agent team" and the three lights, first as roles, then as the real ids
     if (nA0 > 0.001 && fw > 330) {
       ctx.save(); ctx.globalAlpha = nA0;
-      const rows = [['designer', 'cl-1.design', 1], ['critic', 'cl-1.critic', 2], ['writer', 'cl-1.writer', 3]], R = 6, pr = Math.max(46, K.lightPitch(R)), y0 = frontTop + 36;
-      const roleA = 1 - seg(t, 1.75, 2.15), idA = seg(t, 2.15, 2.55), ro = R * 3.3, lx = cx - fw / 2 + 8 + 20 + ro;
-      txt(ctx, 'AI agent', cx + fw / 2 - 8 - 20 - 62, frontTop + 52, 28, C.text, { w: 700 }); txt(ctx, 'team', cx + fw / 2 - 8 - 20 - 62, frontTop + 86, 28, C.text, { w: 700 });
+      const rows = [['designer', 'cl-1.design', 1], ['critic', 'cl-1.critic', 2], ['writer', 'cl-1.writer', 3]], R = 6, pr = Math.max(46, K.lightPitch(R));
+      const roleA = 1 - seg(t, 1.75, 2.15), idA = seg(t, 2.15, 2.55), ro = R * 3.3, B0 = Math.round(cy - fh / 2) + fh, yc = (frontTop + B0) / 2;
+      const y0 = port ? yc - pr : frontTop + 36, lx = port ? cx - fw / 2 + 8 + 6 + ro : cx - fw / 2 + 8 + 20 + ro;
+      if (port) { ctx.font = `700 28px ${FONT}`; const tx = cx + fw / 2 - 8 - 14 - ctx.measureText('AI agent').width;
+        txt(ctx, 'AI agent', tx, yc - 32, 28, C.text, { w: 700, al: 'left' }); txt(ctx, 'team', tx, yc + 2, 28, C.text, { w: 700, al: 'left' }); }
+      else { txt(ctx, 'AI agent', cx + fw / 2 - 8 - 20 - 62, frontTop + 52, 28, C.text, { w: 700 }); txt(ctx, 'team', cx + fw / 2 - 8 - 20 - 62, frontTop + 86, 28, C.text, { w: 700 }); }
       rows.forEach(([role, id, ci], i) => {
         const col = AGENT_COLS[IDS.indexOf(id)] ?? AGENT_COLS[ci], y = y0 + i * pr, pulse = 0.45 + 0.4 * Math.sin(t * 2.2 + i * 1.3) * gm, ph = t * 0.5 * gm + i;
         if (roleA > 0.001) K.drawLight(ctx, { x: lx, y, r: R, color: col, name: role, alpha: roleA, pulse, phase: ph, nameSize: 24 });
@@ -115,15 +144,17 @@ export async function create({ canvas, THREE, reduced }) {
 
     // ---- the copy: smaller, cooler, with its own tab; a dotted trail runs to it from the folder
     let cA = 0, ccx = 0, ccy = 0;
-    const rest1 = [cx + L.off[0], cy + L.off[1]];
+    const rest1 = [cx + L.off0[0], cy + L.off0[1]];
     if (t < 8.6) { cA = 1 - seg(t, 2.3, 2.8); ccx = rest1[0] + Math.sin(t * 0.8) * 3 * gm + gm * 3; ccy = rest1[1] + Math.sin(t * 0.6 + 1) * 3 * gm; }
     else { const q = seg(t, 8.6, 11.1); cA = sstep((t - 8.6) / 0.5); const r2 = [cx + L.rest2[0], cy + L.rest2[1]], b0 = [cx + fw / 2 + 70, cy + 95];
       ccx = lerp(b0[0], r2[0], q) + gm * 2; ccy = lerp(b0[1], r2[1], q) + Math.sin(t * 0.8) * 3; }
     cA *= (1 - seg(t, 10.6, 11.2)); if (isC) cA = 0;
     if (cA > 0.001) {
       const trailA = cA * (t < 8.6 ? 1 : seg(t, 9.0, 10.2));
-      if (trailA > 0.01) K.drawTrail(ctx, { x1: bounds.right - 8, y1: cy - fh * 0.22, x2: ccx, y2: ccy - L.ch / 2 - 18, color: C.cool, alpha: trailA * 0.95, phase: t * 0.8 * gm });
-      K.drawFolder(ctx, { x: ccx, y: ccy, w: L.cw, h: L.ch, sheets: FILES, tone: 'copy', detail: 'low', alpha: cA });
+      const early = t < 8.6, cw = early ? L.cw0 : L.cw, ch = early ? L.ch0 : L.ch;
+      if (trailA > 0.01) { if (early && port) K.drawTrail(ctx, { x1: bounds.right + 3, y1: ccy - 6, x2: ccx - cw / 2 - 3, y2: ccy - 6, color: C.cool, alpha: trailA * 0.95, phase: t * 0.8 * gm });
+        else K.drawTrail(ctx, { x1: bounds.right - 8, y1: cy - fh * 0.22, x2: ccx, y2: ccy - ch / 2 - 18, color: C.cool, alpha: trailA * 0.95, phase: t * 0.8 * gm }); }
+      K.drawFolder(ctx, { x: ccx, y: ccy, w: cw, h: ch, sheets: FILES, tone: 'copy', detail: 'low', alpha: cA });
     }
 
     // ---- "no servers to rent" (no@11.54, servers@11.84, rent@12.34, measured): the rented things stand round the folder, each fully in view and
@@ -142,9 +173,10 @@ export async function create({ canvas, THREE, reduced }) {
     if (hA > 0.001) {
       const H = L.head; ctx.save(); ctx.globalAlpha = hA; ctx.translate(0, hy);
       ctx.font = `700 ${H.size}px ${FONT}`; const fit = Math.min(1, H.maxW / Math.max(...HEADLINE.map((s) => ctx.measureText(s).width))), size = Math.round(H.size * fit);
-      HEADLINE.forEach((s, i) => headLine(ctx, s, H.x, H.y[i], size, H.al));
+      HEADLINE.forEach((s, i) => coverLine(ctx, s, H.x, H.y[i], size, H.al));
       const T = L.title; ctx.font = `700 ${T.size}px ${FONT}`; const tSize = Math.round(T.size * Math.min(1, T.maxW / Math.max(...T.lines.map((s) => ctx.measureText(s).width))));
-      T.lines.forEach((s, i) => txt(ctx, s, T.x, T.y[i], tSize, C.text, { w: 800, al: H.al === 'c' ? 'center' : 'left' }));
+      ctx.font = `700 ${tSize}px ${FONT}`; ctx.textBaseline = 'alphabetic'; ctx.textAlign = H.al === 'c' ? 'center' : 'left'; ctx.fillStyle = C.text; if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      T.lines.forEach((s, i) => ctx.fillText(s, T.x, T.y[i]));
       ctx.restore();
     }
 

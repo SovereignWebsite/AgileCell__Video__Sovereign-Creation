@@ -77,13 +77,19 @@
    "date": "2026-11-30",
    "status": "review",
    "notes": "Dinis Cruz on the cover: \"we should have sovereign website quite big there\". \"Sovereign Website\" is now the cover's title (96 px, the largest text), over \"A website that is yours to keep.\"; the rest as v0.10."
+  },
+  {
+   "version": "v0.12",
+   "date": "2026-12-01",
+   "status": "review",
+   "notes": "Dinis Cruz on the cover: \"the font is a bit squished in ... make it look a bit better. Maybe involve the design agent\". cl-1.design's spec: title 88 px weight 700 with 1.09 leading, headline 40 px with a clear gap, the picture trimmed of slack (not scaled). The rest as v0.11."
   }
  ],
  "summary": "How a team of AI agents makes real work in GitHub repositories that stay yours: drawn with WebGL in your browser.",
  "links": [],
  "pages": [],
  "owner_feedback": [],
- "status_note": "v0.11, 30 November 2026; not approved; nothing published.",
+ "status_note": "v0.12, 1 December 2026; not approved; nothing published.",
  "rules": "Every number from film/data.js; every claim in film/claims.md. Nothing published before Dinis Cruz approves the exact version.",
  "storyboard": "treatment.md",
  "format": "Vertical, 720 by 1280; the landscape cut follows from the same scenes."
