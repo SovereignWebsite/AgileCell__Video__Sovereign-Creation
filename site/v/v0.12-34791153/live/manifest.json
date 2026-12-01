@@ -2,7 +2,7 @@
  "about": "The files that make this version's picture and sound. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. A review signs this digest.",
  "production": "sovereign-creation",
  "version": "v0.12",
- "digest": "3a2ccfabb87de804e3f152f6d4ea7cc1a9813618756fc4e519626b236f4aa490",
+ "digest": "914d78c10693e7f91f657e31d942ae9a70a1324b5219dce595038f0da44f01bf",
  "files": [
   {
    "path": "player/player2.js",
@@ -10,7 +10,7 @@
   },
   {
    "path": "live/scenes.json",
-   "sha256": "1b6b45d352bec4ea4d48012b629a6187ee952a0db43ad9cb89699ea055421f9f"
+   "sha256": "7aaff9ba889ffbf99c004a72796ae82ca0ad86cdcecd7140a647d4ad69ab7461"
   },
   {
    "path": "live/audio/01-cover.mp3",

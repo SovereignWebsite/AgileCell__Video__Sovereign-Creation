@@ -1,0 +1,18 @@
+[
+ {
+  "payload": "{\"type\":\"review\",\"production\":\"sovereign-creation\",\"version\":\"v0.12\",\"digest\":\"3a2ccfabb87de804e3f152f6d4ea7cc1a9813618756fc4e519626b236f4aa490\",\"decision\":\"approve\",\"comments\":[],\"reviewer\":\"Dinis Cruz\",\"role\":\"person\",\"key_fp\":\"sha256:7373bb0407569ae7\",\"domain\":\"sovereign-creation.video.cells.sovereignweb.site\",\"signed_at\":\"2026-12-01T01:46:58.098Z\"}",
+  "alg": "ECDSA-P256-SHA256",
+  "signature": "7+qiicldYQ/d5HZ+NIIrQhPE242PZbSiTf1Lf/2fjpPTHoGJHlpJlhInHF5dTrmK+X3SyX+n/CeKWOjjhLXvFA==",
+  "key": "k1.MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAxf2g5L8pEb16NkQJXsx_FC236Sj8f_XT1b4zsWRCCo8ndnDHp7qy8mn8i-0Bp5CakbHaAjABrZ6TRwT4c2sTOaDfpQkPNxYYx87FVQa0Cou0C5nns_G6QMmEuGh9viUtzAYKP-dPzeMiEiXr3fQFQAD62XBtuomffQ4EnJlhvrVk7mLwkLQQJu4Bl6uQXY_GGAXo4Ez9CYNm2etrlHYy7eNNSvtzI7ku5ayu902ab2ROw9IgS0VVMuzrfJEQlXi0Y2bN1_dQhUl7DlQzuAh5zeHvTWEE2l2VA7A1i_CDJt-9U1vngunhuNx9BuhbzH6NtgV_f3i_f1Y_AlM5-p2IXYrH9NrYUklA-NxSXQ7_e_cYxFYT4MWb2B-2MnfwUUiy-x0OJSJ3_Qe_bVUzNhHGq2vQRm15sGraebne1AqUs5Y_XOV0oQJl3YparjLciPFvGYKxXwv4eQffHgRFNes2uqldw9hQZ0B19omojtVgUNFEzyq672feWtDrsSEnKpw0Cyj-yQwRyMyFvW2pcC8LYnKiYlgIO90ilOgqRKjzxe2RlDtNvudBrToaSLlZu9zcdsdcBuCPY5aGAHSRmK3BW5K-K3C97Xpz4nRT7terxawPVXcHuPIypV-OponzDG5cN2ocxsPPCb9fIe9DGwPOCFr1Vwzya6VqMsNP8EumgcsCAwEAAQ.MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7T_4wh5yqT_lvLmkp09QIphAiOtfVSHcYfJt-pYcx2tewhiQ-k9W7sBZ_4JSXoJEp9FDz1l7lbG8CgAK_RHtGg.UmV2aWV3IGtleSwgc292ZXJlaWduLWNyZWF0aW9uLnZpZGVvLmNlbGxzLnNvdmVyZWlnbndlYi5zaXRl",
+  "enrolment": {
+   "v": 1,
+   "kind": "pki.sgit.ai/message/v1",
+   "to": "sha256:7373bb0407569ae7",
+   "at": "2026-12-01T01:42:23Z",
+   "text": "{\"kind\":\"sws.enrolment/v1\",\"name\":\"Dinis Cruz\",\"domain\":\"sovereign-creation.video.cells.sovereignweb.site\",\"key\":\"sha256:7373bb0407569ae7\",\"by\":\"cl-1.productions.sovereign-creation\"}",
+   "expires": "2026-12-08T01:42:23Z",
+   "from": "sha256:29992eb68ee2efc8",
+   "sig": "A+SPS+mjqdQC5Absvc+BSlDkKXq92pGUUzALbEMx4fidcOV9whPwwCJgOk0zTVr2Ir54vTLN7j6MspZw71v9Vg=="
+  }
+ }
+]
