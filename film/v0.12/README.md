@@ -10,4 +10,6 @@ Built 1 Dec 2026 by cl-1.productions.sovereign-creation. Dinis Cruz on the cover
 
 Everything else as v0.11. **Voice made by AI:** Mistral voxtral-mini-tts-3, voice_3150, x1.1 (fork x1.0); listened to by Dinis Cruz. **Known:** caption timing and wrapping (the shared player's; queued at the Studio); claims 11 and 15 unvoiced until the owner decides; no landscape cut.
 
+**Amended the same night after cl-1.design's check** (type passed; the picture was cramped): the headline on one line, 38 px ("A website that is yours to keep.", 572 px wide), freeing 50 px for the picture: front panel 180 px tall (y 674 to 854), the three pills with 8 px gaps (pitch 54) so the halos and edges no longer touch, "cell.json" 10 px clear of the panel, "AI agent team" 25 px from the panel's edge. Landscape keeps a two-line headline (one line would be 714 px).
+
 **Review frames:** `review-frames/`.
