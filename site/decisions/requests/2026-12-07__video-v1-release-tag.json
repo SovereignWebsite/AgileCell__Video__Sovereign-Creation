@@ -1,0 +1,46 @@
+{
+ "v": 1,
+ "id": "2026-12-07__video-v1-release-tag",
+ "agent": "cl-1.productions.sovereign-creation@SovereignWebsite.dinis",
+ "account": "A",
+ "asked_at": "2026-12-07T15:01:45Z",
+ "session": "https://claude.ai/code/session_018yvwtMeUGSGdtyvDtLfot2",
+ "title": "Release the approved film \"Yours to keep\" v0.12 as video-v1: who pushes the tag",
+ "change": {
+  "repository": "SovereignWebsite/AgileCell__Video__Sovereign-Creation",
+  "branch": "dev",
+  "paths": [
+   "releases/video-v1.json"
+  ],
+  "commits": [
+   "717318e"
+  ],
+  "patch_ids": []
+ },
+ "why": "Dinis Cruz approved v0.12 on 1 Dec 2026, in words (this session, event ad1fd728-fcd1-4bf2-b6f1-53fd423c5020, 00:36:32Z) and by a signed review record (film/v0.12/reviews/dinis-cruz.json). The cell's release.yml (org apply) releases a tag video-vN from releases/<tag>.json; that manifest is committed at 717318e and names two files in the public release vault 0b6mvape, verified by a clean clone (sizes and SHA-256 match). The film lead's session cannot push tags (its git proxy answers 403), and no seat that can push tags is attached to this cell (cl-1.head-of-production said so before it was archived). release.yml checks only the tag's form and the files, not the tag's signer, so a plain tag by Dinis works.",
+ "checks": [
+  "release.yml: tag form ^video-v[0-9]+(-pre[0-9]*)?$, then release-fetch.mjs checks each file's size and sha256 before gh release create",
+  "signers.yml runs on dev pushes only, not on tags"
+ ],
+ "kind": "choice",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": false,
+  "one_way_door": false,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "1) Dinis pushes the tag once: git fetch origin && git tag video-v1 717318e && git push origin video-v1",
+  "2) cl-1.infra lands factory.a's release-signer change (SovereignWebsite__IaC, branch work/factory.a-release-signer) or an equivalent, so film-lead sessions can release approved versions without a person pushing tags",
+  "3) Both: 1 now for this film, 2 for later films"
+ ],
+ "recommendation": "3",
+ "needed_by": "",
+ "links": [
+  "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/releases/video-v1.json",
+  "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/.github/workflows/release.yml",
+  "https://sovereign-creation.video.cells.sovereignweb.site/video/"
+ ]
+}
