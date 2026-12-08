@@ -299,7 +299,11 @@ V = f"v/{live}-{_h.hexdigest()[:8]}"  # a version amended in place still gets a 
 shutil.rmtree(J("site/v"), ignore_errors=True); os.makedirs(J("site", V))
 for src, dst in (("site/player", "player"), ("site/lab", "lab"), ("site/video/live", "live")):
     shutil.move(J(src), J("site", V, dst))
-sj = J("site", V, "live/scenes.json"); P2 = json.load(open(sj)); P2["brand_logo"] = f"/{V}/player/sws-wordmark-navy.svg"
+# The wordmark is served from a fixed address (/brand/), so scenes.json does not name the build folder: a rebuild
+# (a new review added, a new hash) then leaves the version's digest unchanged and a signed approval stays valid.
+# (Before 8 Dec it named /v/<version>-<hash>/, and adding Dinis's review record changed v0.12's digest.)
+os.makedirs(J("site/brand"), exist_ok=True); shutil.copy(J("site", V, "player/sws-wordmark-navy.svg"), J("site/brand/sws-wordmark-navy.svg"))
+sj = J("site", V, "live/scenes.json"); P2 = json.load(open(sj)); P2["brand_logo"] = "/brand/sws-wordmark-navy.svg"
 json.dump(P2, open(sj, "w"), indent=1, ensure_ascii=False)
 # manifest.json: the files that make the picture and the sound as served, paths relative to the panel's data-root
 # (/v/<live>-<hash>/), digest as in the Studio's _build/build.py (SHA-256 of the lines '<sha256>  <path>\n' in order)
